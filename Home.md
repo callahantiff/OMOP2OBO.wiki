@@ -1,2 +1,7 @@
 ## BioLater
-This project is designed to facilitate the mapping of clinical terminology concepts to Open Biomedical Ontologies.
+Enriching clinical data from an EHR with other sources of patient data, like social media, environmental, and molecular data, can significantly improve the precision of computational phenotyping. Unfortunately, clinical terminologies, even those standardized to a common data model, are not easily harmonized with non-clinical data. Sources of linked open data, like biomedical ontologies, offer rich representations of a wide variety of natural phenomena and are purposefully designed for integration. To date, there have been many efforts which have examined the utility of mapping subsets of clinical terminologies to ontologies and some organizations have even developed their own clinical ontologies (e.g. Diabetes Mellitus Diagnosis Ontology, Sickle Cell Disease Ontology, and Artificial Intelligence Rheumatology Consultant System Ontology). By mapping clinical terminologies to biomedical ontologies it becomes easier to integrate outside sources of biomedical data. More importantly, this mapping makes it possible to derive hypotheses about biologically-actionable mechanism(s) from clinical findings. 
+
+_Stay tuned, we will be updating this project periodically._
+
+### Presentations
+- We recently presented the results of our survey](https://github.com/callahantiff/BioLater/blob/master/resources/Presentations/UCDenver_AMC_LOINC2HPO%20Mapping.pdf) for mapping LOINC lab result to the Human Phenotype Ontology group.
