@@ -8,4 +8,4 @@ By mapping clinical terminologies to biomedical ontologies it becomes easier to 
 _Stay tuned, we will be updating this project periodically._
 
 ### Presentations
-- We recently presented the results of our survey](https://github.com/callahantiff/BioLater/blob/master/resources/Presentations/UCDenver_AMC_LOINC2HPO%20Mapping.pdf) for mapping LOINC lab result to the Human Phenotype Ontology group.
+- We recently presented the results of our [validation](https://github.com/callahantiff/BioLater/blob/master/resources/Presentations/UCDenver_AMC_LOINC2HPO%20Mapping.pdf) for mapping LOINC lab result to the Human Phenotype Ontology group.
