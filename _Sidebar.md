@@ -3,4 +3,4 @@
 [[To-Do List]]  
 
 ## Discussions  
- [[Meeting Minutes]] 
+ [[Meetings]] 
