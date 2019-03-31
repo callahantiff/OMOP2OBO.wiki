@@ -10,7 +10,7 @@ ______
 
 ______
 ### Background 
-The ultimate goal of this task is to create mappings between RxNorm ingredient codes and four [Open Biomedical Ontologies (OBO)](https://proconsortium.org/pro/pro.shtml). 
+The goal of this project was to map condition codes drawn from the [Observational Medical Outcomes Partnership](https://www.ohdsi.org/data-standardization/the-common-data-model/) (OMOP) common data model to the [Open Biomedical Ontologies](http://www.obofoundry.org/) (OBO). Specifically, we annotated all unique RxNorm ingredients codes assigned to at least 1 patient (n=8,647 codes) to four [Open Biomedical Ontologies (OBO)](https://proconsortium.org/pro/pro.shtml). 
 
   > “The Open Biological and Biomedical Ontology (OBO) Foundry is a collective of ontology developers that are committed to collaboration and adherence to shared principles. The mission of the OBO Foundry is to develop a family of interoperable ontologies that are both logically well-formed and scientifically accurate.” -OBO Foundry
 
@@ -35,7 +35,40 @@ Currently, there are very few annotations (i.e. mappings or connecting of simila
 <br>
 
 ### Concept Annotation
-Our goal, is to map all unique concepts assigned to at least one pediatric patient, across four clinical domains (i.e. conditions or diagnoses, medications, laboratory measurements, and procedures). This form will be used to document our efforts to verify a random subset (n=111 codes) of the mappings between RxNorm codes and ontology terms from VO, ChEBI, NCBITaxon, and PRO. See an example of a mapping to each ontology below.
+Our goal, is to map all unique concepts assigned to at least one pediatric patient, across four clinical domains (i.e. conditions or diagnoses, medications, laboratory measurements, and procedures). For medications, in the best case scenario, each ingredient can be mapped (exactly) to an ontology concept. Unfortunately, that does not work for all ingredients so there are times when other types of mapping are needed (examples included below):
+- **Exact mapping**: ingredient term maps exactly to an ontology term
+- **Synonym mapping**: ingredient synonym maps exactly to an ontology term
+- **Ancestor mapping**: a manual mapping is made to an ontology term that broadly represents an ingredient
+- **Constructor mapping**: a manually constructed mapping from an ingredient (or each part of an ingredient) to more than 1 ontology concept (mappings can be made to more than just a single ontology)
+
+<u>To give you a sense of what this process looks like, see the examples below</u>:
+- Each medication is mapped to its ingredients, for example (RxNorm ID:541363) - Adderall 30 MG Oral Tablet (Amphetamine aspartate 7.5 MG / Amphetamine Sulfate 7.5 MG / Dextroamphetamine saccharate 7.5 MG / Dextroamphetamine Sulfate 7.5 MG Oral Tablet)
+  - Ingredients:
+    - RxNorm_3287: Dextroamphetamine Sulfate
+    - RxNorm_81952: Amphetamine Sulfate
+    - RxNorm_221057: Amphetamine Aspartate
+    - RxNorm_221088: Dextroamphetamine Saccharate
+
+Then, each ingredient is mapped to ontologies (_using different medication ingredients in this example_):  
+
+**Example 1 - Exact Mapping**
+- RxNorm ID_10502: Thioridazine 25 MG Oral Tablet —> has ingredient thioridazine, **which maps to** CHEBI_9566 (thioridazine)
+
+**Example 2 - Synonym Mapping**
+- RxNorm_7652598: Typhoid Vaccine Live Ty21a 2000000000 UNT Delayed Release Oral Capsule —> has brand name Vivotif, **which maps to** (VO_0000120) (Vivotif (USA)
+
+**Example 3 - Ancestor Mapping**
+- RxNorm_1232150: Aflibercept —> has no exact mappings to any ontology, the best option is to map it to CHEBI_65207: vascular endothelial growth factor receptor antagonist
+
+**Example 4 - Constructor Mapping**
+- RxNorm_763096: Poliovirus Vaccine Inactivated, Type 1 (Mahoney)
+- NCBITaxon_1208: Human poliovirus 1 Mahoney
+- VO_0000664: Poliovirus vaccine
+- VO_0000712: Inactivated viral vaccine
+
+______
+
+This form will be used to document our efforts to verify a random subset (n=111 codes) of the mappings between RxNorm codes and ontology terms from VO, ChEBI, NCBITaxon, and PRO. See an example of a mapping to each ontology below.
 
 | RxNorm                                   | Ontology         | Mapping                                                                     |
 | ---------------------------------------- | ---------------- | --------------------------------------------------------------------------- |
@@ -192,58 +225,4 @@ To verify or search the ontologies for alternative terms, please use the followi
 #### Verification Instructions
 - To verify each of the mappings, please work row-by-row considering each RxNorm ingredient code within the context of the ontology mappings that have been provided.
 - I recommend searching each RxNorm ingredient code in each of the ontology browsers (shown above) for all mappings you don’t agree with.
-- The goal is to find the best mapping between a single or if needed, multiple ontology terms and a RxNorm ingredient code. The mappings I am asking you to review were randomly selected from a larger subset of the most difficult to match, so I will not be surprised if your expertise results in updated mappings that make much more sense than what I originally provided. 
-
-
-Medications (8,647 unique)
-Mapped OMOP/RxNorm terms to ChEBI
-Approach:
-Exported each RxNorm ID and it’s corresponding ingredients from OMOP De-ID
-Queried each RxNORM ingredient and pharmacological class label against the NCBO BioPortal API (08.30.18).
-The pharmacological class labels were only queried if nothing was returned when querying the ingredients against the API. 
-Additional manual mapping was performed to verify all unmapped concepts from the API queries. Manual mapping aimed to map concepts using the ingredients and pharmacological classes.
-
-
-My task been mapping the ingredients of each medication to the Chemical Entities of Biological Interest (ChEBI), Vaccine Ontology, and the NCBITaxon.
-
-In the best case scenario, each ingredient can be mapped (exactly) to an ontology concept. Unfortunately, that does not work for all ingredients so there are times when I other types of mapping (examples included below):
-Exact mapping - ingredient term maps exactly to an ontology term
-Synonym mapping - ingredient synonym maps exactly to an ontology term, ingredient synonym maps exactly to a synonym of an ontology term
-Ancestor mapping - a manual mapping is made to an ontology term that broadly represents an ingredient
-Constructor mapping - a manually constructed mapping from an ingredient (or each part of an ingredient) to more than 1 ontology concept (mappings can be made to more than just a single ontology)
-
-
-To give you a sense of what this process looks like, see the examples below:
-
-Each medication is mapped to its ingredients, for example (RxNorm ID:541363):
-Name: Adderall 30 MG Oral Tablet (Amphetamine aspartate 7.5 MG / Amphetamine Sulfate 7.5 MG / Dextroamphetamine saccharate 7.5 MG / Dextroamphetamine Sulfate 7.5 MG Oral Tablet)
-Ingredients:
-(RxNorm ID: 3287) Dextroamphetamine Sulfate
-(RxNorm ID: 81952) Amphetamine Sulfate
-(RxNorm ID: 221057) Amphetamine Aspartate
-(RxNorm ID: 221088) Dextroamphetamine Saccharate
-
-
-Then, each ingredient is mapped to ontologies (using different medication ingredients in this example):
-
-Example 1 - Exact Mapping
-(RxNorm ID: 10502) Thioridazine 25 MG Oral Tablet —> has ingredient thioridazine, which maps to CHEBI_9566 (thioridazine)
-
-Example 2 - Synonym Mapping
-(RxNorm ID: 7652598) Typhoid Vaccine Live Ty21a 2000000000 UNT Delayed Release Oral Capsule —> has brand name Vivotif, which maps to (VO_0000120) (Vivotif (USA))
-
-Example 3 - Ancestor Mapping
-(RxNorm ID: 194279) Palivizumab —> has no exact mappings to any ontology, the best option is to map it to CHEBI_35411 (antiinfective agent)
-
-Example 4 - Constructor Mapping
-(RxNorm ID: 763096) Poliovirus Vaccine Inactivated, Type 1 (Mahoney)
-NCBITaxon_1208: Human poliovirus 1 Mahoney
-VO_0000664: Poliovirus vaccine
-VO_0000712: Inactivated viral vaccine
-
-
-There are 8,647 unique medications that result in 1,659 unique ingredients. I have been through all of the ingredients and made an attempt to map them. Of the unique ingredients:
-1,286 ingredients can be mapped exactly to an ontology term
-224 had ancestor mappings
-146 had constructor mappings
-7 were unable to be mapped to any ontology
+- The goal is to find the best mapping between a single or if needed, multiple ontology terms and a RxNorm ingredient code. The mappings I am asking you to review were randomly selected from a larger subset of the most difficult to match, so I will not be surprised if your expertise results in updated mappings that make much more sense than what I originally provided.
