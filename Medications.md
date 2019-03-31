@@ -1,6 +1,11 @@
 ### Collaborators  
 - [Tiffany J. Callahan](https://github.com/callahantiff) (Primary Annotator) 
 - Dr. Jessica Sinclair (Domain Expert)
+
+______
+### Documentation  
+- [Annotation Spreadsheet]()
+- [Verification Instructions](https://paper.dropbox.com/doc/PEDSnet-OMOP-Medication-Annotation-Verification--AaZ1p5D1bu8Yfc29uV9Kw4lYAg-zMHhOtnOYlUMY56H9YUZn)
 ______
 
 ### Table of Contents
