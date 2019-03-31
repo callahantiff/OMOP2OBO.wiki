@@ -1,4 +1,11 @@
 ## BioLater
+
+**Collaborators:**  
+Adrianne L. Stefanski, [Nicole Vasilevsky](https://github.com/nicolevasilevsky), [Sara Deakyne Davies](https://github.com/saradeakyne), Jordan Wyrwa, [James A. Feinstein](https://github.com/jamesfeinstein), Blake Martin, Jessica Sinclair, [Xingmin Aaron Zhang](https://github.com/kingmanzhang), [Peter N. Robinson](https://github.com/pnrobinson), Stanley J. Szefler, [Michael G. Kahn](https://github.com/mgkahn), [Lawrence E. Hunter](https://github.com/LEHunter), [Tellen D. Bennett](https://github.com/tdbennett)
+
+***
+
+**Project Description:**  
 Enriching clinical data from an EHR with other sources of patient data, like social media, environmental, and molecular data, can significantly improve the precision of computational phenotyping. Unfortunately, clinical terminologies, even those standardized to a common data model, are not easily harmonized with non-clinical data. Sources of linked open data, like biomedical ontologies, offer rich representations of a wide variety of natural phenomena and are purposefully designed for integration.
 
 To date, there have been many efforts which have examined the utility of mapping subsets of clinical terminologies to ontologies and some organizations have even developed their own clinical ontologies (e.g. [Diabetes Mellitus Diagnosis Ontology](https://bioportal.bioontology.org/ontologies/DDO), [Sickle Cell Disease Ontology](https://bioportal.bioontology.org/ontologies/SCDO), and [Artificial Intelligence Rheumatology Consultant System Ontology](https://bioportal.bioontology.org/ontologies/AI-RHEUM)).
@@ -7,5 +14,9 @@ By mapping clinical terminologies to biomedical ontologies it becomes easier to 
 
 _Stay tuned, we will be updating this project periodically._
 
-### Presentations
+<br>
+
+***
+
+#### Publications 
 - We recently presented the results of our [validation](https://github.com/callahantiff/BioLater/blob/master/resources/Presentations/UCDenver_AMC_LOINC2HPO%20Mapping.pdf) for mapping LOINC lab result to the Human Phenotype Ontology group.
