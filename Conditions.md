@@ -29,7 +29,38 @@ This task will use the Human Phenotype Ontology (HPO) and the Human Disease Onto
 <br>
 
 ### Concept Annotation
-Our goal, was to map all unique SNOMED CT codes, assigned to at least one pediatric patient, to HPO and DOID. The table below provides an example of what a mapping looks like: 
+Our goal, was to map all unique SNOMED CT codes, assigned to at least one pediatric patient, to HPO and DOID. For conditions, in the best case scenario, each SNOMED CT code can be mapped (exactly) to an ontology concept. Unfortunately, that does not work for all codes so there are times when other types of mapping are needed (examples included below):
+- **Exact mapping**: clinical code maps exactly to an ontology term
+- **Synonym mapping**: clinical code synonym maps exactly to an ontology term
+- **Ancestor mapping**: a manual mapping is made to an ontology term that broadly represents a clinical code 
+- **Constructor mapping**: a manually constructed mapping from a clinical code to more than 1 ontology concept (mappings can be made to more than just a single ontology)
+
+<u>To give you a sense of what this process looks like, see the examples below</u>:
+
+**Example 1 - Exact Mapping**
+- SNOMED_CT_23024003: Macrogyria **which maps to:** 
+   - DOID_0050453 (lissencephaly)  
+   - HP_0007227 (macrogyria)
+
+**Example 2 - Synonym Mapping**
+- SNOMED_CT_230438007: Acquired epileptic aphasia **which maps to:**  
+   - DOID_2538 (landau-kleffner syndrome) 
+- SNOMED_CT_20607006: Gingivostomatitis **which maps to:**  
+   - HP_0010280 (stomatitis)
+
+**Example 3 - Ancestor Mapping**
+- SNOMED_CT_23045005: Insulin dependent diabetes mellitus type 1A **which maps to:**   
+  - DOID_9744 (type 1 diabetes mellitus) 
+  - HP_0100651 (type 1 diabetes mellitus) 
+
+**Example 4 - Constructor Mapping**
+- SNOMED_CT_787001: Rheumatic mitral stenosis with regurgitation **which maps to:**  
+  - HP_0001718: mitral stenosis
+  - HP_0001653: mitral regurgitation
+
+______
+
+The table below provides an example of what a mapping looks like: 
 
 | SNOMED                      | DOID          | HPO                                                |
 | --------------------------- | ------------- | -------------------------------------------------- |
