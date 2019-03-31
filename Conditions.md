@@ -35,7 +35,7 @@ Our goal, was to map all unique SNOMED CT codes, assigned to at least one pediat
 | --------------------------- | ------------- | -------------------------------------------------- |
 | Acute osteomyelitis of hand | Osteomyelitis | AND(Acute, Osteomyelitis, Abnormality of the hand) |
 
-<u>Notes</u>: The pipe "," is used here to separate multiple HPO concepts. The Web Ontology Language (OWL) allows us to combine existing ontology concepts in specific ways through the use of class constructors. Here, the “AND” is one example which we used above to create a new concept, which represents the intersection of several ontology concepts.
+<u>Notes</u>: The pipe is used here to separate multiple HPO concepts. The Web Ontology Language (OWL) allows us to combine existing ontology concepts in specific ways through the use of class constructors. Here, the “AND” is one example which we used above to create a new concept, which represents the intersection of several ontology concepts.
 
 The following tasks were performed to map our SNOMED CT codes to the HPO and DOID:
 **Export SNOMED CT Concepts**  
