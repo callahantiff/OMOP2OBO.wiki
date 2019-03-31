@@ -38,6 +38,7 @@ Our goal, was to map all unique SNOMED CT codes, assigned to at least one pediat
 <u>Notes</u>: The pipe is used here to separate multiple HPO concepts. The Web Ontology Language (OWL) allows us to combine existing ontology concepts in specific ways through the use of class constructors. Here, the “AND” is one example which we used above to create a new concept, which represents the intersection of several ontology concepts.
 
 The following tasks were performed to map our SNOMED CT codes to the HPO and DOID:
+
 **Export SNOMED CT Concepts**  
 - Export each SNOMED CT id and it’s most senior ancestors from a pediatric instance of the OMOP common data model. The SQL code that was used to retrieve these codes is stored as a GitHub Gist and can be found [here](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f). For convenience, the queries are also shown below:
 
@@ -122,7 +123,7 @@ GROUP BY t0.OMOP_ID, t0.SNOMED_ID, t0.SNOMED_LABEL, MAX;
 
 **Manual Mapping**
   - All terms not mapped at child or ancestor level by automatic methods were then manually mapped.
-  - OWL constructors were utilized when a single ontology concept was unable to provide adequate coverage of the SNOMED CT code (as shown in the table above).
+  - OWL constructors were utilized when a single ontology concept was unable to provide adequate coverage of the SNOMED CT codes (as shown in the table above).
 
 <br>
 
@@ -130,7 +131,7 @@ GROUP BY t0.OMOP_ID, t0.SNOMED_ID, t0.SNOMED_LABEL, MAX;
 This [form](https://paper.dropbox.com/doc/PEDSnet-OMOP-Condition-Annotation-Verification--AaPe9f5gcWDRQGgLj1UP3L95Ag-XSgIZ3tUDYNo6vQ5cwqt5) will be used to document our efforts to verify a random subset (n=2,000) of the mappings between SNOMED CT codes and ontology terms from HPO and DOID.
 
 #### Spreadsheet
-The subset of randomly selected SNOMED CT codes that will be verified (n=2,000), can be found here. For the purposes of this document, a screenshot of the table is also shown below (click on image to enlarge).
+The subset of randomly selected SNOMED CT codes that will be verified (n=2,000), can be found [here](https://docs.google.com/spreadsheets/d/1Hk38dlqiTA5KYj5TroakIjSKRybnef_KoqyiFGRYdUs/edit#gid=629405562). For the purposes of this document, a screenshot of the table is also shown below (click on image to enlarge).
 
 ![](https://paper-attachments.dropbox.com/s_EA41505A959D446E458FEDB894A25FF3452F618A434B76A122CBEFDE42708CCC_1553900569637_Screen+Shot+2019-03-29+at+17.02.29.png)
 
