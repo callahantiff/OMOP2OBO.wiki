@@ -3,6 +3,10 @@
 - [Adrianne Stefanski](https://github.com/StefanskiAL) (Annotator) 
 - Dr. Jordan Wryra (Domain Expert)
 ______
+### Documentation  
+- [Annotation Spreadsheet]()
+- [Verification Instructions](https://paper.dropbox.com/doc/PEDSnet-OMOP-Condition-Annotation-Verification--AaZuVqmRzaaC0SQ0h6XuzqnAAg-XSgIZ3tUDYNo6vQ5cwqt5)
+______
 
 ### Table of Contents
   * [Background](#background)
