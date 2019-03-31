@@ -19,11 +19,11 @@ Currently, there are very few annotations (i.e. mappings or connecting of simila
 
 This task will use the Human Phenotype Ontology (HPO) and the Human Disease Ontology (DOID):
 
-**HPO**
+**[Human Phenotype Ontology (HPO)]()**
   > The Human Phenotype Ontology (HPO) provides a standardized vocabulary of phenotypic abnormalities encountered in human disease. Each term in the HPO describes a phenotypic abnormality, such as Atrial septal defect.  - HPO
 
 
-**DOID**
+**[Human Disease Ontology (DOID)]()**
   > The Disease Ontology has been developed as a standardized ontology for human disease with the purpose of providing the biomedical community with consistent, reusable and sustainable descriptions of human disease terms, phenotype characteristics and related medical vocabulary disease concepts through collaborative efforts of researchers at Northwestern University, Center for Genetic Medicine and the University of Maryland School of Medicine, Institute for Genome Sciences. - DOID
 
 <br>
