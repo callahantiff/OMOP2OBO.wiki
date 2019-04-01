@@ -101,16 +101,16 @@ c.concept_name AS RXNORM_Label,
 ac.concept_code AS INGREDIENT,
 ac.concept_name AS INGREDIENT_Label
 
-FROM CHCO_DeID_Oct2018.drug_exposure de
-JOIN CHCO_DeID_Oct2018.concept c
+FROM DB.drug_exposure de
+JOIN DB.concept c
 ON c.concept_id = de.drug_concept_id
-JOIN CHCO_DeID_Oct2018.concept_relationship cr
+JOIN DB.concept_relationship cr
 on de.drug_concept_id = cr.concept_id_1
-JOIN CHCO_DeID_Oct2018.concept crc
+JOIN DB.concept crc
 on cr.concept_id_2 = crc.concept_id
-INNER JOIN CHCO_DeID_Oct2018.concept_ancestor ca
+INNER JOIN DB.concept_ancestor ca
 ON cr.concept_id_2 = ca.descendant_concept_id
-INNER JOIN CHCO_DeID_Oct2018.concept ac
+INNER JOIN DB.concept ac
 ON ca.ancestor_concept_id = ac.concept_id
 
 WHERE
@@ -145,24 +145,24 @@ ac.concept_name AS INGREDIENT_Label,
 STRING_AGG(DISTINCT(ac2.concept_code), "|") AS ANCESTOR,
 STRING_AGG(DISTINCT(ac2.concept_name), "|") AS ANCESTOR_Label
 
-FROM CHCO_DeID_Oct2018.drug_exposure de
-JOIN CHCO_DeID_Oct2018.concept c
+FROM DB.drug_exposure de
+JOIN DB.concept c
 ON c.concept_id = de.drug_concept_id
-JOIN CHCO_DeID_Oct2018.concept_relationship cr
+JOIN DB.concept_relationship cr
 on de.drug_concept_id = cr.concept_id_1
-JOIN CHCO_DeID_Oct2018.concept crc
+JOIN DB.concept crc
 on cr.concept_id_2 = crc.concept_id
-INNER JOIN CHCO_DeID_Oct2018.concept_ancestor ca
+INNER JOIN DB.concept_ancestor ca
 ON cr.concept_id_2 = ca.descendant_concept_id
-INNER JOIN CHCO_DeID_Oct2018.concept ac
+INNER JOIN DB.concept ac
 ON ca.ancestor_concept_id = ac.concept_id
-JOIN CHCO_DeID_Oct2018.concept_relationship cr2
+JOIN DB.concept_relationship cr2
 on de.drug_concept_id = cr2.concept_id_1
-JOIN CHCO_DeID_Oct2018.concept crc2
+JOIN DB.concept crc2
 on cr2.concept_id_2 = crc2.concept_id
-INNER JOIN CHCO_DeID_Oct2018.concept_ancestor ca2
+INNER JOIN DB.concept_ancestor ca2
 ON cr2.concept_id_2 = ca2.descendant_concept_id
-INNER JOIN CHCO_DeID_Oct2018.concept ac2
+INNER JOIN DB.concept ac2
 ON ca2.ancestor_concept_id = ac2.concept_id
 
 WHERE c.vocabulary_id = 'RxNorm'
