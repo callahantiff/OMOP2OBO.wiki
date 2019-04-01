@@ -1,7 +1,7 @@
 ## BioLater
 
 **Collaborators:**  
-Adrianne L. Stefanski, [Nicole Vasilevsky](https://github.com/nicolevasilevsky), [Sara Deakyne Davies](https://github.com/saradeakyne), Jordan Wyrwa, [James A. Feinstein](https://github.com/jamesfeinstein), Blake Martin, Jessica Sinclair, [Xingmin Aaron Zhang](https://github.com/kingmanzhang), [Peter N. Robinson](https://github.com/pnrobinson), Stanley J. Szefler, [Michael G. Kahn](https://github.com/mgkahn), [Lawrence E. Hunter](https://github.com/LEHunter), [Tellen D. Bennett](https://github.com/tdbennett)
+[Adrianne L. Stefanski](https://github.com/stefanskial), [Nicole Vasilevsky](https://github.com/nicolevasilevsky), [Sara Deakyne Davies](https://github.com/saradeakyne), Jordan Wyrwa, [James A. Feinstein](https://github.com/jamesfeinstein), Blake Martin, Jessica Sinclair, [Xingmin Aaron Zhang](https://github.com/kingmanzhang), [Peter N. Robinson](https://github.com/pnrobinson), Stanley J. Szefler, [Michael G. Kahn](https://github.com/mgkahn), [Lawrence E. Hunter](https://github.com/LEHunter), [Tellen D. Bennett](https://github.com/tdbennett)
 
 ***
 
