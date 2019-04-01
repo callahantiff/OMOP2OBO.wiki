@@ -1,7 +1,10 @@
 ### Collaborators  
-- [Tiffany J. Callahan](https://github.com/callahantiff) (Primary Annotator) 
-- [Adrianne Stefanski](https://github.com/StefanskiAL) (Annotator) 
-- Dr. Jordan Wryra (Domain Expert)
+**Clinicians** 🏥    
+  - Jordan Wryra   
+
+**Biocurators** 🖥️ 🔬    
+  - [Tiffany J. Callahan](https://github.com/callahantiff) (Primary Annotator) 
+  - [Adrianne Stefanski](https://github.com/StefanskiAL) 
 ______
 ### Documentation  
 - [Annotation Spreadsheet]()
