@@ -1,6 +1,9 @@
 ### Collaborators  
-- [Tiffany J. Callahan](https://github.com/callahantiff) (Primary Annotator) 
-- Dr. Jessica Sinclair (Domain Expert)
+**Pharmacist** 💊    
+  - Jessica Sinclair   
+
+**Biocurator** 🖥️ 🔬    
+  - [Tiffany J. Callahan](https://github.com/callahantiff)
 
 ______
 ### Documentation  
