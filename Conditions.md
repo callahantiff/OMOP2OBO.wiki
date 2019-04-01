@@ -169,7 +169,7 @@ GROUP BY t0.OMOP_ID, t0.SNOMED_ID, t0.SNOMED_LABEL, MAX;
 This [form](https://paper.dropbox.com/doc/PEDSnet-OMOP-Condition-Annotation-Verification--AaPe9f5gcWDRQGgLj1UP3L95Ag-XSgIZ3tUDYNo6vQ5cwqt5) will be used to document our efforts to verify a random subset (n=2,000) of the mappings between SNOMED CT codes and ontology terms from HPO and DOID.
 
 #### Spreadsheet
-The subset of randomly selected SNOMED CT codes that will be verified (n=2,000), can be found [here](https://docs.google.com/spreadsheets/d/1Hk38dlqiTA5KYj5TroakIjSKRybnef_KoqyiFGRYdUs/edit#gid=629405562). For the purposes of this document, a screenshot of the table is also shown below (click on image to enlarge).
+The subset of randomly selected SNOMED CT codes that will be verified (n=2,000), can be found [here](). For the purposes of this document, a screenshot of the table is also shown below.
 
 ![](https://paper-attachments.dropbox.com/s_EA41505A959D446E458FEDB894A25FF3452F618A434B76A122CBEFDE42708CCC_1553900569637_Screen+Shot+2019-03-29+at+17.02.29.png)
 
