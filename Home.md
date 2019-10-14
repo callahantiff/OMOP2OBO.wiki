@@ -8,10 +8,10 @@ _Informatics Team_
 
 _Clinical Team_  
 - Clinicians  
-[Tellen D. Bennett](https://github.com/tdbennett), [Jordan Wyrwa](https://github.com/jwyrwa), [James A. Feinstein](https://github.com/jamesfeinstein), Blake Martin, Jessica Sinclair, [Amanda Van Matre](https://github.com/avanmatre), [Catherine Derington](https://github.com/deringtonc), [Emily Swenson](https://github.com/emswen), [Kelsey Andrews](https://github.com/kandrews11), Stanley J. Szefler  
+[Tellen D. Bennett](https://github.com/tdbennett), [Jordan Wyrwa](https://github.com/jwyrwa), [James A. Feinstein](https://github.com/jamesfeinstein), Blake Martin
 
 - Pharmacists  
-[Katy Trinkley](https://github.com/trinklek), [Catherine Derington](https://github.com/deringtonc), [Whitley Yi](https://github.com/WhitleyMcCall), Jessica Sinclair, and [Amanda Van Matre](https://github.com/avanmatre) 
+[Katy Trinkley](https://github.com/trinklek), Jessica Sinclair
 
 _Translational Research Team_  
 [Adrianne L. Stefanski](https://github.com/stefanskial), [Nicole Vasilevsky](https://github.com/nicolevasilevsky),
