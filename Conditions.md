@@ -1,6 +1,6 @@
 ### Collaborators  
 **Clinicians** 🏥    
-  - Jordan Wryra   
+  - [Jordan Wryra](https://github.com/jwyrwa)   
 
 **Biocurators** 🖥️ 🔬    
   - [Tiffany J. Callahan](https://github.com/callahantiff) (Primary Annotator) 
