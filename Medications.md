@@ -208,13 +208,13 @@ ORDER BY OMOP, RXNORM, INGREDIENT, ANCESTOR;
 
 **Manual Mapping**
   - All terms not mapped at child or ancestor level by automatic methods were then manually mapped.
-  - [DrugBank](January 2019) and [Zooma](January 2019) were used to search for additional mappings
+  - [DrugBank]()(January 2019) and [Zooma]()(January 2019) were used to search for additional mappings
   - OWL constructors were utilized when a single ontology concept was unable to provide adequate coverage of the RxNorm ingredient codes (as shown in the table above).
 
 <br>
 
 ### Annotation Verification
-This [form](https://paper.dropbox.com/doc/PEDSnet-OMOP-Medication-Annotation-Verification--AaZ1p5D1bu8Yfc29uV9Kw4lYAg-zMHhOtnOYlUMY56H9YUZn) will be used to document our efforts to verify a random subset (n=111; 40% (n=58) of the constructor mappings, 20% of the manual mappings (n=45), and 8 unmapped terms) of the mappings between RxNorm ingredient codes and ontology terms from each of the ontologies.
+This [form](https://paper.dropbox.com/doc/PEDSnet-OMOP-Medication-Annotation-Verification--AaZ1p5D1bu8Yfc29uV9Kw4lYAg-zMHhOtnOYlUMY56H9YUZn) will be used to document our efforts to verify a random subset (n=111; 40% (n=58) of the constructor mappings, 20% of the manual mappings (n=45), and 8 unmapped terms) of the mappings between RxNorm ingredient codes and ontology terms from each of the ontologies. A total of 117 terms were verified.
 
 #### Spreadsheet
 The subset of randomly selected RxNorm ingredient codes that will be verified (n=111), can be found [here](https://docs.google.com/spreadsheets/d/1AUDpPicBOJ8SZmKKfx1JPOlvy26HreLgmWYPDwj3K94/edit#gid=0). For the purposes of this document, a screenshot of the table is also shown below (click on image to enlarge).
