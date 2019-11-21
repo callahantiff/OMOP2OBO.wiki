@@ -4,7 +4,6 @@
 
 **Biocurators** 🖥️ 🔬    
   - [Tiffany J. Callahan](https://github.com/callahantiff) (Primary Annotator) 
-  - [Adrianne Stefanski](https://github.com/StefanskiAL) 
 ______
 ### Documentation  
 - [Annotation Spreadsheet](https://docs.google.com/spreadsheets/d/1AUDpPicBOJ8SZmKKfx1JPOlvy26HreLgmWYPDwj3K94/edit#gid=0)
