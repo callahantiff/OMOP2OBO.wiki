@@ -1,23 +1,24 @@
-### Collaborators  
-**Clinicians** 🏥    
+## Collaborators  
+### Clinicians 🏥    
   - [Jordan Wryra](https://github.com/jwyrwa)   
 
-**Biocurators** 🖥️ 🔬    
+### Biocurators 🖥️ 🔬    
   - [Tiffany J. Callahan](https://github.com/callahantiff) (Primary Annotator) 
 ______
-### Documentation  
+## Documentation  
 - [Annotation Spreadsheet](https://docs.google.com/spreadsheets/d/1AUDpPicBOJ8SZmKKfx1JPOlvy26HreLgmWYPDwj3K94/edit#gid=0)
-- [Verification Instructions](https://paper.dropbox.com/doc/PEDSnet-OMOP-Condition-Annotation-Verification--AaZuVqmRzaaC0SQ0h6XuzqnAAg-XSgIZ3tUDYNo6vQ5cwqt5)
+- [Annotation Verification Instructions](https://paper.dropbox.com/doc/PEDSnet-OMOP-Condition-Annotation-Verification--AaZuVqmRzaaC0SQ0h6XuzqnAAg-XSgIZ3tUDYNo6vQ5cwqt5)
 - [Query](https://gist.githubusercontent.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f/raw/3f70684b0c6ba586351643890a8d0fa5e5a33524/PEDSnet_OMOP_Conditions.sql)
 ______
 
-### Table of Contents
+## Table of Contents
   * [Background](#background)
   * [Concept Annotation](#concept-annotation)
-  * [Annotation Verification](#annotation-verification)
+  * [Annotation Verification](#annotation-verification)  
+  * [Annotation Results](#annotation-results)  
 
 ______
-### Background 
+## Background 
 The goal of this project was to map condition codes drawn from the [Observational Medical Outcomes Partnership](https://www.ohdsi.org/data-standardization/the-common-data-model/) (OMOP) common data model to the [Open Biomedical Ontologies](http://www.obofoundry.org/) (OBO). Specifically, we annotated all unique [SNOMED CT](https://www.snomed.org/snomed-ct/why-snomed-ct) codes assigned to at least 1 patient (n=29,128 codes) to two OBO ontologies. 
 
   > “The Open Biological and Biomedical Ontology (OBO) Foundry is a collective of ontology developers that are committed to collaboration and adherence to shared principles. The mission of the OBO Foundry is to develop a family of interoperable ontologies that are both logically well-formed and scientifically accurate.” -OBO Foundry
@@ -26,58 +27,38 @@ Currently, there are very few annotations (i.e. mappings or connecting of simila
 
 This task will use the Human Phenotype Ontology (HPO) and the Human Disease Ontology (DOID):
 
-**[Human Phenotype Ontology (HPO)]()**
-  > The Human Phenotype Ontology (HPO) provides a standardized vocabulary of phenotypic abnormalities encountered in human disease. Each term in the HPO describes a phenotypic abnormality, such as Atrial septal defect.  - HPO
+### Human Phenotype Ontology
+  > The [Human Phenotype Ontology (HPO)](https://hpo.jax.org/) provides a standardized vocabulary of phenotypic abnormalities encountered in human disease. Each term in the HPO describes a phenotypic abnormality, such as Atrial septal defect.  - HPO
 
 
-**[Human Disease Ontology (DOID)]()**
-  > The Disease Ontology has been developed as a standardized ontology for human disease with the purpose of providing the biomedical community with consistent, reusable and sustainable descriptions of human disease terms, phenotype characteristics and related medical vocabulary disease concepts through collaborative efforts of researchers at Northwestern University, Center for Genetic Medicine and the University of Maryland School of Medicine, Institute for Genome Sciences. - DOID
+### Disease Ontology
+  > The [Disease Ontology (DOID)](http://disease-ontology.org/) has been developed as a standardized ontology for human disease with the purpose of providing the biomedical community with consistent, reusable and sustainable descriptions of human disease terms, phenotype characteristics and related medical vocabulary disease concepts through collaborative efforts of researchers at Northwestern University, Center for Genetic Medicine and the University of Maryland School of Medicine, Institute for Genome Sciences. - DOID
 
 <br>
 
-### Concept Annotation
+***  
+
+## Concept Annotation
 Our goal, was to map all unique SNOMED CT codes, assigned to at least one pediatric patient, to HPO and DOID. For conditions, in the best case scenario, each SNOMED CT code can be mapped (exactly) to an ontology concept. Unfortunately, that does not work for all codes so there are times when other types of mapping are needed (examples included below):
 - **Exact mapping**: clinical code maps exactly to an ontology term
 - **Synonym mapping**: clinical code synonym maps exactly to an ontology term
 - **Ancestor mapping**: a manual mapping is made to an ontology term that broadly represents a clinical code 
 - **Constructor mapping**: a manually constructed mapping from a clinical code to more than 1 ontology concept (mappings can be made to more than just a single ontology)
 
-<u>To give you a sense of what this process looks like, see the examples below</u>:
+### Examples
+To give you a sense of what this process looks like, see the examples below:
 
-**Example 1 - Exact Mapping**
-- SNOMED_CT_23024003: Macrogyria **which maps to:** 
-   - DOID_0050453 (lissencephaly)  
-   - HP_0007227 (macrogyria)
-
-**Example 2 - Synonym Mapping**
-- SNOMED_CT_230438007: Acquired epileptic aphasia **which maps to:**  
-   - DOID_2538 (landau-kleffner syndrome) 
-- SNOMED_CT_20607006: Gingivostomatitis **which maps to:**  
-   - HP_0010280 (stomatitis)
-
-**Example 3 - Ancestor Mapping**
-- SNOMED_CT_23045005: Insulin dependent diabetes mellitus type 1A **which maps to:**   
-  - DOID_9744 (type 1 diabetes mellitus) 
-  - HP_0100651 (type 1 diabetes mellitus) 
-
-**Example 4 - Constructor Mapping**
-- SNOMED_CT_787001: Rheumatic mitral stenosis with regurgitation **which maps to:**  
-  - HP_0001718: mitral stenosis
-  - HP_0001653: mitral regurgitation
+Example | Clinical Code | Ontology Mapping
+:--:|--|--  
+Exact Mapping | SNOMED_CT_23024003:Macrogyria | lissencephaly ([`DOID_0050453`](http://www.disease-ontology.org/?id=DOID:0050453))<br>Macrogyria([`HP_0007227`](https://hpo.jax.org/app/browse/term/HP:0007227))
+Synonym Mapping | SNOMED_CT_230438007:Acquired epileptic aphasia | Landau-Kleffner syndrome ([`DOID_2538`](http://www.disease-ontology.org/?id=DOID:2538))
+Synonym Mapping | SNOMED_CT_20607006:Gingivostomatitis | Stomatitis ([`HP_0010280`](https://hpo.jax.org/app/browse/term/HP:0010280))
+Ancestor Mapping | SNOMED_CT_23045005:Iinsulin dependent diabetes mellitus type 1A | Type 1 diabetes mellitus ([`DOID_9744`](http://www.disease-ontology.org/?id=DOID:9744))<br>Type 1 diabetes mellitus ([`HP_010065`](https://hpo.jax.org/app/browse/term/HP:010065))
+Constructor Mapping | SNOMED_CT_787001:Rheumatic mitral stenosis with regurgitation | Mitral stenosis ([`HP_0001718`](https://hpo.jax.org/app/browse/term/HP:0001718))<br>Mitral regurgitation ([`HP_0001653`](https://hpo.jax.org/app/browse/term/HP:0001653))
 
 ______
 
-The table below provides an example of what a mapping looks like: 
-
-| SNOMED                      | DOID          | HPO                                                |
-| --------------------------- | ------------- | -------------------------------------------------- |
-| Acute osteomyelitis of hand | Osteomyelitis | AND(Acute, Osteomyelitis, Abnormality of the hand) |
-
-<u>Notes</u>: The pipe is used here to separate multiple HPO concepts. The Web Ontology Language (OWL) allows us to combine existing ontology concepts in specific ways through the use of class constructors. Here, the “AND” is one example which we used above to create a new concept, which represents the intersection of several ontology concepts.
-
-The following tasks were performed to map our SNOMED CT codes to the HPO and DOID:
-
-**Export SNOMED CT Concepts**  
+### Export SNOMED CT Concepts  
 - Export each SNOMED CT id and it’s most senior ancestors from a pediatric instance of the OMOP common data model. The SQL code that was used to retrieve these codes is stored as a GitHub Gist and can be found [here](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f). For convenience, the queries are also shown below:
 
 ```sql
@@ -165,22 +146,33 @@ GROUP BY t0.OMOP_ID, t0.SNOMED_ID, t0.SNOMED_LABEL, MAX;
 
 <br>
 
-### Annotation Verification
+***  
+
+## Annotation Verification
 This [form](https://paper.dropbox.com/doc/PEDSnet-OMOP-Condition-Annotation-Verification--AaPe9f5gcWDRQGgLj1UP3L95Ag-XSgIZ3tUDYNo6vQ5cwqt5) will be used to document our efforts to verify a random subset (n=2,000) of the mappings between SNOMED CT codes and ontology terms from HPO and DOID.
 
-#### Spreadsheet
+### Spreadsheet
 The subset of randomly selected SNOMED CT codes that will be verified (n=2,000), can be found [here](). For the purposes of this document, a screenshot of the table is also shown below.
 
 ![](https://paper-attachments.dropbox.com/s_EA41505A959D446E458FEDB894A25FF3452F618A434B76A122CBEFDE42708CCC_1553900569637_Screen+Shot+2019-03-29+at+17.02.29.png)
 
 If you select the column heading and then hover your mouse over the cell, the definition of column will appear.
 
-#### Resources
+### Resources
 To verify or search the ontologies for alternative terms, please use the following:
 - DOID: http://disease-ontology.org/
 - HPO: https://hpo.jax.org/app/
 
-#### Verification Instructions
+### Verification Instructions
 - To verify each of the mappings, please work row-by-row considering each SNOMED CT code within the context of the DOID and HPO mappings that have been provided.
 - I recommend searching each SNOMED CT term in each of the ontology browsers (shown above) for all mappings you don’t agree with.
 - The goal is to find the best mapping between a single or if needed, multiple ontology terms and a SNOMED CT code. The mappings I am asking you to review were randomly selected from a larger subset of the most difficult to match, so I will not be surprised if your expertise results in updated mappings that make much more sense than what I originally provided. 
+
+<br>
+
+***  
+
+## Mapping Results
+
+### Time line
+Mapping (10/2018-11-2019); Clinician verification (04/2019-06/2019)  
