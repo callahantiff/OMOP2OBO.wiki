@@ -19,7 +19,7 @@ ______
 ***  
 
 ## Background 
-The goal of this project was to map condition codes drawn from the [Observational Medical Outcomes Partnership](https://www.ohdsi.org/data-standardization/the-common-data-model/) (OMOP) common data model to the [Open Biomedical Ontologies](http://www.obofoundry.org/) (OBO). Specifically, we annotated all unique RxNorm ingredients codes assigned to at least 1 patient (n=8,647 codes) to four [Open Biomedical Ontologies (OBO)](https://proconsortium.org/pro/pro.shtml). 
+The goal of this project was to map medication codes drawn from the [Observational Medical Outcomes Partnership](https://www.ohdsi.org/data-standardization/the-common-data-model/) (OMOP) common data model to the [Open Biomedical Ontologies](http://www.obofoundry.org/) (OBO). Specifically, we aimed to annotate all unique RxNorm ingredients codes assigned to at least 1 patient (n=8,647 codes) to four [Open Biomedical Ontologies (OBO)](https://proconsortium.org/pro/pro.shtml). 
 
   > “The Open Biological and Biomedical Ontology (OBO) Foundry is a collective of ontology developers that are committed to collaboration and adherence to shared principles. The mission of the OBO Foundry is to develop a family of interoperable ontologies that are both logically well-formed and scientifically accurate.” -OBO Foundry
 
@@ -45,14 +45,14 @@ Currently, there are very few annotations (i.e. mappings or connecting of simila
 ***  
 
 ## Concept Annotation
-Our goal, is to map all unique concepts assigned to at least one pediatric patient, across four clinical domains (i.e. conditions or diagnoses, medications, laboratory measurements, and procedures). For medications, in the best case scenario, each ingredient can be mapped (exactly) to an ontology concept. Unfortunately, that does not work for all ingredients so there are times when other types of mapping are needed (examples included below):
-- **Exact mapping**: ingredient term maps exactly to an ontology term
-- **Synonym mapping**: ingredient synonym maps exactly to an ontology term
-- **Ancestor mapping**: a manual mapping is made to an ontology term that broadly represents an ingredient
-- **Constructor mapping**: a manually constructed mapping from an ingredient (or each part of an ingredient) to more than 1 ontology concept (mappings can be made to more than just a single ontology)
+In the best case scenario, each medication ingredient can be mapped (exactly) to an ontology concept. Unfortunately, that does not work for all ingredients so there are times when other types of mapping are needed (examples included below):
+- **Exact mapping**: clinical code maps exactly to an ontology term
+- **Synonym mapping**: clinical code synonym maps exactly to an ontology term
+- **Ancestor mapping**: a manual mapping is made to an ontology term that broadly represents a clinical code 
+- **Constructor mapping**: a manually constructed mapping from a clinical code to more than 1 ontology concept (mappings can be made to more than just a single ontology)  
 
 ### Examples  
-To give you a sense of what this process looks like, see the examples below:
+To give you a sense of what this process looks like, see examples below:
 
 Example | Drug | Ingredient | Ontology Mapping  
 :--:|:--:|:--:|:--:  
@@ -61,8 +61,12 @@ Synonym Mapping | RxNorm_7652598:Typhoid Vaccine Live Ty21a 2000000000 UNT Delay
 Ancestor Mapping | RxNorm_1232150:Aflibercept | Aflibercept | vascular endothelial growth factor receptor antagonist ([`CHEBI_65207`](https://www.ebi.ac.uk/ols/ontologies/chebi/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_65207))
 Constructor Mapping | RxNorm_763096:Poliovirus Vaccine Inactivated, Type 1 (Mahoney) | Poliovirus Vaccine Inactivated, Type 1 | Human poliovirus 1 Mahoney ([`NCBITaxon_12081`](https://www.ebi.ac.uk/ols/ontologies/ncbitaxon/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCBITaxon_12081)) <br> Poliovirus vaccine ([`VO_0000664`](https://www.ebi.ac.uk/ols/ontologies/vo/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FVO_0000664)) <br> Inactivated viral vaccine ([`VO_0000712`](https://www.ebi.ac.uk/ols/ontologies/vo/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FVO_0000712)) 
 
-**Export RxNorm Ingredient Concepts**  
-- Export each RxNorm ingredient code and it’s VA classification from a pediatric instance of the OMOP common data model. The SQL code that was used to retrieve these codes is stored as a GitHub Gist and can be found [here](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f). For convenience, the queries are also shown below:
+<br>
+
+**The following tasks were performed to map RxNorm ingredients to one or more of the applicable ontologies:**
+
+### Export RxNorm Ingredient Concepts  
+- Export each RxNorm ingredient code and it’s VA classification from a pediatric (CHCO) instance of the OMOP common data model (data exported October, 2018). The SQL code that was used to retrieve these codes is stored as a GitHub Gist and can be found [here](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f). For convenience, the queries are also shown below:
 
 ```sql
 ----------------------------------------------------
@@ -163,12 +167,12 @@ GROUP BY OMOP, RXNORM, RXNORM_Label, INGREDIENT, INGREDIENT_Label
 ORDER BY OMOP, RXNORM, INGREDIENT, ANCESTOR;
 ```
 
-**Get Automatic Mappings**
+### Get Automatic Mappings
 - **Prepare Ontology Terms**
   - Query the HPO and DOID ontologies to retrieve:
     - Class names and definitions
     - DbXRefs to RxNorm
-    - Synonyms: _oboInOwl:hasExactSynonym_, _oboInOwl:hasBroadSynonym_, _oboInOwl:hasNarrowSynonym_, _oboInOwl:hasRelatedSynonym_
+    - Synonyms: `_oboInOwl:hasExactSynonym_`, `_oboInOwl:hasBroadSynonym_`, `_oboInOwl:hasNarrowSynonym_`, `_oboInOwl:hasRelatedSynonym_`
 
 - **Find Exact Matches**
   - Use the DbXRefs from each ontology to identify exact matches between RxNorm ingredients and each ontology
@@ -178,10 +182,10 @@ ORDER BY OMOP, RXNORM, INGREDIENT, ANCESTOR;
   - RxNorm ingredient codes are represented by their labels and ontology terms are represented by their label, definitions, and synonyms
   - Calculate cosine similarity between all RxNorm ingredient codes and ontology terms
 
-**Manual Mapping**
+### Perform Manual Mappings
   - All terms not mapped at child or ancestor level by automatic methods were then manually mapped.
-  - [DrugBank]()(January 2019) and [Zooma]()(January 2019) were used to search for additional mappings
-  - OWL constructors were utilized when a single ontology concept was unable to provide adequate coverage of the RxNorm ingredient codes (as shown in the table above).
+  - [DrugBank](https://www.drugbank.ca/)(January 2019) and [Zooma](https://www.ebi.ac.uk/spot/zooma/)(January 2019) were used to search for additional mappings
+  - OWL constructors were utilized when a single ontology concept was unable to provide adequate coverage of the RxNorm ingredient codes.
 
 <br>
 
@@ -191,14 +195,12 @@ ORDER BY OMOP, RXNORM, INGREDIENT, ANCESTOR;
 This [form](https://paper.dropbox.com/doc/PEDSnet-OMOP-Medication-Annotation-Verification--AaZ1p5D1bu8Yfc29uV9Kw4lYAg-zMHhOtnOYlUMY56H9YUZn) will be used to document our efforts to verify a random subset (n=111; 40% (n=58) of the constructor mappings, 20% of the manual mappings (n=45), and 8 unmapped terms) of the mappings between RxNorm ingredient codes and ontology terms from each of the ontologies. A total of 117 terms were verified.
 
 ### Spreadsheet
-The subset of randomly selected RxNorm ingredient codes that will be verified (n=111), can be found [here](https://docs.google.com/spreadsheets/d/1AUDpPicBOJ8SZmKKfx1JPOlvy26HreLgmWYPDwj3K94/edit#gid=0). For the purposes of this document, a screenshot of the table is also shown below (click on image to enlarge).
+The subset of randomly selected RxNorm ingredient codes (n=111) were verified , can be found [here](https://docs.google.com/spreadsheets/d/1AUDpPicBOJ8SZmKKfx1JPOlvy26HreLgmWYPwj3K94/edit#gid=0) by a professional pharmacist.
 
 ![](https://paper-attachments.dropbox.com/s_EA41505A959D446E458FEDB894A25FF3452F618A434B76A122CBEFDE42708CCC_1553900569637_Screen+Shot+2019-03-29+at+17.02.29.png)
 
-If you select the column heading and then hover your mouse over the cell, the definition of column will appear.
-
 ### Resources
-To verify or search the ontologies for alternative terms, please use the following:
+To verify or search the ontologies for alternative terms, the pharmacist was asked to use the following ontologies:
 - VO: http://www.violinet.org/vaccineontology/index.php
 - ChEBI: https://www.ebi.ac.uk/chebi/
 - PRO: https://proconsortium.org/pro/pro.shtml
@@ -207,9 +209,9 @@ To verify or search the ontologies for alternative terms, please use the followi
 <br>
 
 ### Verification Instructions
-- To verify each of the mappings, please work row-by-row considering each RxNorm ingredient code within the context of the ontology mappings that have been provided.
-- I recommend searching each RxNorm ingredient code in each of the ontology browsers (shown above) for all mappings you don’t agree with.
-- The goal is to find the best mapping between a single or if needed, multiple ontology terms and a RxNorm ingredient code. The mappings I am asking you to review were randomly selected from a larger subset of the most difficult to match, so I will not be surprised if your expertise results in updated mappings that make much more sense than what I originally provided.
+- Verify each of the mappings, row-by-row, considering each RxNorm ingredient code within the context of the ontology mappings that have been provided.
+- Search each RxNorm ingredient code in each of the ontology browsers (shown above) for all mappings you don’t agree with.
+- The goal is to find the best mapping between a single or if needed, multiple ontology terms and a RxNorm ingredient code.
 
 
 <br>
