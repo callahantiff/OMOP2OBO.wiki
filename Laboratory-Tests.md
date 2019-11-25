@@ -103,7 +103,7 @@ Two verification approaches were applied, the first was survey-based and the sec
 
 <img align="left" src="https://paper-attachments.dropbox.com/s_5866B8A7F7B26C02941B02A52E71B062AF39F9FCD04BB4613A960948A8348CDB_1554084824558_Screen+Shot+2019-03-31+at+20.12.38.png">
 
-A subset (n=270) of pediatric-specific laboratory test result mappings were independently validated by five domain experts (i.e. three pediatric clinicians, a PhD-level molecular biologist, and a master’s-level epidemiologist).
+A subset (n=270) of pediatric-specific laboratory test result mappings were independently validated by five domain experts (i.e. three pediatric clinicians, a PhD-level molecular biologist, and a master’s-level epidemiologist). The study was approved by the Colorado Multiple Institutional Review Board (15-0445).
 
 To perform this validation, a Qualtrics survey (see QR code) was designed so that each question featured a laboratory test description and set of reasonable HPO concepts.
 
