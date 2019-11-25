@@ -128,7 +128,7 @@ GROUP BY t0.OMOP_ID, t0.SNOMED_ID, t0.SNOMED_LABEL, MAX;
   - Query the HPO and DOID ontologies to retrieve:
     - Class names and definitions
     - DbXRefs to both SNOMED CT and the UMLS
-    - Synonyms: _oboInOwl:hasExactSynonym_, _oboInOwl:hasBroadSynonym_, _oboInOwl:hasNarrowSynonym_, _oboInOwl:hasRelatedSynonym_
+    - Synonyms: `oboInOwl:hasExactSynonym`, `oboInOwl:hasBroadSynonym`, `oboInOwl:hasNarrowSynonym`, `oboInOwl:hasRelatedSynonym`
 
 - **Find Exact Matches**
   - Use the DbXRefs from each ontology to identify exact matches between SNOMED CT and the UMLS to each ontology
@@ -140,7 +140,7 @@ GROUP BY t0.OMOP_ID, t0.SNOMED_ID, t0.SNOMED_LABEL, MAX;
 
 ### Perform Manual Mapping
 - All terms not mapped at child or ancestor level by automatic methods were then manually mapped.
-- OWL constructors were utilized when a single ontology concept was unable to provide adequate coverage of the SNOMED CT codes (as shown in the table above).
+- OWL constructors were utilized when a single ontology concept was unable to provide adequate coverage of the SNOMED CT codes.
 
 <br>
 
@@ -150,18 +150,18 @@ GROUP BY t0.OMOP_ID, t0.SNOMED_ID, t0.SNOMED_LABEL, MAX;
 This [form](https://paper.dropbox.com/doc/PEDSnet-OMOP-Condition-Annotation-Verification--AaPe9f5gcWDRQGgLj1UP3L95Ag-XSgIZ3tUDYNo6vQ5cwqt5) was used to document our efforts to verify a random subset (n=2,000) of the mappings between SNOMED CT codes and ontology terms from HPO and DOID.
 
 ### Spreadsheet
-A subset of randomly selected SNOMED CT codes were verified (n=2,000). A screenshot of the table is shown below.
+A subset of the most difficult to map `Manually Mapped` and `Manually Mapped - Constructor` mappings were randomly selected (n=2,0000) for verification by a medical resident. A screenshot of the table is shown below.
 
 ![](https://paper-attachments.dropbox.com/s_EA41505A959D446E458FEDB894A25FF3452F618A434B76A122CBEFDE42708CCC_1553900569637_Screen+Shot+2019-03-29+at+17.02.29.png)
 
 ### Resources
-To verify or search the ontologies for alternative terms, the following resources were used:
+To verify or search the ontologies for alternative terms, the clinician was asked to use the following ontologies:
 - DOID: http://disease-ontology.org/
 - HPO: https://hpo.jax.org/app/
 
 ### Verification Instructions
-- The goal is to find the best mapping between a SNOMED CT clinical code and an HPO and DOID code.
-- Verify each of the mappings row-by-row considering each SNOMED CT code within the context of the DOID and HPO mappings that have been provided.
+- Find the best mapping between a SNOMED CT clinical code and an HPO and DOID code.
+- Verify each of the mappings, row-by-row, considering each SNOMED CT code within the context of the DOID and HPO mappings that have been provided.
 - Search each SNOMED CT term in each of the ontology browsers (shown above) for all mappings you don’t agree with.
 
 <br>
