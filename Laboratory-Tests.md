@@ -1,36 +1,32 @@
-### Collaborators  
-- [Tiffany J. Callahan](https://github.com/callahantiff) (Primary Annotator) 
-- [Adrianne Stefanski](https://github.com/StefanskiAL) 
-Domain Experts:   
-
-**Clinicians** 🏥    
-  - [Tellen D. Bennett](https://github.com/tdbennett) 
-  - [James A. Feinstein](https://github.com/jamesfeinstein)
-  - Blake Martin   
-
-**Biocurators** 🖥️ 🔬 
-  - [Tiffany J. Callahan](https://github.com/callahantiff)
-  - [Adrianne Stefanski](https://github.com/StefanskiAL)
-  - [Nicole Vasilevsky](https://github.com/nicolevasilevsky)
-  - [Xingmin Aaron Zhang](https://github.com/kingmanzhang)
-  - [Leigh Carmody](https://github.com/LCCarmody)
-  - [Peter N. Robinson](https://github.com/pnrobinson) 
+## Collaborators  
+- [Adrianne Stefanski](https://github.com/StefanskiAL) - Biocurator 🔬
+- [Tellen D. Bennett](https://github.com/tdbennett) - Clinician 🏥 
+- [James A. Feinstein](https://github.com/jamesfeinstein) - Clinician 🏥 
+- Blake Martin - Clinician 🏥    
+- [Nicole Vasilevsky](https://github.com/nicolevasilevsky) - Biocurator 🔬
+- [Xingmin Aaron Zhang](https://github.com/kingmanzhang) - Biocurator 🔬
+- [Leigh Carmody](https://github.com/LCCarmody) - Biocurator 🔬
+- [Peter N. Robinson](https://github.com/pnrobinson) - Biocurator 🔬
 
 ______
-### Documentation  
-- [Annotation Spreadsheet](https://docs.google.com/spreadsheets/d/1Jfl7uLs9Ysj-U5gh-INyVsHXuXCC6-K6MG2YaRuebIw/edit#gid=2055990602)
+## Documentation  
+- [Annotation Spreadsheet](https://docs.google.com/spreadsheets/d/1Jfl7uLs9Ysj-U5gh-INyVsHXuXCC6-K6MG2YaRuebIw/edit#gid=1488037803)
 - [Verification Instructions](https://paper.dropbox.com/doc/PEDSnet-OMOP-Laboratory-Test-Result-Annotation--Aab~u45IVvVUbTZcJOnHSdrrAg-C1Zmf691Txfzlz1h4rTrN)
-- [Query](https://gist.githubusercontent.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f/raw/3f70684b0c6ba586351643890a8d0fa5e5a33524/PEDSnet_OMOP_Measurements.sql)
+- [SQL Query](https://gist.githubusercontent.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f/raw/3f70684b0c6ba586351643890a8d0fa5e5a33524/PEDSnet_OMOP_Measurements.sql)
 ______
 
-### Table of Contents
+## Table of Contents
   * [Background](#background)
   * [Concept Annotation](#concept-annotation)
-  * [Annotation Verification](#annotation-verification)
+  * [Annotation Verification](#annotation-verification)  
+  * [Annotation Results](#annotation-results)  
 
-______
-### Background 
-The goal of this project was to map condition codes drawn from the [Observational Medical Outcomes Partnership](https://www.ohdsi.org/data-standardization/the-common-data-model/) (OMOP) common data model to the [Open Biomedical Ontologies](http://www.obofoundry.org/) (OBO). Specifically, we annotated all unique [LOINC](https://www.snomed.org/snomed-ct/why-snomed-ct) codes assigned to at least 1 patient (n=29,128 codes) to two OBO ontologies. 
+<br>
+
+***  
+
+## Background 
+The goal of this project was to map measurement results drawn from the [Observational Medical Outcomes Partnership](https://www.ohdsi.org/data-standardization/the-common-data-model/) (OMOP) common data model to the [Open Biomedical Ontologies](http://www.obofoundry.org/) (OBO). Specifically, we aimed to annotate all unique test  results [LOINC](https://www.snomed.org/snomed-ct/why-snomed-ct) codes assigned to at least 1 patient (n=902 codes; 2,731 test results) to an OBO ontology. 
 
   > “The Open Biological and Biomedical Ontology (OBO) Foundry is a collective of ontology developers that are committed to collaboration and adherence to shared principles. The mission of the OBO Foundry is to develop a family of interoperable ontologies that are both logically well-formed and scientifically accurate.” -OBO Foundry
 
@@ -38,27 +34,31 @@ Currently, there are very few annotations (i.e. mappings or connecting of simila
 
 This task will use the Human Phenotype Ontology (HPO) and the Human Disease Ontology (DOID):
 
-**[Human Phenotype Ontology (HPO)]()**
-  > The Human Phenotype Ontology (HPO) provides a standardized vocabulary of phenotypic abnormalities encountered in human disease. Each term in the HPO describes a phenotypic abnormality, such as Atrial septal defect.  - HPO
+### Human Phenotype Ontology
+  > The [Human Phenotype Ontology (HPO)](https://hpo.jax.org/) provides a standardized vocabulary of phenotypic abnormalities encountered in human disease. Each term in the HPO describes a phenotypic abnormality, such as Atrial septal defect.
 
 <br>
 
-### Concept Annotation
-Our goal, was to map all unique LOINC laboratory test results (i.e. low, normal, or high), assigned to at least one pediatric patient, to HPO. For laboratory tests, each result is considered independently in order to find the best possible mapping to an ontology concept. The table below provides an example of what a mapping looks like: 
-Our goal, is to map all unique concepts assigned to at least one pediatric patient, across four clinical domains (i.e. conditions or diagnoses, medications, laboratory measurements, and procedures). This form will be used to document our efforts to verify a subset of the 2,735 mappings between a LOINC laboratory result and an ontology term from the HPO. See example mappings below:
+***  
+
+## Concept Annotation
+Our goal, was to map all unique LOINC laboratory test results (i.e. low, normal, or high), assigned to at least one pediatric patient, to HPO. For laboratory tests, each result is considered independently in order to find the best possible mapping to an ontology concept.
+
+### Examples
 
 | LOINC                                                         | Result | HPO                                                 |
 | ------------------------------------------------------------- | ------ | --------------------------------------------------- |
-| LOINC_28606-2 : 1-Methylhistidine/Creatinine [Ratio] in Urine | Low    | Decreased urinary 1-methylhistidine                 |
-| LOINC_28606-2 : 1-Methylhistidine/Creatinine [Ratio] in Urine | Normal | NOT(Abnormal urinary methylhistidine concentration) |
-| LOINC_28606-2 : 1-Methylhistidine/Creatinine [Ratio] in Urine | High   | Increased urinary 1-methylhistine                   |
+| LOINC_28606-2 : 1-Methylhistidine/Creatinine [Ratio] in Urine | Low    | Decreased urinary 1-methylhistidine ([`HP_0410314`](https://www.ebi.ac.uk/ols/ontologies/hp/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FHP_0410314))                 |
+| LOINC_28606-2 : 1-Methylhistidine/Creatinine [Ratio] in Urine | Normal | NOT(Abnormal urinary 1-methylhistidine concentration) ([`HP_0410313`](https://www.ebi.ac.uk/ols/ontologies/hp/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FHP_0410313))   |
+| LOINC_28606-2 : 1-Methylhistidine/Creatinine [Ratio] in Urine | High   | Increased urinary 1-methylhistine ([`HP_0410315`](https://www.ebi.ac.uk/ols/ontologies/hp/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FHP_0410315))  
+
+<br>
+
+**The following tasks were performed to map LOINC laboratory test results to the HPO:**
 
 
-The following tasks were performed to map our LOINC laboratory test results to the HPO:
-
-
-**Export LOINC Laboratory test Results**  
-- Export each SNOMED CT id and it’s most senior ancestors from a pediatric instance of the OMOP common data model. The SQL code that was used to retrieve these codes is stored as a GitHub Gist and can be found [here](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f). For convenience, the queries are also shown below:
+### Export LOINC Laboratory test Results 
+- Export each LOINC id and it’s ancestors from a pediatric (CHCO) instance of the OMOP common data model (data exported October, 2018). The SQL code that was used to retrieve these codes is stored as a GitHub Gist and can be found [here](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f). For convenience, the queries are also shown below:
 
 ```sql
 -- MEASUREMENTS: compute a new variable that provides an indicator for each patient's lab result versus their 
@@ -94,8 +94,12 @@ ORDER BY measurement_concept_id, result DESC;
 
 <br>
 
-### Annotation Verification
-#### Annotation Survey
+***  
+
+## Annotation Verification
+Two verification approaches were applied, the first was survey-based and the second involved manual mapping verification by a professional biocurator.
+
+### Annotation Survey
 
 <img align="left" src="https://paper-attachments.dropbox.com/s_5866B8A7F7B26C02941B02A52E71B062AF39F9FCD04BB4613A960948A8348CDB_1554084824558_Screen+Shot+2019-03-31+at+20.12.38.png">
 
@@ -107,16 +111,34 @@ The survey was completed by all experts between October and December (2018). Aft
 
 ----------
 
-#### Spreadsheet
-The subset of randomly selected LOINC codes that will be verified (n=731 lab tests), can be found here. For the purposes of this document, a screenshot of the table is also shown below (click on image to enlarge).
+### Biocurator Verification
+The subset of 691 randomly selected LOINC codes were verified by a professional biocurator. A screenshot of the verification table is shown below. Additional information on this mapping process, including the new terms we requested in order to complete this mapping, can be found in the [Human Phenotype Ontology GitHub tracker](https://github.com/obophenotype/human-phenotype-ontology/issues/created_by/callahantiff).
 
 ![](https://paper-attachments.dropbox.com/s_5866B8A7F7B26C02941B02A52E71B062AF39F9FCD04BB4613A960948A8348CDB_1554077271741_Screen+Shot+2019-03-31+at+18.03.24.png)
 
-#### Resources
-To verify or search the ontologies for alternative terms, please use the following:
+### Resources
+To verify or search the ontologies for alternative terms, the biocurator was asked to use the following resource:
 - HPO: https://hpo.jax.org/app/
 
-#### Verification Instructions
-- To verify each of the mappings, please work row-by-row considering each LOINC lab result code within the context of the HPO mappings that have been provided.
+### Verification Instructions
+- Verify each of the mappings, row-by-row considering each LOINC lab code result cwithin the context of the HPO mappings that have been provided.
 - The goal is to find the best mapping between a single ontology term and a LOINC laboratory test result.
-- Additional information on this mapping process, including the new terms we requested in order to complete this mapping, can be found in the [Human Phenotype Ontology GitHub tracker](https://github.com/obophenotype/human-phenotype-ontology/issues/created_by/callahantiff).
+
+<br>
+
+***  
+
+## Annotation Results
+
+### Time line
+Mapping (10/2018-11-2019); Clinician verification (survey) (10/2019-12/2018); Biocurator verification (01/2019-03/2019); Mapping finalized (10/13/2019) 
+
+### Mapping Categories  
+We completed the mapping of 902 unique measurements and 2,731 unique measurement results.
+
+Mapping Type | Count
+:--: | :--: 
+Manually Mapped | 2593
+UnMapped | 138
+   
+
