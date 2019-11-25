@@ -171,9 +171,10 @@ To verify or search the ontologies for alternative terms, please use the followi
 ## Annotation Results
 
 ### Time line
-Mapping (10/2018-11-2019); Clinician verification (04/2019-06/2019); Mapping finalized (11/20/19)  
+Mapping (10/2018-11/2019); Clinician verification (04/2019-06/2019); Mapping finalized (11/20/19)  
 
 ### Mapping Categories  
+We completed the mapping of 29,128 unique conditions.
 
 Mapping Type | HPO Count | DOID Count
 :--: | :--: | :--:
