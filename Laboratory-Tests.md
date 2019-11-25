@@ -109,18 +109,16 @@ To perform this validation, a Qualtrics survey (see QR code) was designed so tha
 
 The survey was completed by all experts between October and December (2018). After completion, any laboratory test mapping that did not meet agreement by at least one clinician and both the biologist/epidemiologist were re-evaluated with one clinician until consensus was reached (n=58 lab results). These terms were additionally vetted on the [loinc2hpoAnnotation GitHub tracker](https://github.com/TheJacksonLaboratory/loinc2hpoAnnotation/issues) by the entire team of HPO biocurators.
 
-----------
-
 ### Biocurator Verification
 The subset of 691 randomly selected LOINC codes were verified by a professional biocurator. A screenshot of the verification table is shown below. Additional information on this mapping process, including the new terms we requested in order to complete this mapping, can be found in the [Human Phenotype Ontology GitHub tracker](https://github.com/obophenotype/human-phenotype-ontology/issues/created_by/callahantiff).
 
 ![](https://paper-attachments.dropbox.com/s_5866B8A7F7B26C02941B02A52E71B062AF39F9FCD04BB4613A960948A8348CDB_1554077271741_Screen+Shot+2019-03-31+at+18.03.24.png)
 
-### Resources
+#### Resources
 To verify or search the ontologies for alternative terms, the biocurator was asked to use the following resource:
 - HPO: https://hpo.jax.org/app/
 
-### Verification Instructions
+#### Verification Instructions
 - Verify each of the mappings, row-by-row considering each LOINC lab code result cwithin the context of the HPO mappings that have been provided.
 - The goal is to find the best mapping between a single ontology term and a LOINC laboratory test result.
 
