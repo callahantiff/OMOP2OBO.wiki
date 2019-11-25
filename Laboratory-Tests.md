@@ -109,6 +109,9 @@ To perform this validation, a Qualtrics survey (see QR code) was designed so tha
 
 The survey was completed by all experts between October and December (2018). After completion, any laboratory test mapping that did not meet agreement by at least one clinician and both the biologist/epidemiologist were re-evaluated with one clinician until consensus was reached (n=58 lab results). These terms were additionally vetted on the [loinc2hpoAnnotation GitHub tracker](https://github.com/TheJacksonLaboratory/loinc2hpoAnnotation/issues) by the entire team of HPO biocurators.
 
+_Results_. Agreement on mapping was 95.9% between the clinicians, 79.3% between the epidemiologist and biologist, and 90.7% between the clinicians and the biologist and epidemiologist. The best mapping across all experts, was 92% in agreement with existing LOINC2HPO mappings.
+
+
 ### Biocurator Verification
 The subset of 691 randomly selected LOINC codes were verified by a professional biocurator. A screenshot of the verification table is shown below. Additional information on this mapping process, including the new terms we requested in order to complete this mapping, can be found in the [Human Phenotype Ontology GitHub tracker](https://github.com/obophenotype/human-phenotype-ontology/issues/created_by/callahantiff).
 
