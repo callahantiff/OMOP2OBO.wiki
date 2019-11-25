@@ -19,7 +19,7 @@ ______
 ***  
 
 ## Background 
-The goal of this project was to map medication codes drawn from the [Observational Medical Outcomes Partnership](https://www.ohdsi.org/data-standardization/the-common-data-model/) (OMOP) common data model to the [Open Biomedical Ontologies](http://www.obofoundry.org/) (OBO). Specifically, we aimed to annotate all unique RxNorm ingredients codes assigned to at least 1 patient (n=8,647 codes) to four [Open Biomedical Ontologies (OBO)](https://proconsortium.org/pro/pro.shtml). 
+The goal of this project was to map medication codes drawn from the [Observational Medical Outcomes Partnership](https://www.ohdsi.org/data-standardization/the-common-data-model/) (OMOP) common data model to the [Open Biomedical Ontologies](http://www.obofoundry.org/) (OBO). Specifically, we aimed to annotate all unique RxNorm ingredients codes assigned to at least 1 patient (n=8,647 drugs; 1,660 ingredients) to four [Open Biomedical Ontologies (OBO)](https://proconsortium.org/pro/pro.shtml). 
 
   > “The Open Biological and Biomedical Ontology (OBO) Foundry is a collective of ontology developers that are committed to collaboration and adherence to shared principles. The mission of the OBO Foundry is to develop a family of interoperable ontologies that are both logically well-formed and scientifically accurate.” -OBO Foundry
 
