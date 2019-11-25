@@ -1,14 +1,10 @@
 ## Collaborators  
-### Clinicians 🏥    
-  - [Jordan Wryra](https://github.com/jwyrwa)   
-
-### Biocurators 🖥️ 🔬    
-  - [Tiffany J. Callahan](https://github.com/callahantiff) (Primary Annotator) 
+- [Jordan Wryra](https://github.com/jwyrwa) - Clinician 🏥   
 ______
 ## Documentation  
 - [Annotation Spreadsheet](https://docs.google.com/spreadsheets/d/1AUDpPicBOJ8SZmKKfx1JPOlvy26HreLgmWYPDwj3K94/edit#gid=0)
 - [Annotation Verification Instructions](https://paper.dropbox.com/doc/PEDSnet-OMOP-Condition-Annotation-Verification--AaZuVqmRzaaC0SQ0h6XuzqnAAg-XSgIZ3tUDYNo6vQ5cwqt5)
-- [Query](https://gist.githubusercontent.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f/raw/3f70684b0c6ba586351643890a8d0fa5e5a33524/PEDSnet_OMOP_Conditions.sql)
+- [SQL Query](https://gist.githubusercontent.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f/raw/3f70684b0c6ba586351643890a8d0fa5e5a33524/PEDSnet_OMOP_Conditions.sql)
 ______
 
 ## Table of Contents
@@ -166,13 +162,29 @@ To verify or search the ontologies for alternative terms, please use the followi
 ### Verification Instructions
 - To verify each of the mappings, please work row-by-row considering each SNOMED CT code within the context of the DOID and HPO mappings that have been provided.
 - I recommend searching each SNOMED CT term in each of the ontology browsers (shown above) for all mappings you don’t agree with.
-- The goal is to find the best mapping between a single or if needed, multiple ontology terms and a SNOMED CT code. The mappings I am asking you to review were randomly selected from a larger subset of the most difficult to match, so I will not be surprised if your expertise results in updated mappings that make much more sense than what I originally provided. 
+- The goal is to find the best mapping between a SNOMED CT clinical code and an HPO and DOID code.
 
 <br>
 
 ***  
 
-## Mapping Results
+## Annotation Results
 
 ### Time line
-Mapping (10/2018-11-2019); Clinician verification (04/2019-06/2019)  
+Mapping (10/2018-11-2019); Clinician verification (04/2019-06/2019); Mapping finalized (11/20/19)  
+
+### Mapping Categories  
+
+Mapping Type | HPO Count | DOID Count
+:--: | :--: | :--:
+Automatically Mapped | 2,923 | 3,360
+Automatically Mapped - Ancestor | 1,961 | 2,932
+Manually Mapped | 4,916 | 4,907
+Manually Mapped - Synonym | 2,054 | 1,557
+Manually Mapped - Constructor | 9,996 | 4,084
+UnMapped - Finding or Sign/Symptom | 347 | 5443     
+UnMapped - Carrier Status | 23 | 23     
+UnMapped - Complication (Non-Organic) | 943 | 943     
+UnMapped - Adverse Reaction | 957 | 957     
+UnMapped - Injury | 5279 | 347     
+UnMapped - No Applicable Ontology Concept | 145 | 59     
