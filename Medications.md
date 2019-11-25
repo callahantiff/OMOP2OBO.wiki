@@ -1,29 +1,29 @@
-### Collaborators  
-**Pharmacist** 💊    
-  - Jessica Sinclair   
-
-**Biocurator** 🖥️ 🔬    
-  - [Tiffany J. Callahan](https://github.com/callahantiff)
+## Collaborators  
+- Jessica Sinclair - Pharmacist 💊   
 ______
-### Documentation  
-- [Annotation Spreadsheet](https://docs.google.com/spreadsheets/d/1AUDpPicBOJ8SZmKKfx1JPOlvy26HreLgmWYPDwj3K94/edit#gid=0)
+## Documentation  
+- [Annotation Spreadsheet](https://docs.google.com/spreadsheets/d/1AUDpPicBOJ8SZmKKfx1JPOlvy26HreLgmWYPDwj3K94/edit#gid=541988406)
 - [Verification Instructions](https://paper.dropbox.com/doc/PEDSnet-OMOP-Medication-Annotation-Verification--AaZ1p5D1bu8Yfc29uV9Kw4lYAg-zMHhOtnOYlUMY56H9YUZn)
-- [Query](https://gist.githubusercontent.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f/raw/3f70684b0c6ba586351643890a8d0fa5e5a33524/PEDSnet_OMOP_Medications.sql)
+- [SQL Query](https://gist.githubusercontent.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f/raw/3f70684b0c6ba586351643890a8d0fa5e5a33524/PEDSnet_OMOP_Medications.sql)
 ______
 
-### Table of Contents
+## Table of Contents
   * [Background](#background)
   * [Concept Annotation](#concept-annotation)
-  * [Annotation Verification](#annotation-verification)
-
+  * [Annotation Verification](#annotation-verification)  
+  * [Annotation Results](#annotation-results)  
 ______
-### Background 
+
+<br>
+
+***  
+
+## Background 
 The goal of this project was to map condition codes drawn from the [Observational Medical Outcomes Partnership](https://www.ohdsi.org/data-standardization/the-common-data-model/) (OMOP) common data model to the [Open Biomedical Ontologies](http://www.obofoundry.org/) (OBO). Specifically, we annotated all unique RxNorm ingredients codes assigned to at least 1 patient (n=8,647 codes) to four [Open Biomedical Ontologies (OBO)](https://proconsortium.org/pro/pro.shtml). 
 
   > “The Open Biological and Biomedical Ontology (OBO) Foundry is a collective of ontology developers that are committed to collaboration and adherence to shared principles. The mission of the OBO Foundry is to develop a family of interoperable ontologies that are both logically well-formed and scientifically accurate.” -OBO Foundry
 
 Currently, there are very few annotations (i.e. mappings or connecting of similar concepts from different sources) that exist between clinical terminologies and the OBO ontologies. Creating these mappings enables transition into a reproducible research framework where clinical observations can be viewed within the context of their underlying molecular mechanism(s). This task will use the following ontologies:
-
 
 - **[Chemical Entities of Biological Interest (ChEBI)](https://www.ebi.ac.uk/chebi/)**
   > Chemical Entities of Biological Interest (ChEBI) is a freely available dictionary of molecular entities focused on ‘small’ chemical compounds. The term ‘molecular entity’ refers to any constitutionally or isotopically distinct atom, molecule, ion, ion pair, radical, radical ion, complex, conformer, etc., identifiable as a separately distinguishable entity. The molecular entities in question are either products of nature or synthetic products used to intervene in the processes of living organisms.  - ChEBI
@@ -42,52 +42,24 @@ Currently, there are very few annotations (i.e. mappings or connecting of simila
 
 <br>
 
-### Concept Annotation
+***  
+
+## Concept Annotation
 Our goal, is to map all unique concepts assigned to at least one pediatric patient, across four clinical domains (i.e. conditions or diagnoses, medications, laboratory measurements, and procedures). For medications, in the best case scenario, each ingredient can be mapped (exactly) to an ontology concept. Unfortunately, that does not work for all ingredients so there are times when other types of mapping are needed (examples included below):
 - **Exact mapping**: ingredient term maps exactly to an ontology term
 - **Synonym mapping**: ingredient synonym maps exactly to an ontology term
 - **Ancestor mapping**: a manual mapping is made to an ontology term that broadly represents an ingredient
 - **Constructor mapping**: a manually constructed mapping from an ingredient (or each part of an ingredient) to more than 1 ontology concept (mappings can be made to more than just a single ontology)
 
-<u>To give you a sense of what this process looks like, see the examples below</u>:
-- Each medication is mapped to its ingredients, for example (RxNorm ID:541363) - Adderall 30 MG Oral Tablet (Amphetamine aspartate 7.5 MG / Amphetamine Sulfate 7.5 MG / Dextroamphetamine saccharate 7.5 MG / Dextroamphetamine Sulfate 7.5 MG Oral Tablet)
-  - Ingredients:
-    - RxNorm_3287: Dextroamphetamine Sulfate
-    - RxNorm_81952: Amphetamine Sulfate
-    - RxNorm_221057: Amphetamine Aspartate
-    - RxNorm_221088: Dextroamphetamine Saccharate
+### Examples  
+To give you a sense of what this process looks like, see the examples below:
 
-Then, each ingredient is mapped to ontologies (_using different medication ingredients in this example_):  
-
-**Example 1 - Exact Mapping**
-- RxNorm ID_10502: Thioridazine 25 MG Oral Tablet —> has ingredient thioridazine, **which maps to** CHEBI_9566 (thioridazine)
-
-**Example 2 - Synonym Mapping**
-- RxNorm_7652598: Typhoid Vaccine Live Ty21a 2000000000 UNT Delayed Release Oral Capsule —> has brand name Vivotif, **which maps to** (VO_0000120) (Vivotif (USA)
-
-**Example 3 - Ancestor Mapping**
-- RxNorm_1232150: Aflibercept —> has no exact mappings to any ontology, the best option is to map it to CHEBI_65207: vascular endothelial growth factor receptor antagonist
-
-**Example 4 - Constructor Mapping**
-- RxNorm_763096: Poliovirus Vaccine Inactivated, Type 1 (Mahoney)
-- NCBITaxon_1208: Human poliovirus 1 Mahoney
-- VO_0000664: Poliovirus vaccine
-- VO_0000712: Inactivated viral vaccine
-
-______
-
-This form will be used to document our efforts to verify a random subset (n=111 codes) of the mappings between RxNorm codes and ontology terms from VO, ChEBI, NCBITaxon, and PRO. See an example of a mapping to each ontology below.
-
-| RxNorm                                   | Ontology         | Mapping                                                                     |
-| ---------------------------------------- | ---------------- | --------------------------------------------------------------------------- |
-| Ibandronic Acid                          | ChEBI            | 1,1-bis(phosphonic acid)                                                    |
-| Acellular Pertussis Vaccine, Inactivated | VO               | AND(acellular vaccine, bordetella, pertussis vaccine, inactivated vaccine) |
-| Agkistrodon Piscivorus Antivenin         | NCBITaxon, ChEBI | AND(Agkistrodon piscivorus, antidote)                                     |
-| Abatacept                                | PRO, ChEBI       | AND(Inhibitor, T-lymphocyte activation antigen CD80 (human))              |
-
-<!-- <u>Notes</u>: The "," is used here to separate multiple ontology concepts. The Web Ontology Language (OWL) allows us to combine existing ontology concepts in specific ways through the use of class constructors. Here, the “AND” is one example which we used above to create a new concept, which represents the intersection of several ontology concepts.--->
-
-The following tasks were performed to map our RxNorm ingredient codes to the ontologies mentioned above:  
+Example | Drug | Ingredient | Ontology Mapping  
+:--:|:--:|:--:|:--:  
+Exact Mapping | RxNorm ID_10502:Thioridazine 25 MG Oral Tablet | thioridazine | thioridazine ([`CHEBI_9566`](https://www.ebi.ac.uk/ols/ontologies/chebi/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_9566))  
+Synonym Mapping | RxNorm_7652598:Typhoid Vaccine Live Ty21a 2000000000 UNT Delayed Release Oral Capsule | Vivotif | Vivotif (USA) ([`VO_0000120`](https://www.ebi.ac.uk/ols/ontologies/vo/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FVO_0000120))  
+Ancestor Mapping | RxNorm_1232150:Aflibercept | Aflibercept | vascular endothelial growth factor receptor antagonist ([`CHEBI_65207`](https://www.ebi.ac.uk/ols/ontologies/chebi/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_65207))
+Constructor Mapping | RxNorm_763096:Poliovirus Vaccine Inactivated, Type 1 (Mahoney) | Poliovirus Vaccine Inactivated, Type 1 | Human poliovirus 1 Mahoney ([`NCBITaxon_12081`](https://www.ebi.ac.uk/ols/ontologies/ncbitaxon/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCBITaxon_12081)) <br> Poliovirus vaccine ([`VO_0000664`](https://www.ebi.ac.uk/ols/ontologies/vo/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FVO_0000664)) <br> Inactivated viral vaccine ([`VO_0000712`](https://www.ebi.ac.uk/ols/ontologies/vo/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FVO_0000712)) 
 
 **Export RxNorm Ingredient Concepts**  
 - Export each RxNorm ingredient code and it’s VA classification from a pediatric instance of the OMOP common data model. The SQL code that was used to retrieve these codes is stored as a GitHub Gist and can be found [here](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f). For convenience, the queries are also shown below:
@@ -213,24 +185,51 @@ ORDER BY OMOP, RXNORM, INGREDIENT, ANCESTOR;
 
 <br>
 
-### Annotation Verification
+***  
+
+## Annotation Verification
 This [form](https://paper.dropbox.com/doc/PEDSnet-OMOP-Medication-Annotation-Verification--AaZ1p5D1bu8Yfc29uV9Kw4lYAg-zMHhOtnOYlUMY56H9YUZn) will be used to document our efforts to verify a random subset (n=111; 40% (n=58) of the constructor mappings, 20% of the manual mappings (n=45), and 8 unmapped terms) of the mappings between RxNorm ingredient codes and ontology terms from each of the ontologies. A total of 117 terms were verified.
 
-#### Spreadsheet
+### Spreadsheet
 The subset of randomly selected RxNorm ingredient codes that will be verified (n=111), can be found [here](https://docs.google.com/spreadsheets/d/1AUDpPicBOJ8SZmKKfx1JPOlvy26HreLgmWYPDwj3K94/edit#gid=0). For the purposes of this document, a screenshot of the table is also shown below (click on image to enlarge).
 
 ![](https://paper-attachments.dropbox.com/s_EA41505A959D446E458FEDB894A25FF3452F618A434B76A122CBEFDE42708CCC_1553900569637_Screen+Shot+2019-03-29+at+17.02.29.png)
 
 If you select the column heading and then hover your mouse over the cell, the definition of column will appear.
 
-#### Resources
+### Resources
 To verify or search the ontologies for alternative terms, please use the following:
 - VO: http://www.violinet.org/vaccineontology/index.php
 - ChEBI: https://www.ebi.ac.uk/chebi/
 - PRO: https://proconsortium.org/pro/pro.shtml
 - NCBITaxon: https://github.com/obophenotype/ncbitaxon
 
-#### Verification Instructions
+<br>
+
+### Verification Instructions
 - To verify each of the mappings, please work row-by-row considering each RxNorm ingredient code within the context of the ontology mappings that have been provided.
 - I recommend searching each RxNorm ingredient code in each of the ontology browsers (shown above) for all mappings you don’t agree with.
 - The goal is to find the best mapping between a single or if needed, multiple ontology terms and a RxNorm ingredient code. The mappings I am asking you to review were randomly selected from a larger subset of the most difficult to match, so I will not be surprised if your expertise results in updated mappings that make much more sense than what I originally provided.
+
+
+<br>
+
+***  
+
+## Annotation Results
+
+### Time line
+Mapping (01/2019-10/2019); Pharmacist verification (02/2019-04/2019); Mapping finalized (10/10/19)  
+
+### Mapping Categories 
+We completed the mapping of 8,647 unique medications and 1,660 unique ingredients.
+
+Mapping Type | Count
+:--: | :--: 
+Automatically Mapped | 1071
+Manually Mapped - Exact | 42
+Manually Mapped - Synonym | 164
+Manually Mapped | 91
+Manually Mapped - Constructor | 292
+UnMapped | 0       
+
