@@ -39,7 +39,13 @@ In the best case scenario, each SNOMED CT code can be mapped (exactly) to an ont
 - **Exact mapping**: clinical code maps exactly to an ontology term
 - **Synonym mapping**: clinical code synonym maps exactly to an ontology term
 - **Ancestor mapping**: a manual mapping is made to an ontology term that broadly represents a clinical code 
-- **Constructor mapping**: a manually constructed mapping from a clinical code to more than 1 ontology concept (mappings can be made to more than just a single ontology)
+- **Constructor mapping**: a manually constructed mapping from a clinical code to more than 1 ontology concept (mappings can be made to more than just a single ontology)  
+- **UnMapped**: there are several types of ways a codes can qualify as being unmapped: 
+  - `INJURY`: codes traumatic injuries and codes with a semantic type of `Injury or Poisoning` (not including adverse reactions).     
+  - `ADVERSE REACTION`: codes about adverse medication or drug reactions.      
+  - `FINDING/SIGN OR SYMPTOM`: codes about or with a semantic type of `finding` (not mapped to DOID).       
+  - `COMPLICATION`: codes which resulted as a complication of a surgical procedure, prosthesis, implant or other non-organically caused injury or outcome.      
+  - `NONE`: any "at risk" codes, codes about sexual orientation, physical abuse, accidents caused by patient (e.g. vehicle accidents or accidental harm caused to another person), and any other code that cannot be reasonably mapped to an existing ontology concept.       
 
 ### Examples
 To give you a sense of what this process looks like, see examples below:
@@ -139,7 +145,7 @@ GROUP BY t0.OMOP_ID, t0.SNOMED_ID, t0.SNOMED_LABEL, MAX;
   - Calculate cosine similarity between all SNOMED CT codes and ontology terms
 
 ### Perform Manual Mapping
-- All terms not mapped at child or ancestor level by automatic methods were then manually mapped.
+All terms not mapped at child or ancestor level by automatic methods were then manually mapped.  
 - OWL constructors were utilized when a single ontology concept was unable to provide adequate coverage of the SNOMED CT codes.
 
 <br>
