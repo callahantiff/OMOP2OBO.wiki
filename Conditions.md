@@ -41,11 +41,11 @@ In the best case scenario, each SNOMED CT code can be mapped (exactly) to an ont
 - **Ancestor mapping**: a manual mapping is made to an ontology term that broadly represents a clinical code 
 - **Constructor mapping**: a manually constructed mapping from a clinical code to more than 1 ontology concept (mappings can be made to more than just a single ontology)  
 - **UnMapped**: there are several types of ways a codes can qualify as being unmapped: 
-  - `INJURY`: codes traumatic injuries and codes with a semantic type of `Injury or Poisoning` (not including adverse reactions).     
+  - `INJURY`: codes traumatic injuries, including non-organic fractures, and codes with a semantic type of `Injury or Poisoning` (not including adverse reactions).     
   - `ADVERSE REACTION`: codes about adverse medication or drug reactions.      
   - `FINDING/SIGN OR SYMPTOM`: codes about or with a semantic type of `finding` (not mapped to DOID).       
   - `COMPLICATION`: codes which resulted as a complication of a surgical procedure, prosthesis, implant or other non-organically caused injury or outcome.      
-  - `CARRIER`: codes which describe a patient or family member as being a carrier of a disease.  
+  - `CARRIER STATUS`: codes which describe a patient or family member as being a carrier of a disease.  
   - `NONE`: any "at risk" codes, codes about sexual orientation, physical abuse, accidents caused by patient (e.g. vehicle accidents or accidental harm caused to another person), and any other code that cannot be reasonably mapped to an existing ontology concept.       
 
 ### Examples
