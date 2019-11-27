@@ -1,5 +1,5 @@
 ## Collaborators  
-- [Jordan Wryra](https://github.com/jwyrwa) - Clinician 🏥   
+- [Jordan Wyrwa](https://github.com/jwyrwa) - Clinician 🏥   
 ______
 ## Documentation  
 - [Annotation Spreadsheet](https://docs.google.com/spreadsheets/d/1Hk38dlqiTA5KYj5TroakIjSKRybnef_KoqyiFGRYdUs/edit#gid=1748416551)
