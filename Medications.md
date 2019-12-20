@@ -74,6 +74,7 @@ de.drug_concept_id AS OMOP,
 c.concept_code AS RxNorm,
 c.concept_name AS RxNorm_Label,
 STRING_AGG(DISTINCT(s.concept_synonym_name), "|") AS RxNorm_SYNONYM,
+ingc.concept_code AS Ingredient_OMOP,
 ingc.concept_code AS Ingredient,
 ingc.concept_name AS Ingredient_Label,
 STRING_AGG(DISTINCT(s2.concept_synonym_name), "|") AS Ingredient_SYNONYM
