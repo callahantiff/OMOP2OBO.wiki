@@ -96,8 +96,8 @@ AND ingc.vocabulary_id IN ("RxNorm")
 AND ingc.domain_id = "Drug"
 AND ingc.concept_class_id = "Ingredient"
 
-GROUP BY OMOP, RXNORM, RXNORM_Label, INGREDIENT, INGREDIENT_Label
-ORDER BY OMOP, RXNORM, INGREDIENT;
+GROUP BY OMOP, RxNorm, RxNorm_Label, Ingredient, Ingredient_Label
+ORDER BY OMOP, RxNorm, Ingredient;
 ```
 
 ### Get Automatic Mappings
