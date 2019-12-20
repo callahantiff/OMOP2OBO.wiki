@@ -67,62 +67,37 @@ Constructor Mapping | SNOMED_CT_787001:Rheumatic mitral stenosis with regurgitat
 - Export each SNOMED CT id and it’s ancestor concepts from a pediatric (CHCO) instance of the OMOP common data model (data exported October, 2018). The SQL code that was used to retrieve these codes is stored as a GitHub Gist and can be found [here](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f). For convenience, the queries are also shown below:
 
 ```sql
--- CONDITIONS: this query queries two steps, where the results from the first query are saved as a temp table that's queried in the second step
-
-----------------------------------------------------
--- QUERY 1
-----------------------------------------------------
--- STEP 1: Create a temp table to store results
 SELECT
 co.condition_concept_id AS OMOP_ID,
-c.concept_code AS SNOMED_ID,
-c.concept_name AS SNOMED_Label,
-c2.concept_code AS ICD,
-c2.concept_name AS ICD_Label,
-crc.concept_code AS Ancestor_ID,
-crc.concept_name AS Ancestor_Label,
-cr.relationship_id AS REL,
-ca.min_levels_of_separation AS MIN,
-ca.max_levels_of_separation AS MAX
+d.concept_code AS SNOMED_ID,
+d.concept_name AS SNOMED_Label,
+STRING_AGG(DISTINCT(s.concept_synonym_name), "|") AS SNOMED_SYNONYM,
+STRING_AGG(DISTINCT(a.concept_code), "|") AS ANCESTOR_ID,
+STRING_AGG(DISTINCT(a.concept_name), "|") AS ANCESTOR_LABEL,
+STRING_AGG(DISTINCT(s2.concept_synonym_name), "|") AS ANCESTOR_SYNONYM
 
-FROM DB.condition_occurrence co
-JOIN DB.concept c
-ON c.concept_id = co.condition_concept_id
-JOIN DB.concept sc
-ON sc.concept_id = co.condition_source_concept_id
-JOIN DB.concept_relationship cr
-on co.condition_concept_id = cr.concept_id_1
-JOIN DB.concept crc
-on cr.concept_id_2 = crc.concept_id
-INNER JOIN DB.concept_ancestor ca
-ON cr.concept_id_2 = ca.descendant_concept_id
-INNER JOIN DB.concept ac
-ON ca.ancestor_concept_id = ac.concept_id
-JOIN DB.concept c2
-ON c2.concept_id = co.condition_source_concept_id
+FROM CHCO_DeID_Oct2018.condition_occurrence co
+JOIN CHCO_DeID_Oct2018.concept d
+ON d.concept_id = co.condition_concept_id
+JOIN CHCO_DeID_Oct2018.concept_synonym s
+ON d.concept_id = s.concept_id
+JOIN CHCO_DeID_Oct2018.concept_ancestor ca
+ON d.concept_id = ca.descendant_concept_id
+JOIN CHCO_DeID_Oct2018.concept a
+ON a.concept_id = ca.ancestor_concept_id
+JOIN CHCO_DeID_Oct2018.concept_synonym s2
+ON a.concept_id = s2.concept_id
 
-WHERE c.vocabulary_id = "SNOMED"
-AND c.domain_id = "Condition"
-AND crc.vocabulary_id = "SNOMED"
-AND crc.domain_id = "Condition"
-AND cr.relationship_id ='Is a'
+WHERE 
+ca.min_levels_of_separation = 1
+AND CURRENT_DATE BETWEEN A.valid_start_date AND A.valid_end_date
+AND d.vocabulary_id = "SNOMED"
+AND d.domain_id = "Condition"
+AND a.vocabulary_id = "SNOMED"
+AND a.domain_id = "Condition"
 
-GROUP BY  co.condition_concept_id, c.concept_code, c.concept_name, crc.concept_code, crc.concept_name, cr.relationship_id, ca.min_levels_of_separation,
-ca.max_levels_of_separation, c2.concept_code, c2.concept_name;
-
-----------------------------------------------------
--- QUERY 2
-----------------------------------------------------
--- STEP 2:  Query temp table to return the results for the highest ancestor
-SELECT DISTINCT t0.OMOP_ID, t0.SNOMED_ID, t0.SNOMED_LABEL, 
-STRING_AGG(DISTINCT(t0.ICD), "|") AS ICD,
-STRING_AGG(DISTINCT(t0.ICD_Label), "|") AS ICD_LABEL,
-STRING_AGG(DISTINCT(t0.Ancestor_ID), "|") AS ANCESTOR_ID,
-STRING_AGG(DISTINCT(t0.Ancestor_Label), "|") AS ANCESTOR_LABEL
-
-FROM DB.Cond_ AS t0
-WHERE MAX = (select MAX(MAX) from DB.Cond_ as t1 WHERE t1.OMOP_ID = t0.OMOP_ID)
-GROUP BY t0.OMOP_ID, t0.SNOMED_ID, t0.SNOMED_LABEL, MAX;
+GROUP BY  co.condition_concept_id, d.concept_code, d.concept_name
+ORDER BY d.concept_code;
 ```
 
 ### Get Automatic Mappings
