@@ -69,102 +69,35 @@ Constructor Mapping | RxNorm_763096:Poliovirus Vaccine Inactivated, Type 1 (Maho
 - Export each RxNorm ingredient code and it’s VA classification from a pediatric (CHCO) instance of the OMOP common data model (data exported October, 2018). The SQL code that was used to retrieve these codes is stored as a GitHub Gist and can be found [here](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f). For convenience, the queries are also shown below:
 
 ```sql
-----------------------------------------------------
--- QUERY 1
-----------------------------------------------------
--- MEDICATIONS: get all rxnorm concepts and their ingredients
 SELECT
 de.drug_concept_id AS OMOP,
-c.concept_code AS RXNORM,
-c.concept_name AS RXNORM_Label,
-ac.concept_code AS INGREDIENT,
-ac.concept_name AS INGREDIENT_Label
+c.concept_code AS RxNorm,
+c.concept_name AS RxNorm_Label,
+STRING_AGG(DISTINCT(s.concept_synonym_name), "|") AS RxNorm_SYNONYM,
+ingc.concept_code AS Ingredient,
+ingc.concept_name AS Ingredient_Label,
+STRING_AGG(DISTINCT(s2.concept_synonym_name), "|") AS Ingredient_SYNONYM
 
-FROM DB.drug_exposure de
-JOIN DB.concept c
+FROM CHCO_DeID_Oct2018.drug_exposure de
+JOIN CHCO_DeID_Oct2018.concept c
 ON c.concept_id = de.drug_concept_id
-JOIN DB.concept_relationship cr
-on de.drug_concept_id = cr.concept_id_1
-JOIN DB.concept crc
-on cr.concept_id_2 = crc.concept_id
-INNER JOIN DB.concept_ancestor ca
-ON cr.concept_id_2 = ca.descendant_concept_id
-INNER JOIN DB.concept ac
-ON ca.ancestor_concept_id = ac.concept_id
-
-WHERE
-c.vocabulary_id = 'RxNorm'
-AND c.domain_id = 'Drug'
-AND ac.vocabulary_id IN ("RxNorm")
-AND ac.domain_id = 'Drug'
-AND cr.relationship_id IN ("RxNorm is a", "Consists of")
-AND ca.min_levels_of_separation = 1
-AND ca.min_levels_of_separation = 1
-AND LOWER(ac.concept_name) NOT LIKE "%pill%"
-AND LOWER(ac.concept_name) NOT LIKE "%product%"
-AND LOWER(ac.concept_name) NOT LIKE "%/%"
-AND LOWER(ac.concept_name) NOT LIKE "% mg%"
-AND LOWER(ac.concept_name) NOT LIKE "% unt%"
-AND LOWER(ac.concept_name) NOT LIKE "% oral%"
-AND LOWER(ac.concept_name) NOT LIKE "% injectable%"
-
-GROUP BY de.drug_concept_id, c.concept_code, c.concept_name, ac.concept_code, ac.concept_name
-ORDER BY OMOP, RXNORM, INGREDIENT;
-
-----------------------------------------------------
--- QUERY 2
-----------------------------------------------------
--- MEDICATIONS: get each rxnorm ingredient concept's VA classification
-SELECT
-de.drug_concept_id AS OMOP,
-c.concept_code AS RXNORM,
-c.concept_name AS RXNORM_Label,
-ac.concept_code AS INGREDIENT,
-ac.concept_name AS INGREDIENT_Label,
-STRING_AGG(DISTINCT(ac2.concept_code), "|") AS ANCESTOR,
-STRING_AGG(DISTINCT(ac2.concept_name), "|") AS ANCESTOR_Label
-
-FROM DB.drug_exposure de
-JOIN DB.concept c
-ON c.concept_id = de.drug_concept_id
-JOIN DB.concept_relationship cr
-on de.drug_concept_id = cr.concept_id_1
-JOIN DB.concept crc
-on cr.concept_id_2 = crc.concept_id
-INNER JOIN DB.concept_ancestor ca
-ON cr.concept_id_2 = ca.descendant_concept_id
-INNER JOIN DB.concept ac
-ON ca.ancestor_concept_id = ac.concept_id
-JOIN DB.concept_relationship cr2
-on de.drug_concept_id = cr2.concept_id_1
-JOIN DB.concept crc2
-on cr2.concept_id_2 = crc2.concept_id
-INNER JOIN DB.concept_ancestor ca2
-ON cr2.concept_id_2 = ca2.descendant_concept_id
-INNER JOIN DB.concept ac2
-ON ca2.ancestor_concept_id = ac2.concept_id
+JOIN CHCO_DeID_Oct2018.concept_synonym s
+ON c.concept_id = s.concept_id
+JOIN CHCO_DeID_Oct2018.concept_ancestor ing
+ON de.drug_concept_id = ing.descendant_concept_id
+JOIN CHCO_DeID_Oct2018.concept ingc
+ON ing.ancestor_concept_id = ingc.concept_id
+JOIN CHCO_DeID_Oct2018.concept_synonym s2
+ON ingc.concept_id = s2.concept_id
 
 WHERE c.vocabulary_id = 'RxNorm'
-AND c.domain_id = 'Drug'
-AND ac.vocabulary_id IN ("RxNorm")
-AND ac.domain_id = 'Drug'
-AND cr.relationship_id IN ("Consists of", "RxNorm is a")
-AND ac2.domain_id = 'Drug'
-AND ac2.vocabulary_id IN ("VA Class")
-AND cr2.relationship_id IN ("Maps to")
-AND ca.min_levels_of_separation = 1
-AND ca.min_levels_of_separation = 1
-AND LOWER(ac.concept_name) NOT LIKE "%pill%"
-AND LOWER(ac.concept_name) NOT LIKE "%product%"
-AND LOWER(ac.concept_name) NOT LIKE "%/%"
-AND LOWER(ac.concept_name) NOT LIKE "% mg%"
-AND LOWER(ac.concept_name) NOT LIKE "% unt%"
-AND LOWER(ac.concept_name) NOT LIKE "% oral%"
-AND LOWER(ac.concept_name) NOT LIKE "% injectable%"
-AND c.invalid_reason = ""
+AND c.domain_id = "Drug"
+AND ingc.vocabulary_id IN ("RxNorm")
+AND ingc.domain_id = "Drug"
+AND ingc.concept_class_id = "Ingredient"
 
 GROUP BY OMOP, RXNORM, RXNORM_Label, INGREDIENT, INGREDIENT_Label
-ORDER BY OMOP, RXNORM, INGREDIENT, ANCESTOR;
+ORDER BY OMOP, RXNORM, INGREDIENT;
 ```
 
 ### Get Automatic Mappings
