@@ -74,7 +74,7 @@ de.drug_concept_id AS OMOP,
 c.concept_code AS RxNorm,
 c.concept_name AS RxNorm_Label,
 STRING_AGG(DISTINCT(s.concept_synonym_name), "|") AS RxNorm_SYNONYM,
-ingc.concept_code AS Ingredient_OMOP,
+ingc.concept_id AS Ingredient_OMOP,
 ingc.concept_code AS Ingredient,
 ingc.concept_name AS Ingredient_Label,
 STRING_AGG(DISTINCT(s2.concept_synonym_name), "|") AS Ingredient_SYNONYM
@@ -98,8 +98,8 @@ AND ingc.domain_id = "Drug"
 AND ingc.concept_class_id = "Ingredient"
 AND c.concept_name != "No matching concept"
 
-GROUP BY OMOP, RXNORM, RXNORM_Label, INGREDIENT, INGREDIENT_Label
-ORDER BY OMOP, RXNORM, INGREDIENT;
+GROUP BY OMOP, RxNorm, RXNORM_Label, Ingredient_OMOP, Ingredient, Ingredient_Label
+ORDER BY OMOP, RxNorm, Ingredient;
 ```
 
 ### Get Automatic Mappings
