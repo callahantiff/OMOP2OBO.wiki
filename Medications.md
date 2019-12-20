@@ -91,9 +91,9 @@ ON ing.ancestor_concept_id = ingc.concept_id
 JOIN CHCO_DeID_Oct2018.concept_synonym s2
 ON ingc.concept_id = s2.concept_id
 
-WHERE c.vocabulary_id = 'RxNorm'
+WHERE c.vocabulary_id = "RxNorm"
 AND c.domain_id = "Drug"
-AND ingc.vocabulary_id IN ("RxNorm")
+AND ingc.vocabulary_id = "RxNorm"
 AND ingc.domain_id = "Drug"
 AND ingc.concept_class_id = "Ingredient"
 AND c.concept_name != "No matching concept"
