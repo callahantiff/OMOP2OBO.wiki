@@ -95,9 +95,10 @@ AND c.domain_id = "Drug"
 AND ingc.vocabulary_id IN ("RxNorm")
 AND ingc.domain_id = "Drug"
 AND ingc.concept_class_id = "Ingredient"
+AND c.concept_name != "No matching concept"
 
-GROUP BY OMOP, RxNorm, RxNorm_Label, Ingredient, Ingredient_Label
-ORDER BY OMOP, RxNorm, Ingredient;
+GROUP BY OMOP, RXNORM, RXNORM_Label, INGREDIENT, INGREDIENT_Label
+ORDER BY OMOP, RXNORM, INGREDIENT;
 ```
 
 ### Get Automatic Mappings
