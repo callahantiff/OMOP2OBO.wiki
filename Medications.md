@@ -19,7 +19,7 @@ ______
 ***  
 
 ## Background 
-The goal of this project was to map medication codes drawn from the [Observational Medical Outcomes Partnership](https://www.ohdsi.org/data-standardization/the-common-data-model/) (OMOP) common data model to the [Open Biomedical Ontologies](http://www.obofoundry.org/) (OBO). Specifically, we aimed to annotate all unique RxNorm ingredients codes assigned to at least 1 patient (n=8,647 drugs; 1,660 ingredients) to four [Open Biomedical Ontologies (OBO)](https://proconsortium.org/pro/pro.shtml). 
+The goal of this project was to map medication codes drawn from the [Observational Medical Outcomes Partnership](https://www.ohdsi.org/data-standardization/the-common-data-model/) (OMOP) common data model to the [Open Biomedical Ontologies](http://www.obofoundry.org/) (OBO). Specifically, we aimed to annotate all unique RxNorm ingredients codes assigned to at least 1 patient (n=99,175 drugs; 1,963 ingredients; 11,937 medication-ingredient combinations) to four [Open Biomedical Ontologies (OBO)](https://proconsortium.org/pro/pro.shtml). 
 
   > “The Open Biological and Biomedical Ontology (OBO) Foundry is a collective of ontology developers that are committed to collaboration and adherence to shared principles. The mission of the OBO Foundry is to develop a family of interoperable ontologies that are both logically well-formed and scientifically accurate.” -OBO Foundry
 
@@ -66,7 +66,7 @@ Constructor Mapping | RxNorm_763096:Poliovirus Vaccine Inactivated, Type 1 (Maho
 **The following tasks were performed to map RxNorm ingredients to one or more of the applicable ontologies:**
 
 ### Export RxNorm Ingredient Concepts  
-- Export each RxNorm ingredient code and it’s VA classification from a pediatric (CHCO) instance of the OMOP common data model (data exported October, 2018). The SQL code that was used to retrieve these codes is stored as a GitHub Gist and can be found [here](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f). For convenience, the queries are also shown below:
+- Export each RxNorm ingredient code from a pediatric (CHCO) instance of the OMOP common data model (data exported October, 2018). The SQL code that was used to retrieve these codes is stored as a GitHub Gist and can be found [here](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f). For convenience, the queries are also shown below:
 
 ```sql
 SELECT
@@ -127,10 +127,10 @@ ORDER BY OMOP, RxNorm, Ingredient;
 ***  
 
 ## Annotation Verification
-This [form](https://paper.dropbox.com/doc/PEDSnet-OMOP-Medication-Annotation-Verification--AaZ1p5D1bu8Yfc29uV9Kw4lYAg-zMHhOtnOYlUMY56H9YUZn) will be used to document our efforts to verify a random subset (n=111; 40% (n=58) of the constructor mappings, 20% of the manual mappings (n=45), and 8 unmapped terms) of the mappings between RxNorm ingredient codes and ontology terms from each of the ontologies. A total of 117 terms were verified.
+This [form](https://paper.dropbox.com/doc/PEDSnet-OMOP-Medication-Annotation-Verification--AaZ1p5D1bu8Yfc29uV9Kw4lYAg-zMHhOtnOYlUMY56H9YUZn) will be used to document our efforts to verify a random subset (n=111; 58 of the constructor mappings, 45 of the manual mappings, and 8 unmapped terms) of the mappings between RxNorm ingredient codes and ontology terms from each of the ontologies. A total of 117 terms were verified.
 
 ### Spreadsheet
-The subset of randomly selected RxNorm ingredient codes (n=111) were verified , can be found [here](https://docs.google.com/spreadsheets/d/1AUDpPicBOJ8SZmKKfx1JPOlvy26HreLgmWYPwj3K94/edit#gid=0) by a professional pharmacist.
+The subset of randomly selected RxNorm ingredient codes (n=117) were verified , can be found [here](https://docs.google.com/spreadsheets/d/1AUDpPicBOJ8SZmKKfx1JPOlvy26HreLgmWYPwj3K94/edit#gid=0) by a professional pharmacist.
 
 ![](https://paper-attachments.dropbox.com/s_EA41505A959D446E458FEDB894A25FF3452F618A434B76A122CBEFDE42708CCC_1553900569637_Screen+Shot+2019-03-29+at+17.02.29.png)
 
@@ -159,14 +159,14 @@ To verify or search the ontologies for alternative terms, the pharmacist was ask
 Mapping (01/2019-10/2019); Pharmacist verification (02/2019-04/2019); Mapping finalized (10/10/19)  
 
 ### Mapping Categories 
-We completed the mapping of 8,647 unique medications and 1,660 unique ingredients.
+We completed the mapping of 11,9937 medication-ingredient combinations (9,175 unique medications and 1,963 unique ingredients).
 
 Mapping Type | Count
 :--: | :--: 
-Automatically Mapped | 1071
-Manually Mapped - Exact | 42
-Manually Mapped - Synonym | 164
-Manually Mapped | 91
-Manually Mapped - Constructor | 292
+Automatically Mapped | 8601
+Manually Mapped - Exact | 576
+Manually Mapped - Synonym | 1127
+Manually Mapped | 630
+Manually Mapped - Constructor | 1003
 UnMapped | 0       
 
