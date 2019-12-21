@@ -61,35 +61,131 @@ Our goal, was to map all unique LOINC laboratory test results (i.e. low, normal,
 - Export each LOINC id and it’s ancestors from a pediatric (CHCO) instance of the OMOP common data model (data exported October, 2018). The SQL code that was used to retrieve these codes is stored as a GitHub Gist and can be found [here](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f). For convenience, the queries are also shown below:
 
 ```sql
--- MEASUREMENTS: compute a new variable that provides an indicator for each patient's lab result versus their 
--- reference range
-SELECT measurement_concept_id AS OMOP_ID,
-concept_code AS LOINC_ID,
-concept_name AS Label,
-lab_result AS Result
-
-FROM
-(SELECT m.person_id, c.concept_code, m.measurement_concept_id, c.concept_name, m.value_as_number, m.range_low, m.range_high, m.measurement_source_value,
-
-CASE 
-WHEN CAST(m.value_as_number as numeric) > CAST(m.range_high AS numeric) THEN "High"
-WHEN CAST(m.value_as_number as numeric) < CAST(m.range_low AS numeric) THEN "Low"
-ELSE "Normal"
-END AS lab_result
-
-FROM DB.measurement m
-JOIN DB.concept c
-ON m.measurement_concept_id = c.concept_id
-
-WHERE (m.range_low IS NOT NULL AND m.range_high IS NOT NULL AND m.value_as_number IS NOT NULL)
-AND concept_name != "No matching concept"
-AND c.vocabulary_id = "LOINC"
-AND c.domain_id = "Measurement"
-
-GROUP BY m.person_id, c.concept_code, m.measurement_concept_id, c.concept_name, m.measurement_source_value, m.value_as_number, m.range_low, m.range_high, lab_result)
-
-GROUP BY measurement_concept_id, concept_code, concept_name, lab_result
-ORDER BY measurement_concept_id, result DESC;
+SELECT 
+  * 
+FROM 
+  (
+    SELECT 
+      measurement_concept_id AS OMOP_ID, 
+      concept_code AS LOINC_ID, 
+      concept_name AS Label, 
+      STRING_AGG(DISTINCT(concept_synonym_name), "|") AS LOINC_SYNONYM, 
+      STRING_AGG(DISTINCT(ancestor_code), "|") AS ANCESTOR_ID, 
+      STRING_AGG(DISTINCT(ancestor_label), "|") AS ANCESTOR_NAME, 
+      lab_result AS Result 
+    FROM 
+      (
+        SELECT 
+          c.concept_code, 
+          m.measurement_concept_id, 
+          c.concept_name, 
+          s.concept_synonym_name, 
+          m.value_as_number, 
+          m.range_low, 
+          m.range_high, 
+          c1.concept_code AS ancestor_code, 
+          c1.concept_name AS ancestor_label, 
+          CASE WHEN CAST(m.value_as_number as numeric) > CAST(m.range_high AS numeric) THEN "High" WHEN CAST(m.value_as_number as numeric) < CAST(m.range_low AS numeric) THEN "Low" ELSE "Normal" END AS lab_result 
+        FROM 
+          CHCO_DeID_Oct2018.measurement m 
+          JOIN CHCO_DeID_Oct2018.concept c ON m.measurement_concept_id = c.concept_id 
+          JOIN CHCO_DeID_Oct2018.concept_synonym s ON c.concept_id = s.concept_id 
+          JOIN CHCO_DeID_Oct2018.concept_ancestor ca ON ca.descendant_concept_id = c.concept_id 
+          JOIN CHCO_DeID_Oct2018.concept c1 ON ca.ancestor_concept_id = c1.concept_id 
+        WHERE 
+          (
+            m.range_low IS NOT NULL 
+            AND m.range_high IS NOT NULL 
+            AND m.value_as_number IS NOT NULL
+          ) 
+          AND c.concept_name != "No matching concept" 
+          AND c.vocabulary_id = "LOINC" 
+          AND c.domain_id = "Measurement" 
+          AND c.vocabulary_id = c1.vocabulary_id 
+          AND ca.min_levels_of_separation = 1 
+        GROUP BY 
+          c.concept_code, 
+          m.measurement_concept_id, 
+          c.concept_name, 
+          s.concept_synonym_name, 
+          m.value_as_number, 
+          m.range_low, 
+          m.range_high, 
+          lab_result, 
+          c1.concept_code, 
+          c1.concept_name
+      ) 
+    GROUP BY 
+      measurement_concept_id, 
+      concept_code, 
+      concept_name, 
+      lab_result 
+    ORDER BY 
+      measurement_concept_id, 
+      result DESC
+  ) 
+UNION ALL 
+  (
+    SELECT 
+      measurement_concept_id AS OMOP_ID, 
+      concept_code AS LOINC_ID, 
+      concept_name AS Label, 
+      STRING_AGG(DISTINCT(concept_synonym_name), "|") AS LOINC_SYN, 
+      STRING_AGG(DISTINCT(ancestor_code), "|") AS ANCESTOR_ID, 
+      STRING_AGG(DISTINCT(ancestor_label), "|") AS ANCESTOR_NAME, 
+      lab_result AS Result 
+    FROM 
+      (
+        SELECT 
+          c.concept_code, 
+          m.measurement_concept_id, 
+          c.concept_name, 
+          s.concept_synonym_name, 
+          m.value_as_number, 
+          m.range_low, 
+          m.range_high, 
+          c1.concept_code AS ancestor_code, 
+          c1.concept_name AS ancestor_label, 
+          CASE WHEN CAST(m.value_as_number as numeric) > CAST(m.range_high AS numeric) THEN "High" WHEN CAST(m.value_as_number as numeric) < CAST(m.range_low AS numeric) THEN "Low" ELSE "Normal" END AS lab_result 
+        FROM 
+          CHCO_DeID_Apr2018.measurement m 
+          JOIN CHCO_DeID_Apr2018.concept c ON m.measurement_concept_id = c.concept_id 
+          JOIN CHCO_DeID_Apr2018.concept_synonym s ON c.concept_id = s.concept_id 
+          JOIN CHCO_DeID_Apr2018.concept_ancestor ca ON ca.descendant_concept_id = c.concept_id 
+          JOIN CHCO_DeID_Apr2018.concept c1 ON ca.ancestor_concept_id = c1.concept_id 
+        WHERE 
+          (
+            m.range_low IS NOT NULL 
+            AND m.range_high IS NOT NULL 
+            AND m.value_as_number IS NOT NULL
+          ) 
+          AND c.concept_name != "No matching concept" 
+          AND c.vocabulary_id = "LOINC" 
+          AND c.domain_id = "Measurement" 
+          AND c.vocabulary_id = c1.vocabulary_id 
+          AND ca.min_levels_of_separation = 1 
+        GROUP BY 
+          m.person_id, 
+          c.concept_code, 
+          m.measurement_concept_id, 
+          c.concept_name, 
+          s.concept_synonym_name, 
+          m.measurement_source_value, 
+          m.value_as_number, 
+          m.range_low, 
+          m.range_high, 
+          lab_result, 
+          c1.concept_code, 
+          c1.concept_name
+      ) 
+    GROUP BY 
+      measurement_concept_id, 
+      concept_code, 
+      concept_name, 
+      lab_result 
+    ORDER BY 
+      measurement_concept_id, 
+      result DESC);
 ```
 
 <br>
