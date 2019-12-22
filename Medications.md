@@ -163,10 +163,10 @@ We completed the mapping of 11,9937 medication-ingredient combinations (9,175 un
 
 Mapping Type | Count
 :--: | :--: 
-Automatically Mapped | 8601
-Manually Mapped - Exact | 576
-Manually Mapped - Synonym | 1127
-Manually Mapped | 630
-Manually Mapped - Constructor | 1003
+Automatically Mapped | 8619
+Manually Mapped - Exact | 525
+Manually Mapped - Synonym | 1122
+Manually Mapped | 657
+Manually Mapped - Constructor | 1014
 UnMapped | 0       
 
