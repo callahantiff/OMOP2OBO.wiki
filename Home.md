@@ -29,7 +29,7 @@ By mapping clinical terminologies to biomedical ontologies it becomes easier to 
 
 ### Mapping Results
 
-<img width="1054" alt="Screen Shot 2019-11-24 at 18 17 24" src="https://user-images.githubusercontent.com/8030363/71936652-56732280-3167-11ea-8fc4-483ff3013946.png">
+<img width="1054" alt="Screen Shot 2019-11-24 at 18 17 24" src="https://user-images.githubusercontent.com/8030363/71936725-84f0fd80-3167-11ea-9c43-32907c93dc1a.png">
 
 <br>
 
