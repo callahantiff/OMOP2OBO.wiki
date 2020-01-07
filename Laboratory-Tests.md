@@ -26,7 +26,7 @@ ______
 ***  
 
 ## Background 
-The goal of this project was to map measurement results drawn from the [Observational Medical Outcomes Partnership](https://www.ohdsi.org/data-standardization/the-common-data-model/) (OMOP) common data model to the [Open Biomedical Ontologies](http://www.obofoundry.org/) (OBO). Specifically, we aimed to annotate all unique test  results [LOINC](https://www.snomed.org/snomed-ct/why-snomed-ct) codes assigned to at least 1 patient (n=902 codes; 2,731 test results) to an OBO ontology. 
+The goal of this project was to map measurement results drawn from the [Observational Medical Outcomes Partnership](https://www.ohdsi.org/data-standardization/the-common-data-model/) (OMOP) common data model to the [Open Biomedical Ontologies](http://www.obofoundry.org/) (OBO). Specifically, we aimed to annotate all unique test  results [LOINC](https://www.snomed.org/snomed-ct/why-snomed-ct) codes assigned to at least 1 patient (n=902 codes; 2,706 test results) to an OBO ontology. 
 
   > “The Open Biological and Biomedical Ontology (OBO) Foundry is a collective of ontology developers that are committed to collaboration and adherence to shared principles. The mission of the OBO Foundry is to develop a family of interoperable ontologies that are both logically well-formed and scientifically accurate.” -OBO Foundry
 
@@ -231,11 +231,11 @@ To verify or search the ontologies for alternative terms, the biocurator was ask
 Mapping (10/2018-11-2019); Clinician verification (survey) (10/2019-12/2018); Biocurator verification (01/2019-03/2019); Mapping finalized (10/13/2019) 
 
 ### Mapping Categories  
-We completed the mapping of 902 unique measurements and 2,731 unique measurement results.
+We completed the mapping of 902 unique measurements and 2,706 unique measurement results.
 
 Mapping Type | Count
 :--: | :--: 
-Manually Mapped | 2593
-UnMapped | 138
+Manually Mapped | 2616
+UnMapped | 87
    
 
