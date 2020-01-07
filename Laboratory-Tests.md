@@ -32,10 +32,16 @@ The goal of this project was to map measurement results drawn from the [Observat
 
 Currently, there are very few annotations (i.e. mappings or connecting of similar concepts from different sources) that exist between clinical terminologies and the OBO ontologies. Creating these mappings enables transition into a reproducible research framework where clinical observations can be viewed within the context of their underlying molecular mechanism(s).
 
-This task will use the Human Phenotype Ontology (HPO) and the Human Disease Ontology (DOID):
+This task will use the Human Phenotype Ontology (HPO), the uber-anatomy (UBERON)/Chemical Entities of Biological Interest (ChEBI):
 
 ### Human Phenotype Ontology
   > The [Human Phenotype Ontology (HPO)](https://hpo.jax.org/) provides a standardized vocabulary of phenotypic abnormalities encountered in human disease. Each term in the HPO describes a phenotypic abnormality, such as Atrial septal defect.
+
+### The Uber-Anatomy Ontology
+  > The [Uber-Anatomy Ontology (UBERON)](http://uberon.github.io/about.html) represents anatomy (i.e. body parts, organs and tissues) for multiple species.
+
+### Chemical Entities of Biological Interest
+  > The [Chemical Entities of Biological Interest (ChEBI)](https://www.ebi.ac.uk/chebi) represents molecular entities, specifically, small chemical compounds.
 
 <br>
 
@@ -218,7 +224,7 @@ To verify or search the ontologies for alternative terms, the biocurator was ask
 - HPO: https://hpo.jax.org/app/
 
 #### Verification Instructions
-- Verify each of the mappings, row-by-row considering each LOINC lab code result cwithin the context of the HPO mappings that have been provided.
+- Verify each of the mappings, row-by-row considering each LOINC lab code result within the context of the ontologiy mappings that have been provided.
 - The goal is to find the best mapping between a single ontology term and a LOINC laboratory test result.
 
 <br>
@@ -231,7 +237,7 @@ To verify or search the ontologies for alternative terms, the biocurator was ask
 Mapping (10/2018-11-2019); Clinician verification (survey) (10/2019-12/2018); Biocurator verification (01/2019-03/2019); Mapping finalized (10/13/2019) 
 
 ### Mapping Categories  
-We completed the mapping of 902 unique measurements and 2,706 unique measurement results.
+We completed the mapping of 902 unique measurements and 2,703 unique measurement results.
 
 Mapping Type | Count
 :--: | :--: 
