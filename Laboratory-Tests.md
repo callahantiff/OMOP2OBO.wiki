@@ -237,11 +237,11 @@ To verify or search the ontologies for alternative terms, the biocurator was ask
 Mapping (10/2018-11-2019); Clinician verification (survey) (10/2019-12/2018); Biocurator verification (01/2019-03/2019); Mapping finalized (10/13/2019) 
 
 ### Mapping Categories  
-We completed the mapping of 902 unique measurements and 2,703 unique measurement results.
+We completed the mapping of 902 unique measurements and 2,706 unique measurement results.
 
 Mapping Type | Count
 :--: | :--: 
 Manually Mapped | 2616
-UnMapped | 87
+UnMapped | 90
    
 
