@@ -119,7 +119,7 @@ ORDER BY OMOP, RxNorm, Ingredient;
 
 ### Perform Manual Mappings
   - All terms not mapped at child or ancestor level by automatic methods were then manually mapped.
-  - [DrugBank](https://www.drugbank.ca/)(January 2019) and [Zooma](https://www.ebi.ac.uk/spot/zooma/)(January 2019) were used to search for additional mappings
+  - [DrugBank](https://www.drugbank.ca/)(January 2019) and [Zooma](https://www.ebi.ac.uk/spot/zooma/) (January 2019) were used to search for additional mappings
   - OWL constructors were utilized when a single ontology concept was unable to provide adequate coverage of the RxNorm ingredient codes.
 
 <br>
