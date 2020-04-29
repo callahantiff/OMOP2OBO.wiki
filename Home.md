@@ -26,6 +26,11 @@ To date, there have been many efforts which have examined the utility of mapping
 
 By mapping clinical terminologies to biomedical ontologies it becomes easier to integrate outside sources of biomedical data. More importantly, this mapping makes it possible to derive hypotheses about biologically-actionable mechanism(s) from clinical findings. 
 
+<br>
+
+**UPDATE:** Mapping is complete and a manuscript is in progress. All mappings will be publicly available once the manuscript is submitted.
+
+<br>
 
 ### Mapping Results
 
