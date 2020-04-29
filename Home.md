@@ -1,4 +1,4 @@
-## BioLater
+## OMOP2OBO
 
 ***
 
