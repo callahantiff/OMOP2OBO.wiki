@@ -67,15 +67,15 @@ Constructor Mapping | SNOMED_CT_787001:Rheumatic mitral stenosis with regurgitat
 - Export each SNOMED CT id and it’s ancestor concepts from a pediatric (CHCO) instance of the OMOP common data model (data exported October, 2018). The SQL code that was used to retrieve these codes is stored as a GitHub Gist and can be found [here](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f). For convenience, the queries are also shown below:
 
 ```sql
--- CONDITIONS: retrieve all OMOP concepts, their SNOMED CT codes, and their ancestors and synonyms
+-- CONDITIONS: retrieve all OMOP concepts, their source codes, and their ancestors and synonyms
 
 SELECT 
   co.condition_concept_id AS OMOP_CONCEPT_ID, 
-  c.concept_code AS SNOMED_CONCEPT_ID, 
-  c.concept_name AS CONCEPT_Label, 
-  STRING_AGG(DISTINCT(s.concept_synonym_name), "|") AS SNOMED_SYNONYM,
+  c.concept_code AS SOURCE_CONCEPT_ID, 
+  c.concept_name AS CONCEPT_LABEL, 
+  STRING_AGG(DISTINCT(s.concept_synonym_name), "|") AS SOURCE_SYNONYM,
   STRING_AGG(DISTINCT(CAST(a.concept_id as string)), "|") AS OMOP_ANCESTOR_ID, 
-  STRING_AGG(DISTINCT(a.concept_code), "|") AS SNOMED_ANCESTOR_ID, 
+  STRING_AGG(DISTINCT(a.concept_code), "|") AS SOURCE_ANCESTOR_ID, 
   STRING_AGG(DISTINCT(a.concept_name), "|") AS ANCESTOR_LABEL, 
   STRING_AGG(DISTINCT(s2.concept_synonym_name), "|") AS ANCESTOR_SYNONYM 
 FROM 
