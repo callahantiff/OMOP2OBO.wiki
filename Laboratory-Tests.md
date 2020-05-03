@@ -67,17 +67,26 @@ Our goal, was to map all unique LOINC laboratory test results (i.e. low, normal,
 - Export each LOINC id and it’s ancestors from a pediatric (CHCO) instance of the OMOP common data model (data exported October, 2018). The SQL code that was used to retrieve these codes is stored as a GitHub Gist and can be found [here](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f). For convenience, the queries are also shown below:
 
 ```sql
-SELECT
+SELECT 
   m.measurement_concept_id AS CONCEPT_ID,
   c.concept_code AS CONCEPT_SOURCE_CODE, 
-  c.concept_name AS CONCEPT_LABEL
+  c.concept_name AS CONCEPT_LABEL, 
+  STRING_AGG(DISTINCT(CAST(c1.concept_id as string)), "|") AS ANCESTOR_CONCEPT_ID,
+  STRING_AGG(DISTINCT(c1.concept_code), "|") AS ANCESTOR_SOURCE_CODE, 
+  STRING_AGG(DISTINCT(c1.concept_name), "|") AS ANCESTOR_LABEL,
 FROM 
   CHCO_DeID_Oct2018.measurement m 
   JOIN CHCO_DeID_Oct2018.concept c ON m.measurement_concept_id = c.concept_id 
+  JOIN CHCO_DeID_Oct2018.concept_ancestor ca ON ca.descendant_concept_id = c.concept_id 
+  JOIN CHCO_DeID_Oct2018.concept c1 ON ca.ancestor_concept_id = c1.concept_id 
 WHERE 
-  c.concept_name != "No matching concept"
+  c.concept_name != "No matching concept" 
   AND c.vocabulary_id = "LOINC" 
   AND c.domain_id = "Measurement" 
+  AND c.vocabulary_id = c1.vocabulary_id 
+  AND c1.concept_name != "No matching concept" 
+  AND c1.domain_id = "Measurement" 
+  AND ca.min_levels_of_separation = 1 
 GROUP BY 
   CONCEPT_ID,
   CONCEPT_SOURCE_CODE, 
