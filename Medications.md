@@ -96,11 +96,9 @@ GROUP BY
   de.drug_concept_id, 
   c.concept_code, 
   c.concept_name, 
-  s.concept_synonym_name, 
   ingc.concept_id, 
   ingc.concept_code,
-  ingc.concept_name,
-  s2.concept_synonym_name
+  ingc.concept_name
 ORDER BY 
   de.drug_concept_id, 
   c.concept_code, 
