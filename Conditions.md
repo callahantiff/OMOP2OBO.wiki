@@ -67,38 +67,39 @@ Constructor Mapping | SNOMED_CT_787001:Rheumatic mitral stenosis with regurgitat
 - Export each SNOMED CT id and it’s ancestor concepts from a pediatric (CHCO) instance of the OMOP common data model (data exported October, 2018). The SQL code that was used to retrieve these codes is stored as a GitHub Gist and can be found [here](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f). For convenience, the queries are also shown below:
 
 ```sql
-SELECT
-co.condition_concept_id AS OMOP_ID,
-c.concept_code AS SNOMED_ID,
-c.concept_name AS SNOMED_Label,
-STRING_AGG(DISTINCT(s.concept_synonym_name), "|") AS SNOMED_SYNONYM,
-STRING_AGG(DISTINCT(a.concept_code), "|") AS ANCESTOR_ID,
-STRING_AGG(DISTINCT(a.concept_name), "|") AS ANCESTOR_LABEL,
-STRING_AGG(DISTINCT(s2.concept_synonym_name), "|") AS ANCESTOR_SYNONYM
+-- CONDITIONS: retrieve all OMOP concepts, their SNOMED CT codes, and their ancestors and synonyms
 
-FROM CHCO_DeID_Oct2018.condition_occurrence co
-JOIN CHCO_DeID_Oct2018.concept c
-ON c.concept_id = co.condition_concept_id
-JOIN CHCO_DeID_Oct2018.concept_synonym s
-ON c.concept_id = s.concept_id
-JOIN CHCO_DeID_Oct2018.concept_ancestor ca
-ON c.concept_id = ca.descendant_concept_id
-JOIN CHCO_DeID_Oct2018.concept a
-ON a.concept_id = ca.ancestor_concept_id
-JOIN CHCO_DeID_Oct2018.concept_synonym s2
-ON a.concept_id = s2.concept_id
-
+SELECT 
+  co.condition_concept_id AS OMOP_CONCEPT_ID, 
+  c.concept_code AS SNOMED_CONCEPT_ID, 
+  c.concept_name AS CONCEPT_Label, 
+  STRING_AGG(DISTINCT(s.concept_synonym_name), "|") AS SNOMED_SYNONYM,
+  STRING_AGG(DISTINCT(CAST(a.concept_id as string)), "|") AS OMOP_ANCESTOR_ID, 
+  STRING_AGG(DISTINCT(a.concept_code), "|") AS SNOMED_ANCESTOR_ID, 
+  STRING_AGG(DISTINCT(a.concept_name), "|") AS ANCESTOR_LABEL, 
+  STRING_AGG(DISTINCT(s2.concept_synonym_name), "|") AS ANCESTOR_SYNONYM 
+FROM 
+  CHCO_DeID_Oct2018.condition_occurrence co 
+  JOIN CHCO_DeID_Oct2018.concept c ON c.concept_id = co.condition_concept_id 
+  JOIN CHCO_DeID_Oct2018.concept_synonym s ON c.concept_id = s.concept_id 
+  JOIN CHCO_DeID_Oct2018.concept_ancestor ca ON c.concept_id = ca.descendant_concept_id 
+  JOIN CHCO_DeID_Oct2018.concept a ON a.concept_id = ca.ancestor_concept_id 
+  JOIN CHCO_DeID_Oct2018.concept_synonym s2 ON a.concept_id = s2.concept_id 
 WHERE 
-ca.min_levels_of_separation = 1
-AND CURRENT_DATE BETWEEN A.valid_start_date AND A.valid_end_date
-AND c.vocabulary_id = "SNOMED"
-AND c.domain_id = "Condition"
-AND a.vocabulary_id = "SNOMED"
-AND a.domain_id = "Condition"
-AND c.concept_name != "No matching concept"
-
-GROUP BY  co.condition_concept_id, c.concept_code, c.concept_name
-ORDER BY c.concept_code;
+  ca.min_levels_of_separation = 1 
+  AND CURRENT_DATE BETWEEN A.valid_start_date 
+  AND A.valid_end_date 
+  AND c.vocabulary_id = "SNOMED" 
+  AND c.domain_id = "Condition" 
+  AND a.vocabulary_id = "SNOMED" 
+  AND a.domain_id = "Condition" 
+  AND c.concept_name != "No matching concept" 
+GROUP BY 
+  co.condition_concept_id, 
+  c.concept_code, 
+  c.concept_name 
+ORDER BY 
+  c.concept_code;
 ```
 
 ### Get Automatic Mappings
