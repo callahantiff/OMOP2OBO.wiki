@@ -69,37 +69,31 @@ Constructor Mapping | RxNorm_763096:Poliovirus Vaccine Inactivated, Type 1 (Maho
 - Export each RxNorm ingredient code from a pediatric (CHCO) instance of the OMOP common data model (data exported October, 2018). The SQL code that was used to retrieve these codes is stored as a GitHub Gist and can be found [here](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f). For convenience, the queries are also shown below:
 
 ```sql
-SELECT
-de.drug_concept_id AS OMOP,
-c.concept_code AS RxNorm,
-c.concept_name AS RxNorm_Label,
-STRING_AGG(DISTINCT(s.concept_synonym_name), "|") AS RxNorm_SYNONYM,
-ingc.concept_code AS Ingredient_OMOP,
-ingc.concept_code AS Ingredient,
-ingc.concept_name AS Ingredient_Label,
-STRING_AGG(DISTINCT(s2.concept_synonym_name), "|") AS Ingredient_SYNONYM
-
-FROM CHCO_DeID_Oct2018.drug_exposure de
-JOIN CHCO_DeID_Oct2018.concept c
-ON c.concept_id = de.drug_concept_id
-JOIN CHCO_DeID_Oct2018.concept_synonym s
-ON c.concept_id = s.concept_id
-JOIN CHCO_DeID_Oct2018.concept_ancestor ing
-ON de.drug_concept_id = ing.descendant_concept_id
-JOIN CHCO_DeID_Oct2018.concept ingc
-ON ing.ancestor_concept_id = ingc.concept_id
-JOIN CHCO_DeID_Oct2018.concept_synonym s2
-ON ingc.concept_id = s2.concept_id
-
-WHERE c.vocabulary_id = "RxNorm"
-AND c.domain_id = "Drug"
-AND ingc.vocabulary_id = "RxNorm"
-AND ingc.domain_id = "Drug"
-AND ingc.concept_class_id = "Ingredient"
-AND c.concept_name != "No matching concept"
-
-GROUP BY OMOP, RxNorm, RxNorm_Label, Ingredient_OMOP, Ingredient, Ingredient_Label
-ORDER BY OMOP, RxNorm, Ingredient;
+SELECT 
+  de.drug_concept_id AS CONCEPT_ID, 
+  c.concept_code AS CONCEPT_SOURCE_CODE, 
+  c.concept_name AS CONCEPT_LABEL, 
+  STRING_AGG(DISTINCT(s.concept_synonym_name), "|") AS CONCEPT_SYNONYM, 
+  ingc.concept_id AS INGREDIENT_CONCEPT_ID, 
+  ingc.concept_code AS INGREDIENT_SOURCE_CODE, 
+  ingc.concept_name AS INGREDIENT_CONCEPT_Label, 
+  STRING_AGG(DISTINCT(s2.concept_synonym_name), "|") AS INGREDIENT_SYNONYM 
+FROM 
+  CHCO_DeID_Oct2018.drug_exposure de 
+  JOIN CHCO_DeID_Oct2018.concept c ON c.concept_id = de.drug_concept_id 
+  JOIN CHCO_DeID_Oct2018.concept_synonym s ON c.concept_id = s.concept_id 
+  JOIN CHCO_DeID_Oct2018.concept_ancestor ing ON de.drug_concept_id = ing.descendant_concept_id 
+  JOIN CHCO_DeID_Oct2018.concept ingc ON ing.ancestor_concept_id = ingc.concept_id 
+  JOIN CHCO_DeID_Oct2018.concept_synonym s2 ON ingc.concept_id = s2.concept_id 
+WHERE 
+  c.vocabulary_id = "RxNorm" 
+  AND c.domain_id = "Drug" 
+  AND ingc.vocabulary_id = "RxNorm"
+  AND ingc.domain_id = "Drug" 
+  AND ingc.concept_class_id = "Ingredient" 
+  AND c.concept_name != "No matching concept" 
+GROUP BY de.drug_concept_id, c.concept_code, c.concept_name, s.concept_synonym_name, ingc.concept_id, ingc.concept_code, ingc.concept_name, s2.concept_synonym_name
+ORDER BY de.drug_concept_id, c.concept_code, ingc.concept_id;
 ```
 
 ### Get Automatic Mappings
