@@ -92,8 +92,19 @@ WHERE
   AND ingc.domain_id = "Drug" 
   AND ingc.concept_class_id = "Ingredient" 
   AND c.concept_name != "No matching concept" 
-GROUP BY de.drug_concept_id, c.concept_code, c.concept_name, s.concept_synonym_name, ingc.concept_id, ingc.concept_code, ingc.concept_name, s2.concept_synonym_name
-ORDER BY de.drug_concept_id, c.concept_code, ingc.concept_id;
+GROUP BY 
+  de.drug_concept_id, 
+  c.concept_code, 
+  c.concept_name, 
+  s.concept_synonym_name, 
+  ingc.concept_id, 
+  ingc.concept_code,
+  ingc.concept_name,
+  s2.concept_synonym_name
+ORDER BY 
+  de.drug_concept_id, 
+  c.concept_code, 
+  ingc.concept_id;
 ```
 
 ### Get Automatic Mappings
