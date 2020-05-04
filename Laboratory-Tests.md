@@ -73,7 +73,7 @@ SELECT
   c.concept_name AS CONCEPT_LABEL, 
   STRING_AGG(DISTINCT(CAST(c1.concept_id as string)), "|") AS ANCESTOR_CONCEPT_ID,
   STRING_AGG(DISTINCT(c1.concept_code), "|") AS ANCESTOR_SOURCE_CODE, 
-  STRING_AGG(DISTINCT(c1.concept_name), "|") AS ANCESTOR_LABEL,
+  STRING_AGG(DISTINCT(c1.concept_name), "|") AS ANCESTOR_LABEL
 FROM 
   CHCO_DeID_Oct2018.measurement m 
   JOIN CHCO_DeID_Oct2018.concept c ON m.measurement_concept_id = c.concept_id 
