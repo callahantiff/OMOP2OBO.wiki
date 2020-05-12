@@ -133,7 +133,7 @@ To verify or search the ontologies for alternative terms, the biocurator was ask
 ## Annotation Results
 
 ### Time line
-Mapping (10/2018-11-2019); Clinician verification (survey) (10/2019-12/2018); Biocurator verification (01/2019-03/2019); Mapping finalized (10/13/2019) 
+Mapping (10/2018-11-2019); Clinician verification (survey) (10/2019-12/2018); Biocurator verification (01/2019-03/2019); Mapping finalized (10/13/2019). Results update (05/08/20) 
 
 ### Mapping Categories  
 We completed the mapping of 902 unique measurements and 2,706 unique measurement results.
@@ -142,5 +142,18 @@ Mapping Type | Count
 :--: | :--: 
 Manually Mapped | 2616
 UnMapped | 90
-   
 
+
+
+**Results Update:** 
+There were 1,605 unique tests and 4,815 tests results that could be mapped.
+
+Manually Mapped | Manually Mapped - Constructor | UnMapped - None | UnMapped - Not Mapped Test Type | UnMapped - Unspecified Sample | N/A
+:--: | :--: | :--: | :--: | :--: | :--:
+HPO | 1380 | 4 | 54 | 93 | 74 | 0
+UBERON | 946 | 411 | 54 | 93 | 74 | 27
+CL | 157 | 2 | 54 | 93 | 74 | 1225
+CHEBI | 673 | 8 | 54 | 93 | 74 | 703
+NCBITaxon | 279 | 1 | 54 | 93 | 74 | 1104
+PRO | 180 | 2 | 54 | 93 | 74 | 1202
+ 
