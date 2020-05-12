@@ -162,14 +162,12 @@ To verify or search the ontologies for alternative terms, the pharmacist was ask
 Mapping (01/2019-10/2019); Pharmacist verification (02/2019-04/2019); Mapping finalized (10/10/19)  
 
 ### Mapping Categories 
-We completed the mapping of 11,9937 medication-ingredient combinations (9,175 unique medications and 1,963 unique ingredients).
+We completed the mapping of 11,937 medication-ingredient combinations (9,175 unique medications and 1,963 unique ingredients).
 
-Mapping Type | Count
-:--: | :--: 
-Automatically Mapped | 8619
-Manually Mapped - Exact | 525
-Manually Mapped - Synonym | 1122
-Manually Mapped | 657
-Manually Mapped - Constructor | 1014
-UnMapped | 0       
+Ontology | Automatically Mapped | Manually Mapped | Manually Mapped - Exact | Manually Mapped - Synonym | Manually Mapped - Constructor | UnMapped | N/A
+-- | -- | -- | -- | -- | -- | -- | --
+CHEBI | 1083 | 269 | 25 | 135 | 62 | 0 | 119
+PRO | 0 | 79 | 0 | 0 | 6 | 0 | 1608
+NCBITaxon | 0 | 154 | 0 | 0 | 10 | 0 | 1529
+VO | 9 | 69 | 4 | 3 | 36 | 0 | 1572
 
