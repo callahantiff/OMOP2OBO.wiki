@@ -20,11 +20,9 @@ _Translational Research Team_
 ***
 
 **Project Description:**  
-Enriching clinical data from an EHR with other sources of patient data, like social media, environmental, and molecular data, can significantly improve the precision of computational phenotyping. Unfortunately, clinical terminologies, even those standardized to a common data model, are not easily harmonized with non-clinical data. Sources of linked open data, like biomedical ontologies, offer rich representations of a wide variety of natural phenomena and are purposefully designed for integration.
+Precision medicine requires timely synthesis of clinical and genomic data. Despite large-scale biobanking efforts, most electronic health records (EHRs) do not systematically integrate nor have the infrastructure to incorporate genomic data. Common data models (CDMs) have solved many of the challenges of utilizing EHR data, yet they do not include resources needed to integrate or interpret clinical and genomic data. Biomedical ontologies provide accurate and semantically computable representations of biological knowledge. Aligning patient data to open biomedical ontologies (OBO) requires manual and/or semi-automated curation and domain expertise, limiting existing efforts to specific diseases and clinical data.
 
-To date, there have been many efforts which have examined the utility of mapping subsets of clinical terminologies to ontologies and some organizations have even developed their own clinical ontologies (e.g. [Diabetes Mellitus Diagnosis Ontology](https://bioportal.bioontology.org/ontologies/DDO), [Sickle Cell Disease Ontology](https://bioportal.bioontology.org/ontologies/SCDO), and [Artificial Intelligence Rheumatology Consultant System Ontology](https://bioportal.bioontology.org/ontologies/AI-RHEUM)).
-
-By mapping clinical terminologies to biomedical ontologies it becomes easier to integrate outside sources of biomedical data. More importantly, this mapping makes it possible to derive hypotheses about biologically-actionable mechanism(s) from clinical findings. 
+We introduce OMOP2OBO - the first health system-wide, disease-agnostic mappings between standardized clinical terminologies in the Observational Medical Outcomes Partnership (OMOP) CDM and several OBO foundry ontologies. These mappings were validated by domain experts and their coverage was examined in several health systems.
 
 <br>
 
