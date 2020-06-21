@@ -32,16 +32,25 @@ The goal of this project was to map measurement results drawn from the [Observat
 
 Currently, there are very few annotations (i.e. mappings or connecting of similar concepts from different sources) that exist between clinical terminologies and the OBO ontologies. Creating these mappings enables transition into a reproducible research framework where clinical observations can be viewed within the context of their underlying molecular mechanism(s).
 
-This task will use the Human Phenotype Ontology (HPO), the uber-anatomy (UBERON)/Chemical Entities of Biological Interest (ChEBI):
+This task will use the Human Phenotype Ontology (HPO), the uber-anatomy (UBERON)/Chemical Entities of Biological Interest (ChEBI), :
 
 ### Human Phenotype Ontology
-  > The [Human Phenotype Ontology (HPO)](https://hpo.jax.org/) provides a standardized vocabulary of phenotypic abnormalities encountered in human disease. Each term in the HPO describes a phenotypic abnormality, such as Atrial septal defect.
+  > The [Human Phenotype Ontology (HPO)](https://hpo.jax.org/) provides a standardized vocabulary of phenotypic abnormalities encountered in human disease. Each term in the HPO describes a phenotypic abnormality, such as Atrial septal defect.  - HPO
 
 ### The Uber-Anatomy Ontology
-  > The [Uber-Anatomy Ontology (UBERON)](http://uberon.github.io/about.html) represents anatomy (i.e. body parts, organs and tissues) for multiple species.
+  > The [Uber-Anatomy Ontology (UBERON)](http://uberon.github.io/about.html) represents anatomy (i.e. body parts, organs and tissues) for multiple species. - UBERON
 
 ### Chemical Entities of Biological Interest
-  > The [Chemical Entities of Biological Interest (ChEBI)](https://www.ebi.ac.uk/chebi) represents molecular entities, specifically, small chemical compounds.
+  > The [Chemical Entities of Biological Interest (ChEBI)](https://www.ebi.ac.uk/chebi) represents molecular entities, specifically, small chemical compounds. - ChEBI  
+
+### National Center for Biotechnology Information Taxonomy
+  > The [National Center for Biotechnology Information Taxonomy (NCBITaxon)](https://github.com/obophenotype/ncbitaxon) ontology is an automatic translation of the NCBI taxonomy database into obo/owl. - NCBITaxon
+
+### Protein Ontology  
+  > The [Protein Ontology (PRO)](https://proconsortium.org/pro/pro.shtml) provides an ontological representation of protein-related entities by explicitly defining them and showing the relationships between them. Each PRO term represents a distinct class of entities (including specific modified forms, orthologous isoforms, and protein complexes) ranging from the taxon-neutral to the taxon-specific (e.g. the entity representing all protein products of the human SMAD2 gene is described in PR:Q15796; one particular human SMAD2 protein form, phosphorylated on the last two serines of a conserved C-terminal SSxS motif is defined by PR:000025934). - PRO  
+
+### Cell Ontology  
+  > The [Cell Ontology (CL)](https://github.com/obophenotype/cell-ontology) is designed as a structured controlled vocabulary for cell types. This ontology was constructed for use by the model organism and other bioinformatics databases, where there is a need for a controlled vocabulary of cell types. This ontology is not organism specific it covers cell types from prokaryotes to mammals. However, it excludes plant cell types, which are covered by PO. - CL
 
 <br>
 
