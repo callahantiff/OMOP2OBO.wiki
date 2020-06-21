@@ -25,20 +25,20 @@ The goal of this project was to map medication codes drawn from the [Observation
 
 Currently, there are very few annotations (i.e. mappings or connecting of similar concepts from different sources) that exist between clinical terminologies and the OBO ontologies. Creating these mappings enables transition into a reproducible research framework where clinical observations can be viewed within the context of their underlying molecular mechanism(s). This task will use the following ontologies:
 
-- **[Chemical Entities of Biological Interest (ChEBI)](https://www.ebi.ac.uk/chebi/)**
-  > Chemical Entities of Biological Interest (ChEBI) is a freely available dictionary of molecular entities focused on ‘small’ chemical compounds. The term ‘molecular entity’ refers to any constitutionally or isotopically distinct atom, molecule, ion, ion pair, radical, radical ion, complex, conformer, etc., identifiable as a separately distinguishable entity. The molecular entities in question are either products of nature or synthetic products used to intervene in the processes of living organisms.  - ChEBI
+### Chemical Entities of Biological Interest
+  > [Chemical Entities of Biological Interest (ChEBI)](https://www.ebi.ac.uk/chebi/) is a freely available dictionary of molecular entities focused on ‘small’ chemical compounds. The term ‘molecular entity’ refers to any constitutionally or isotopically distinct atom, molecule, ion, ion pair, radical, radical ion, complex, conformer, etc., identifiable as a separately distinguishable entity. The molecular entities in question are either products of nature or synthetic products used to intervene in the processes of living organisms.  - ChEBI
 
 
-- **[Vaccine Ontology (VO)](http://www.violinet.org/vaccineontology/index.php)**
-  >  To ensure consistent representation of vaccine knowledge and to support automated reasoning, a community-based effort to develop the Vaccine Ontology (VO) has been initiated. This international collaborative VO development effort has been joined by many institutes and disciplines around the world. The Vaccine Ontology is also being used in a variety of applications by many user groups in academia and industry. - VO
+### Vaccine Ontology  
+  >  To ensure consistent representation of vaccine knowledge and to support automated reasoning, a community-based effort to develop the [Vaccine Ontology (VO)](http://www.violinet.org/vaccineontology/index.php) has been initiated. This international collaborative VO development effort has been joined by many institutes and disciplines around the world. The Vaccine Ontology is also being used in a variety of applications by many user groups in academia and industry. - VO
 
 
-- **[National Center for Biotechnology Information Taxonomy (NCBITaxon)](https://github.com/obophenotype/ncbitaxon)**
-  > The NCBITaxon ontology is an automatic translation of the NCBI taxonomy database into obo/owl. - NCBITaxon
+### National Center for Biotechnology Information Taxonomy
+  > The [National Center for Biotechnology Information Taxonomy (NCBITaxon)](https://github.com/obophenotype/ncbitaxon) ontology is an automatic translation of the NCBI taxonomy database into obo/owl. - NCBITaxon
 
 
-- **[Protein Ontology (PRO)](https://proconsortium.org/pro/pro.shtml)**
-  > PRO provides an ontological representation of protein-related entities by explicitly defining them and showing the relationships between them. Each PRO term represents a distinct class of entities (including specific modified forms, orthologous isoforms, and protein complexes) ranging from the taxon-neutral to the taxon-specific (e.g. the entity representing all protein products of the human SMAD2 gene is described in PR:Q15796; one particular human SMAD2 protein form, phosphorylated on the last two serines of a conserved C-terminal SSxS motif is defined by PR:000025934). - PRO
+### Protein Ontology  
+  > The [Protein Ontology (PRO)](https://proconsortium.org/pro/pro.shtml) provides an ontological representation of protein-related entities by explicitly defining them and showing the relationships between them. Each PRO term represents a distinct class of entities (including specific modified forms, orthologous isoforms, and protein complexes) ranging from the taxon-neutral to the taxon-specific (e.g. the entity representing all protein products of the human SMAD2 gene is described in PR:Q15796; one particular human SMAD2 protein form, phosphorylated on the last two serines of a conserved C-terminal SSxS motif is defined by PR:000025934). - PRO
 
 <br>
 
