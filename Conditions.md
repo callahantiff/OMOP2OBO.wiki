@@ -15,6 +15,9 @@ ______
 
 ______
 ## Background 
+
+**All DOID annotations are being updated and replaced with MONDO annotations. Updated numbers will be available soon!**
+
 Our objective was to map condition codes drawn from the [Observational Medical Outcomes Partnership](https://www.ohdsi.org/data-standardization/the-common-data-model/) (OMOP) common data model to the [Open Biomedical Ontologies](http://www.obofoundry.org/) (OBO). Specifically, we aimed to annotate all unique [SNOMED CT](https://www.snomed.org/snomed-ct/why-snomed-ct) codes assigned to at least 1 patient (n=29,128 codes) to two OBO ontologies. 
 
   > “The Open Biological and Biomedical Ontology (OBO) Foundry is a collective of ontology developers that are committed to collaboration and adherence to shared principles. The mission of the OBO Foundry is to develop a family of interoperable ontologies that are both logically well-formed and scientifically accurate.” -OBO Foundry
@@ -28,7 +31,10 @@ This task will use the Human Phenotype Ontology and the Human Disease Ontology:
 
 
 ### Disease Ontology
-  > The [Disease Ontology (DOID)](http://disease-ontology.org/) has been developed as a standardized ontology for human disease with the purpose of providing the biomedical community with consistent, reusable and sustainable descriptions of human disease terms, phenotype characteristics and related medical vocabulary disease concepts through collaborative efforts of researchers at Northwestern University, Center for Genetic Medicine and the University of Maryland School of Medicine, Institute for Genome Sciences. - DOID
+  > The [Disease Ontology (DOID)](http://disease-ontology.org/) has been developed as a standardized ontology for human disease with the purpose of providing the biomedical community with consistent, reusable and sustainable descriptions of human disease terms, phenotype characteristics and related medical vocabulary disease concepts through collaborative efforts of researchers at Northwestern University, Center for Genetic Medicine and the University of Maryland School of Medicine, Institute for Genome Sciences. - DOID  
+
+### Mondo Disease Ontology  
+  > The [Mondo Disease Ontology (MONDO)](https://mondo.monarchinitiative.org/) is a semi-automatically constructed ontology that merges in multiple disease resources to yield a coherent merged ontology. See sources here. Original versions of Mondo were constructed entirely automatically and used the IDs of source databases and ontologies. Later, additional manually curated cross-ontology axioms were added, and a native Mondo ID system was used to avoid confusion with source databases. One feature of Mondo is that it goes beyond loose xrefs. It curated precise 1:1 equivalence axioms connecting to other resources, validated by OWL reasoning. This means it is safe to propagate across these from OMIM, Orphanet, EFO, DOID (soon NCIT). - MONDO  
 
 <br>
 
