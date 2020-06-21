@@ -132,7 +132,7 @@ All terms not mapped at child or ancestor level by automatic methods were then m
 This [form](https://paper.dropbox.com/doc/PEDSnet-OMOP-Condition-Annotation-Verification--AaPe9f5gcWDRQGgLj1UP3L95Ag-XSgIZ3tUDYNo6vQ5cwqt5) was used to document our efforts to verify a random subset (n=2,000) of the mappings between SNOMED CT codes and ontology terms from HPO and DOID.
 
 ### Spreadsheet
-A subset of the most difficult to map `Manually Mapped` and `Manually Mapped - Constructor` mappings were randomly selected (n=2,0000) for verification by a medical resident. A screenshot of the table is shown below.
+A subset of the most difficult to map `Manually Mapped` and `Manually Mapped - Constructor` mappings were randomly selected (n=2,000) for verification by a medical resident. A screenshot of the table is shown below.
 
 ![](https://paper-attachments.dropbox.com/s_EA41505A959D446E458FEDB894A25FF3452F618A434B76A122CBEFDE42708CCC_1553900569637_Screen+Shot+2019-03-29+at+17.02.29.png)
 
