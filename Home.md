@@ -2,23 +2,6 @@
 
 ***
 
-**Collaborators:**  
-_Informatics Team_  
-[Sara Deakyne Davies](https://github.com/saradeakyne), [Michael G. Kahn](https://github.com/mgkahn), [Lawrence E. Hunter](https://github.com/LEHunter)
-
-_Clinical Team_  
-- Clinicians  
-[Tellen D. Bennett](https://github.com/tdbennett), [Jordan Wyrwa](https://github.com/jwyrwa), [James A. Feinstein](https://github.com/jamesfeinstein), Blake Martin
-
-- Pharmacists  
-[Katy Trinkley](https://github.com/trinklek), Jessica Sinclair
-
-_Translational Research Team_  
-[Adrianne L. Stefanski](https://github.com/stefanskial), [Nicole Vasilevsky](https://github.com/nicolevasilevsky),
-[Xingmin Aaron Zhang](https://github.com/kingmanzhang), [Peter N. Robinson](https://github.com/pnrobinson) 
-
-***
-
 **Project Description:**  
 Precision medicine requires timely synthesis of clinical and genomic data. Despite large-scale biobanking efforts, most electronic health records (EHRs) do not systematically integrate nor have the infrastructure to incorporate genomic data. Common data models (CDMs) have solved many of the challenges of utilizing EHR data, yet they do not include resources needed to integrate or interpret clinical and genomic data. Biomedical ontologies provide accurate and semantically computable representations of biological knowledge. Aligning patient data to open biomedical ontologies (OBO) requires manual and/or semi-automated curation and domain expertise, limiting existing efforts to specific diseases and clinical data.
 
