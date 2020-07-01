@@ -69,40 +69,101 @@ Constructor Mapping | RxNorm_763096:Poliovirus Vaccine Inactivated, Type 1 (Maho
 - Export each RxNorm ingredient code from a pediatric (CHCO) instance of the OMOP common data model (data exported October, 2018). The SQL code that was used to retrieve these codes is stored as a GitHub Gist and can be found [here](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f). For convenience, the queries are also shown below:
 
 ```sql
-SELECT 
-  de.drug_concept_id AS CONCEPT_ID, 
-  c.concept_code AS CONCEPT_SOURCE_CODE, 
-  c.concept_name AS CONCEPT_LABEL, 
-  STRING_AGG(DISTINCT(s.concept_synonym_name), "|") AS CONCEPT_SYNONYM, 
-  ingc.concept_id AS INGREDIENT_CONCEPT_ID, 
-  ingc.concept_code AS INGREDIENT_SOURCE_CODE, 
-  ingc.concept_name AS INGREDIENT_CONCEPT_Label, 
-  STRING_AGG(DISTINCT(s2.concept_synonym_name), "|") AS INGREDIENT_SYNONYM 
-FROM 
-  CHCO_DeID_Oct2018.drug_exposure de 
-  JOIN CHCO_DeID_Oct2018.concept c ON c.concept_id = de.drug_concept_id 
-  JOIN CHCO_DeID_Oct2018.concept_synonym s ON c.concept_id = s.concept_id 
-  JOIN CHCO_DeID_Oct2018.concept_ancestor ing ON de.drug_concept_id = ing.descendant_concept_id 
-  JOIN CHCO_DeID_Oct2018.concept ingc ON ing.ancestor_concept_id = ingc.concept_id 
-  JOIN CHCO_DeID_Oct2018.concept_synonym s2 ON ingc.concept_id = s2.concept_id 
-WHERE 
-  c.vocabulary_id = "RxNorm" 
-  AND c.domain_id = "Drug" 
-  AND ingc.vocabulary_id = "RxNorm"
-  AND ingc.domain_id = "Drug" 
-  AND ingc.concept_class_id = "Ingredient" 
-  AND c.concept_name != "No matching concept" 
-GROUP BY 
-  de.drug_concept_id, 
-  c.concept_code, 
-  c.concept_name, 
-  ingc.concept_id, 
-  ingc.concept_code,
-  ingc.concept_name
-ORDER BY 
-  de.drug_concept_id, 
-  c.concept_code, 
-  ingc.concept_id;
+WITH 
+  drug_concepts
+  AS (SELECT
+        d.drug_concept_id AS CONCEPT_ID,
+        c.concept_code AS CONCEPT_SOURCE_CODE, 
+        c.concept_name AS CONCEPT_LABEL
+      FROM 
+        CHCO_DeID_Oct2018.drug_exposure d 
+        JOIN CHCO_DeID_Oct2018.concept c ON d.drug_concept_id = c.concept_id 
+      WHERE 
+        c.concept_name != "No matching concept" 
+        AND c.vocabulary_id = "RxNorm" 
+        AND c.domain_id = "Drug" 
+      GROUP BY CONCEPT_ID, CONCEPT_SOURCE_CODE, CONCEPT_LABEL),
+  
+  drug_ancestors
+  AS (SELECT
+        ca.descendant_concept_id AS CONCEPT_ID,
+        STRING_AGG(DISTINCT(CAST(c1.concept_id as STRING)), " | ") AS ANCESTOR_CONCEPT_ID,
+        STRING_AGG(DISTINCT(c1.concept_code), " | ") AS ANCESTOR_SOURCE_CODE, 
+        STRING_AGG(DISTINCT(c1.concept_name), " | ") AS ANCESTOR_LABEL,
+      FROM 
+        CHCO_DeID_Oct2018.concept_ancestor ca
+        JOIN CHCO_DeID_Oct2018.concept c1 ON ca.ancestor_concept_id = c1.concept_id
+      WHERE 
+        ca.descendant_concept_id IN (SELECT CONCEPT_ID FROM drug_concepts)
+        AND c1.concept_name != "No matching concept"
+        AND c1.concept_id IS NOT NULL
+        AND c1.vocabulary_id = "RxNorm"
+        AND c1.domain_id = "Drug"
+      GROUP BY CONCEPT_ID),
+  
+  drug_synonyms
+  AS (SELECT 
+        s.concept_id AS CONCEPT_ID,
+        STRING_AGG(DISTINCT(s.concept_synonym_name), " | ") AS CONCEPT_SYNONYM
+        FROM CHCO_DeID_Oct2018.concept_synonym s 
+        WHERE s.concept_id in (SELECT CONCEPT_ID FROM drug_concepts)
+        GROUP BY CONCEPT_ID),
+        
+  ingredient_concepts
+  AS (SELECT
+        ca.descendant_concept_id AS CONCEPT_ID,
+        c1.concept_id AS INGREDIENT_CONCEPT_ID,
+        c1.concept_code AS INGREDIENT_SOURCE_CODE, 
+        c1.concept_name AS INGREDIENT_LABEL
+      FROM 
+        CHCO_DeID_Oct2018.concept_ancestor ca
+        JOIN CHCO_DeID_Oct2018.concept c1 ON ca.ancestor_concept_id = c1.concept_id
+      WHERE 
+        ca.descendant_concept_id IN (SELECT CONCEPT_ID FROM drug_concepts)
+        AND c1.concept_name != "No matching concept"
+        AND c1.concept_id IS NOT NULL
+        AND c1.vocabulary_id = "RxNorm"
+        AND c1.domain_id = "Drug"
+        AND c1.concept_class_id = "Ingredient" 
+      GROUP BY CONCEPT_ID, INGREDIENT_CONCEPT_ID, INGREDIENT_SOURCE_CODE, INGREDIENT_LABEL),
+  
+  ingredient_ancestors
+  AS (SELECT
+        ca.descendant_concept_id AS CONCEPT_ID,
+        STRING_AGG(DISTINCT(CAST(c1.concept_id as STRING)), " | ") AS INGRED_ANCESTOR_CONCEPT_ID,
+        STRING_AGG(DISTINCT(c1.concept_code), " | ") AS INGRED_ANCESTOR_SOURCE_CODE, 
+        STRING_AGG(DISTINCT(c1.concept_name), " | ") AS INGRED_ANCESTOR_LABEL,
+      FROM 
+        CHCO_DeID_Oct2018.concept_ancestor ca
+        JOIN CHCO_DeID_Oct2018.concept c1 ON ca.ancestor_concept_id = c1.concept_id
+      WHERE 
+        ca.descendant_concept_id IN (SELECT CONCEPT_ID FROM ingredient_concepts)
+        AND c1.concept_name != "No matching concept"
+        AND c1.concept_id IS NOT NULL
+        AND c1.vocabulary_id = "VA Class"
+        AND c1.domain_id = "Drug"
+      GROUP BY CONCEPT_ID)
+
+SELECT
+  d.CONCEPT_ID,
+  d.CONCEPT_SOURCE_CODE,
+  d.CONCEPT_LABEL,
+  s.CONCEPT_SYNONYM,
+  a.ANCESTOR_CONCEPT_ID,
+  a.ANCESTOR_SOURCE_CODE, 
+  a.ANCESTOR_LABEL,
+  i.INGREDIENT_CONCEPT_ID,
+  i.INGREDIENT_SOURCE_CODE,
+  i.INGREDIENT_LABEL,
+  a2.INGRED_ANCESTOR_CONCEPT_ID,
+  a2.INGRED_ANCESTOR_SOURCE_CODE,
+  a2.INGRED_ANCESTOR_LABEL
+  
+FROM drug_concepts d
+  INNER JOIN drug_ancestors a ON d.CONCEPT_ID = a.CONCEPT_ID
+  INNER JOIN drug_synonyms s ON d.CONCEPT_ID = s.CONCEPT_ID
+  INNER JOIN ingredient_concepts i ON d.CONCEPT_ID = i.CONCEPT_ID
+  INNER JOIN ingredient_ancestors a2 ON i.CONCEPT_ID = a2.CONCEPT_ID;
 ```
 
 ### Get Automatic Mappings
