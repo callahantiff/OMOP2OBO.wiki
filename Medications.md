@@ -19,7 +19,7 @@ ______
 ***  
 
 ## Background 
-The goal of this project was to map medication codes drawn from the [Observational Medical Outcomes Partnership](https://www.ohdsi.org/data-standardization/the-common-data-model/) (OMOP) common data model to the [Open Biomedical Ontologies](http://www.obofoundry.org/) (OBO). Specifically, we aimed to annotate all unique RxNorm medication-ingredient combinations assigned to at least 1 patient (n=9175 drugs; 1963 ingredients; 11937 medication-ingredient combinations) to four [Open Biomedical Ontologies (OBO)](https://proconsortium.org/pro/pro.shtml). 
+The goal of this project was to map medication codes drawn from the [Observational Medical Outcomes Partnership](https://www.ohdsi.org/data-standardization/the-common-data-model/) (OMOP) common data model to the [Open Biomedical Ontologies](http://www.obofoundry.org/) (OBO). Specifically, we aimed to annotate all unique RxNorm medication-ingredient combinations assigned to at least 1 patient (n=9175 drugs; 1428 ingredients; 9606 medication-ingredient combinations) to four [Open Biomedical Ontologies (OBO)](https://proconsortium.org/pro/pro.shtml). 
 
   > “The Open Biological and Biomedical Ontology (OBO) Foundry is a collective of ontology developers that are committed to collaboration and adherence to shared principles. The mission of the OBO Foundry is to develop a family of interoperable ontologies that are both logically well-formed and scientifically accurate.” -OBO Foundry
 
@@ -223,7 +223,7 @@ To verify or search the ontologies for alternative terms, the pharmacist was ask
 Mapping (01/2019-10/2019); Pharmacist verification (02/2019-04/2019); Mapping finalized (10/10/19)  
 
 ### Mapping Categories 
-We completed the mapping of 11,937 medication-ingredient combinations (9,175 unique medications and 1,963 unique ingredients).
+We completed the mapping of 9,606 medication-ingredient combinations (9,175 unique medications and 1,428 unique ingredients).
 
 Ontology | Automatically Mapped | Manually Mapped | Manually Mapped - Exact | Manually Mapped - Synonym | Manually Mapped - Constructor | UnMapped
 :--: | :--: | :--: | :--: | :--: | :--: | :--:
