@@ -76,30 +76,81 @@ Our goal, was to map all unique LOINC laboratory test results (i.e. low, normal,
 - Export each LOINC id and it’s ancestors from a pediatric (CHCO) instance of the OMOP common data model (data exported October, 2018). The SQL code that was used to retrieve these codes is stored as a GitHub Gist and can be found [here](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f). For convenience, the queries are also shown below:
 
 ```sql
-SELECT 
-  m.measurement_concept_id AS CONCEPT_ID,
-  c.concept_code AS CONCEPT_SOURCE_CODE, 
-  c.concept_name AS CONCEPT_LABEL, 
-  STRING_AGG(DISTINCT(CAST(c1.concept_id as string)), "|") AS ANCESTOR_CONCEPT_ID,
-  STRING_AGG(DISTINCT(c1.concept_code), "|") AS ANCESTOR_SOURCE_CODE, 
-  STRING_AGG(DISTINCT(c1.concept_name), "|") AS ANCESTOR_LABEL
-FROM 
-  CHCO_DeID_Oct2018.measurement m 
-  JOIN CHCO_DeID_Oct2018.concept c ON m.measurement_concept_id = c.concept_id 
-  JOIN CHCO_DeID_Oct2018.concept_ancestor ca ON ca.descendant_concept_id = c.concept_id 
-  JOIN CHCO_DeID_Oct2018.concept c1 ON ca.ancestor_concept_id = c1.concept_id 
-WHERE 
-  c.concept_name != "No matching concept" 
-  AND c.vocabulary_id = "LOINC" 
-  AND c.domain_id = "Measurement" 
-  AND c.vocabulary_id = c1.vocabulary_id 
-  AND c1.concept_name != "No matching concept" 
-  AND c1.domain_id = "Measurement" 
-  AND ca.min_levels_of_separation = 1 
-GROUP BY 
-  CONCEPT_ID,
-  CONCEPT_SOURCE_CODE, 
-  CONCEPT_LABEL;
+WITH 
+  measurement_concepts
+  AS (SELECT
+        m.measurement_concept_id AS CONCEPT_ID,
+        c.concept_code AS CONCEPT_SOURCE_CODE, 
+        c.concept_name AS CONCEPT_LABEL
+      FROM 
+        CHCO_DeID_Oct2018.measurement m 
+        JOIN CHCO_DeID_Oct2018.concept c ON m.measurement_concept_id = c.concept_id 
+      WHERE 
+        c.concept_name != "No matching concept" 
+        AND c.vocabulary_id = "LOINC" 
+        AND c.domain_id = "Measurement" 
+      GROUP BY CONCEPT_ID, CONCEPT_SOURCE_CODE, CONCEPT_LABEL),
+  
+  measurement_ancestors
+  AS (SELECT
+        ca.descendant_concept_id AS CONCEPT_ID,
+        STRING_AGG(DISTINCT(CAST(c1.concept_id as STRING)), " | ") AS ANCESTOR_CONCEPT_ID,
+        STRING_AGG(DISTINCT(c1.concept_code), " | ") AS ANCESTOR_SOURCE_CODE, 
+        STRING_AGG(DISTINCT(c1.concept_name), " | ") AS ANCESTOR_LABEL,
+      FROM 
+        CHCO_DeID_Oct2018.concept_ancestor ca
+        JOIN CHCO_DeID_Oct2018.concept c1 ON ca.ancestor_concept_id = c1.concept_id
+      WHERE 
+        ca.descendant_concept_id IN (SELECT CONCEPT_ID FROM measurement_concepts)
+        AND c1.concept_name != "No matching concept"
+        AND c1.concept_id IS NOT NULL
+        AND c1.vocabulary_id = "LOINC"
+        AND c1.domain_id = "Measurement"
+      GROUP BY CONCEPT_ID),
+  
+  measurement_results
+  AS (SELECT 
+        measurement_concept_id AS CONCEPT_ID,
+        CASE WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(range_low_source_value), ""), r'(positive|negative)') IS NOT NULL THEN "Negative/Positive" 
+          WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(range_high_source_value), ""), r'(positive|negative)') IS NOT NULL THEN "Negative/Positive"         
+          WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(range_low_source_value), ""), r'(\d)') IS NOT NULL THEN "Normal/Low/High"
+          WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(range_high_source_value), ""), r'(\d)') IS NOT NULL THEN "Normal/Low/High"
+          ELSE NULL END AS RESULT_TYPE
+      FROM CHCO_DeID_Oct2018.measurement
+      WHERE measurement_concept_id in (SELECT CONCEPT_ID FROM measurement_concepts)
+      GROUP BY CONCEPT_ID),
+  
+  measurement_scale
+  AS (SELECT 
+        s.concept_id AS CONCEPT_ID,
+        STRING_AGG(DISTINCT(s.concept_synonym_name), " | ") AS CONCEPT_SYNONYM,
+        CASE WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(s.concept_synonym_name), ""), r'(ordinal|ord)') IS NOT NULL THEN "ORD"
+             WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(s.concept_synonym_name), ""), r'(nominal|nom)') IS NOT NULL THEN "NOM"
+             WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(s.concept_synonym_name), ""), r'(quantitative|quant|quan)') IS NOT NULL THEN "QUANT"
+             WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(s.concept_synonym_name), ""), r'(qualitative|qual)') IS NOT NULL THEN "QUAL"
+             WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(s.concept_synonym_name), ""), r'(narrative|nar)') IS NOT NULL THEN "NAR"
+             WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(s.concept_synonym_name), ""), r'(document|doc)') IS NOT NULL THEN "DOC"
+             WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(s.concept_synonym_name), ""), r'(panel|pnl)') IS NOT NULL THEN "PNL"
+             ELSE "Unmapped Scale Type" END AS SCALE
+        FROM CHCO_DeID_Oct2018.concept_synonym s 
+        WHERE s.concept_id in (SELECT CONCEPT_ID FROM measurement_concepts)
+        GROUP BY CONCEPT_ID)
+
+SELECT
+  m.CONCEPT_ID,
+  m.CONCEPT_SOURCE_CODE,
+  m.CONCEPT_LABEL,
+  s.CONCEPT_SYNONYM,
+  a.ANCESTOR_CONCEPT_ID,
+  a.ANCESTOR_SOURCE_CODE, 
+  a.ANCESTOR_LABEL,
+  r.RESULT_TYPE,
+  s.SCALE
+
+FROM measurement_concepts m
+  INNER JOIN measurement_ancestors a ON m.CONCEPT_ID = a.CONCEPT_ID
+  INNER JOIN measurement_results r ON m.CONCEPT_ID = r.CONCEPT_ID
+  INNER JOIN measurement_scale s ON m.CONCEPT_ID = s.CONCEPT_ID;
 ```
 
 <br>
