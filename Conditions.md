@@ -78,15 +78,18 @@ WITH
   AS (SELECT
         c.condition_concept_id AS CONCEPT_ID,
         c1.concept_code AS CONCEPT_SOURCE_CODE, 
-        c1.concept_name AS CONCEPT_LABEL
+        c1.concept_name AS CONCEPT_LABEL,
+        c1.vocabulary_id AS CONCEPT_VOCAB,
+        v.vocabulary_version AS CONCEPT_VOCAB_VERSION
       FROM 
         CHCO_DeID_Oct2018.condition_occurrence c 
-        JOIN CHCO_DeID_Oct2018.concept c1 ON c.condition_concept_id = c1.concept_id 
+        JOIN CHCO_DeID_Oct2018.concept c1 ON c.condition_concept_id = c1.concept_id
+        JOIN CHCO_DeID_Oct2018.vocabulary v ON c1.vocabulary_id = v.vocabulary_id
       WHERE 
         c1.concept_name != "No matching concept" 
-        AND c1.vocabulary_id = "SNOMED" 
-        AND c1.domain_id = "Condition" 
-      GROUP BY CONCEPT_ID, CONCEPT_SOURCE_CODE, CONCEPT_LABEL),
+        AND c1.domain_id = "Condition"
+        AND c1.standard_concept = "S"
+      GROUP BY CONCEPT_ID, CONCEPT_SOURCE_CODE, CONCEPT_LABEL, CONCEPT_VOCAB, CONCEPT_VOCAB_VERSION),
   
   condition_ancestors
   AS (SELECT
@@ -94,15 +97,18 @@ WITH
         STRING_AGG(DISTINCT(CAST(c1.concept_id as STRING)), " | ") AS ANCESTOR_CONCEPT_ID,
         STRING_AGG(DISTINCT(c1.concept_code), " | ") AS ANCESTOR_SOURCE_CODE, 
         STRING_AGG(DISTINCT(c1.concept_name), " | ") AS ANCESTOR_LABEL,
+        STRING_AGG(DISTINCT(c1.vocabulary_id), " | ") AS ANCESTOR_VOCAB,
+        STRING_AGG(DISTINCT(v.vocabulary_version), " | ") AS ANCESTOR_VOCAB_VERSION
       FROM 
         CHCO_DeID_Oct2018.concept_ancestor ca
         JOIN CHCO_DeID_Oct2018.concept c1 ON ca.ancestor_concept_id = c1.concept_id
+        JOIN CHCO_DeID_Oct2018.vocabulary v ON c1.vocabulary_id = v.vocabulary_id
       WHERE 
         ca.descendant_concept_id IN (SELECT CONCEPT_ID FROM condition_concepts)
         AND c1.concept_name != "No matching concept"
         AND c1.concept_id IS NOT NULL
-        AND c1.vocabulary_id = "SNOMED"
         AND c1.domain_id = "Condition"
+        AND c1.standard_concept = "S"
       GROUP BY CONCEPT_ID),
   
   condition_synonyms
@@ -117,14 +123,18 @@ SELECT
   c.CONCEPT_ID,
   c.CONCEPT_SOURCE_CODE,
   c.CONCEPT_LABEL,
+  c.CONCEPT_VOCAB,
+  c.CONCEPT_VOCAB_VERSION,
   s.CONCEPT_SYNONYM,
   a.ANCESTOR_CONCEPT_ID,
   a.ANCESTOR_SOURCE_CODE, 
-  a.ANCESTOR_LABEL
-
+  a.ANCESTOR_LABEL,
+  a.ANCESTOR_VOCAB,
+  a.ANCESTOR_VOCAB_VERSION
+  
 FROM condition_concepts c
-  INNER JOIN condition_ancestors a ON c.CONCEPT_ID = a.CONCEPT_ID
-  INNER JOIN condition_synonyms s ON c.CONCEPT_ID = s.CONCEPT_ID;
+  FULL JOIN condition_ancestors a ON c.CONCEPT_ID = a.CONCEPT_ID
+  FULL JOIN condition_synonyms s ON c.CONCEPT_ID = s.CONCEPT_ID;
 ```
 
 ### Get Automatic Mappings
