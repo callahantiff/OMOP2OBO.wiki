@@ -74,15 +74,18 @@ WITH
   AS (SELECT
         d.drug_concept_id AS CONCEPT_ID,
         c.concept_code AS CONCEPT_SOURCE_CODE, 
-        c.concept_name AS CONCEPT_LABEL
+        c.concept_name AS CONCEPT_LABEL,
+        c.vocabulary_id AS CONCEPT_VOCAB,
+        v.vocabulary_version AS CONCEPT_VOCAB_VERSION
       FROM 
         CHCO_DeID_Oct2018.drug_exposure d 
-        JOIN CHCO_DeID_Oct2018.concept c ON d.drug_concept_id = c.concept_id 
+        JOIN CHCO_DeID_Oct2018.concept c ON d.drug_concept_id = c.concept_id
+        JOIN CHCO_DeID_Oct2018.vocabulary v ON c.vocabulary_id = v.vocabulary_id
       WHERE 
         c.concept_name != "No matching concept" 
-        AND c.vocabulary_id = "RxNorm" 
-        AND c.domain_id = "Drug" 
-      GROUP BY CONCEPT_ID, CONCEPT_SOURCE_CODE, CONCEPT_LABEL),
+        AND c.domain_id = "Drug"
+        AND c.standard_concept = "S"
+      GROUP BY CONCEPT_ID, CONCEPT_SOURCE_CODE, CONCEPT_LABEL, CONCEPT_VOCAB, CONCEPT_VOCAB_VERSION),
   
   drug_ancestors
   AS (SELECT
@@ -90,15 +93,18 @@ WITH
         STRING_AGG(DISTINCT(CAST(c1.concept_id as STRING)), " | ") AS ANCESTOR_CONCEPT_ID,
         STRING_AGG(DISTINCT(c1.concept_code), " | ") AS ANCESTOR_SOURCE_CODE, 
         STRING_AGG(DISTINCT(c1.concept_name), " | ") AS ANCESTOR_LABEL,
+        STRING_AGG(DISTINCT(c1.vocabulary_id), " | ") AS ANCESTOR_VOCAB,
+        STRING_AGG(DISTINCT(v.vocabulary_id), " | ") AS ANCESTOR_VOCAB_VERSION
       FROM 
         CHCO_DeID_Oct2018.concept_ancestor ca
         JOIN CHCO_DeID_Oct2018.concept c1 ON ca.ancestor_concept_id = c1.concept_id
+        JOIN CHCO_DeID_Oct2018.vocabulary v ON c1.vocabulary_id = v.vocabulary_id
       WHERE 
         ca.descendant_concept_id IN (SELECT CONCEPT_ID FROM drug_concepts)
         AND c1.concept_name != "No matching concept"
         AND c1.concept_id IS NOT NULL
-        AND c1.vocabulary_id = "RxNorm"
         AND c1.domain_id = "Drug"
+        AND c1.standard_concept = "S"
       GROUP BY CONCEPT_ID),
   
   drug_synonyms
@@ -114,18 +120,21 @@ WITH
         ca.descendant_concept_id AS CONCEPT_ID,
         c1.concept_id AS INGREDIENT_CONCEPT_ID,
         c1.concept_code AS INGREDIENT_SOURCE_CODE, 
-        c1.concept_name AS INGREDIENT_LABEL
+        c1.concept_name AS INGREDIENT_LABEL,
+        c1.vocabulary_id AS INGREDIENT_VOCAB,
+        v.vocabulary_version AS INGREDIENT_VOCAB_VERSION
       FROM 
         CHCO_DeID_Oct2018.concept_ancestor ca
         JOIN CHCO_DeID_Oct2018.concept c1 ON ca.ancestor_concept_id = c1.concept_id
+        JOIN CHCO_DeID_Oct2018.vocabulary v ON c1.vocabulary_id = v.vocabulary_id
       WHERE 
         ca.descendant_concept_id IN (SELECT CONCEPT_ID FROM drug_concepts)
         AND c1.concept_name != "No matching concept"
         AND c1.concept_id IS NOT NULL
-        AND c1.vocabulary_id = "RxNorm"
         AND c1.domain_id = "Drug"
-        AND c1.concept_class_id = "Ingredient" 
-      GROUP BY CONCEPT_ID, INGREDIENT_CONCEPT_ID, INGREDIENT_SOURCE_CODE, INGREDIENT_LABEL),
+        AND c1.concept_class_id = "Ingredient"
+        AND c1.standard_concept = "S"
+      GROUP BY CONCEPT_ID, INGREDIENT_CONCEPT_ID, INGREDIENT_SOURCE_CODE, INGREDIENT_LABEL, INGREDIENT_VOCAB, INGREDIENT_VOCAB_VERSION),
   
   ingredient_ancestors
   AS (SELECT
@@ -133,36 +142,47 @@ WITH
         STRING_AGG(DISTINCT(CAST(c1.concept_id as STRING)), " | ") AS INGRED_ANCESTOR_CONCEPT_ID,
         STRING_AGG(DISTINCT(c1.concept_code), " | ") AS INGRED_ANCESTOR_SOURCE_CODE, 
         STRING_AGG(DISTINCT(c1.concept_name), " | ") AS INGRED_ANCESTOR_LABEL,
+        STRING_AGG(DISTINCT(c1.vocabulary_id), " | ") AS INGRED_ANCESTOR_VOCAB,
+        STRING_AGG(DISTINCT(v.vocabulary_version), " | ") AS INGRED_ANCESTOR_VOCAB_VERSION
       FROM 
         CHCO_DeID_Oct2018.concept_ancestor ca
         JOIN CHCO_DeID_Oct2018.concept c1 ON ca.ancestor_concept_id = c1.concept_id
+        JOIN CHCO_DeID_Oct2018.vocabulary v ON c1.vocabulary_id = v.vocabulary_id
       WHERE 
         ca.descendant_concept_id IN (SELECT CONCEPT_ID FROM ingredient_concepts)
         AND c1.concept_name != "No matching concept"
         AND c1.concept_id IS NOT NULL
-        AND c1.vocabulary_id = "VA Class"
         AND c1.domain_id = "Drug"
+        AND c1.standard_concept = "S"
       GROUP BY CONCEPT_ID)
 
 SELECT
   d.CONCEPT_ID,
   d.CONCEPT_SOURCE_CODE,
   d.CONCEPT_LABEL,
+  d.CONCEPT_VOCAB,
+  d.CONCEPT_VOCAB_VERSION,
   s.CONCEPT_SYNONYM,
   a.ANCESTOR_CONCEPT_ID,
   a.ANCESTOR_SOURCE_CODE, 
   a.ANCESTOR_LABEL,
+  a.ANCESTOR_VOCAB,
+  a.ANCESTOR_VOCAB_VERSION,
   i.INGREDIENT_CONCEPT_ID,
   i.INGREDIENT_SOURCE_CODE,
   i.INGREDIENT_LABEL,
+  i.INGREDIENT_VOCAB,
+  i.INGREDIENT_VOCAB_VERSION,
   a2.INGRED_ANCESTOR_CONCEPT_ID,
   a2.INGRED_ANCESTOR_SOURCE_CODE,
-  a2.INGRED_ANCESTOR_LABEL
+  a2.INGRED_ANCESTOR_LABEL,
+  a2.INGRED_ANCESTOR_VOCAB,
+  a2.INGRED_ANCESTOR_VOCAB_VERSION
   
 FROM drug_concepts d
-  INNER JOIN drug_ancestors a ON d.CONCEPT_ID = a.CONCEPT_ID
-  INNER JOIN drug_synonyms s ON d.CONCEPT_ID = s.CONCEPT_ID
-  INNER JOIN ingredient_concepts i ON d.CONCEPT_ID = i.CONCEPT_ID
+  FULL JOIN drug_ancestors a ON d.CONCEPT_ID = a.CONCEPT_ID
+  FULL JOIN drug_synonyms s ON d.CONCEPT_ID = s.CONCEPT_ID
+  FULL JOIN ingredient_concepts i ON d.CONCEPT_ID = i.CONCEPT_ID
   FULL JOIN ingredient_ancestors a2 ON i.CONCEPT_ID = a2.CONCEPT_ID;
 ```
 
