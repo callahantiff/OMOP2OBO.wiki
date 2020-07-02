@@ -81,15 +81,18 @@ WITH
   AS (SELECT
         m.measurement_concept_id AS CONCEPT_ID,
         c.concept_code AS CONCEPT_SOURCE_CODE, 
-        c.concept_name AS CONCEPT_LABEL
+        c.concept_name AS CONCEPT_LABEL,
+        c.vocabulary_id AS CONCEPT_VOCAB,
+        v.vocabulary_version AS CONCEPT_VOCAB_VERSION
       FROM 
         CHCO_DeID_Oct2018.measurement m 
-        JOIN CHCO_DeID_Oct2018.concept c ON m.measurement_concept_id = c.concept_id 
+        JOIN CHCO_DeID_Oct2018.concept c ON m.measurement_concept_id = c.concept_id
+        JOIN CHCO_DeID_Oct2018.vocabulary v ON c.vocabulary_id = v.vocabulary_id
       WHERE 
         c.concept_name != "No matching concept" 
-        AND c.vocabulary_id = "LOINC" 
-        AND c.domain_id = "Measurement" 
-      GROUP BY CONCEPT_ID, CONCEPT_SOURCE_CODE, CONCEPT_LABEL),
+        AND c.domain_id = "Measurement"
+        AND c.standard_concept = "S"
+      GROUP BY CONCEPT_ID, CONCEPT_SOURCE_CODE, CONCEPT_LABEL, CONCEPT_VOCAB, CONCEPT_VOCAB_VERSION),
   
   measurement_ancestors
   AS (SELECT
@@ -97,25 +100,28 @@ WITH
         STRING_AGG(DISTINCT(CAST(c1.concept_id as STRING)), " | ") AS ANCESTOR_CONCEPT_ID,
         STRING_AGG(DISTINCT(c1.concept_code), " | ") AS ANCESTOR_SOURCE_CODE, 
         STRING_AGG(DISTINCT(c1.concept_name), " | ") AS ANCESTOR_LABEL,
+        STRING_AGG(DISTINCT(c1.vocabulary_id), " | ") AS ANCESTOR_VOCAB,
+        STRING_AGG(DISTINCT(v.vocabulary_version), " | ") AS ANCESTOR_VOCAB_VERSION
       FROM 
         CHCO_DeID_Oct2018.concept_ancestor ca
         JOIN CHCO_DeID_Oct2018.concept c1 ON ca.ancestor_concept_id = c1.concept_id
+        JOIN CHCO_DeID_Oct2018.vocabulary v ON c1.vocabulary_id = v.vocabulary_id
       WHERE 
         ca.descendant_concept_id IN (SELECT CONCEPT_ID FROM measurement_concepts)
         AND c1.concept_name != "No matching concept"
         AND c1.concept_id IS NOT NULL
-        AND c1.vocabulary_id = "LOINC"
         AND c1.domain_id = "Measurement"
+        AND c1.standard_concept = "S"
       GROUP BY CONCEPT_ID),
   
   measurement_results
   AS (SELECT 
         measurement_concept_id AS CONCEPT_ID,
-        CASE WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(range_low_source_value), ""), r'(positive|negative)') IS NOT NULL THEN "Negative/Positive" 
-          WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(range_high_source_value), ""), r'(positive|negative)') IS NOT NULL THEN "Negative/Positive"         
-          WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(range_low_source_value), ""), r'(\d)') IS NOT NULL THEN "Normal/Low/High"
-          WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(range_high_source_value), ""), r'(\d)') IS NOT NULL THEN "Normal/Low/High"
-          ELSE NULL END AS RESULT_TYPE
+        CASE WHEN REGEXP_CONTAINS(STRING_AGG(range_low_source_value, ""), r'(?i)(positive|negative)') IS TRUE THEN "Negative/Positive" 
+             WHEN REGEXP_CONTAINS(STRING_AGG(range_high_source_value, ""), r'(?i)(positive|negative)') IS TRUE THEN "Negative/Positive"         
+             WHEN REGEXP_CONTAINS(STRING_AGG(range_low_source_value, ""), r'[[:digit:]]') IS TRUE THEN "Normal/Low/High"
+             WHEN REGEXP_CONTAINS(STRING_AGG(range_high_source_value, ""), r'[[:digit:]]') IS TRUE THEN "Normal/Low/High"
+             ELSE NULL END AS RESULT_TYPE
       FROM CHCO_DeID_Oct2018.measurement
       WHERE measurement_concept_id in (SELECT CONCEPT_ID FROM measurement_concepts)
       GROUP BY CONCEPT_ID),
@@ -124,13 +130,15 @@ WITH
   AS (SELECT 
         s.concept_id AS CONCEPT_ID,
         STRING_AGG(DISTINCT(s.concept_synonym_name), " | ") AS CONCEPT_SYNONYM,
-        CASE WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(s.concept_synonym_name), ""), r'(ordinal|ord)') IS NOT NULL THEN "ORD"
-             WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(s.concept_synonym_name), ""), r'(nominal|nom)') IS NOT NULL THEN "NOM"
-             WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(s.concept_synonym_name), ""), r'(quantitative|quant|quan)') IS NOT NULL THEN "QUANT"
-             WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(s.concept_synonym_name), ""), r'(qualitative|qual)') IS NOT NULL THEN "QUAL"
-             WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(s.concept_synonym_name), ""), r'(narrative|nar)') IS NOT NULL THEN "NAR"
-             WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(s.concept_synonym_name), ""), r'(document|doc)') IS NOT NULL THEN "DOC"
-             WHEN REGEXP_EXTRACT(STRING_AGG(LOWER(s.concept_synonym_name), ""), r'(panel|pnl)') IS NOT NULL THEN "PNL"
+        STRING_AGG(s.concept_synonym_name, ""),
+        CASE WHEN REGEXP_CONTAINS(STRING_AGG(s.concept_synonym_name, ""), r'(?i)ordinal') IS TRUE THEN "ORD"
+             WHEN REGEXP_CONTAINS(STRING_AGG(s.concept_synonym_name, ""), r'(?i)nominal') IS TRUE THEN "NOM"
+             WHEN REGEXP_CONTAINS(STRING_AGG(s.concept_synonym_name, ""), r'(?i)quantitative') IS TRUE THEN "QUANT"
+             WHEN REGEXP_CONTAINS(STRING_AGG(s.concept_synonym_name, ""), r'(?i)qualitative') IS TRUE THEN "QUAL"
+             WHEN REGEXP_CONTAINS(STRING_AGG(s.concept_synonym_name, ""), r'(?i)narrative') IS TRUE THEN "NAR"
+             WHEN REGEXP_CONTAINS(STRING_AGG(s.concept_synonym_name, ""), r'(?i)doc') IS TRUE THEN "DOC"
+             WHEN REGEXP_CONTAINS(STRING_AGG(s.concept_synonym_name, ""), r'(?i)(panel|pnl|panl)') IS TRUE THEN "PNL"
+             WHEN STRING_AGG(s.concept_synonym_name, "") IS NULL THEN "OTHER"
              ELSE "Unmapped Scale Type" END AS SCALE
         FROM CHCO_DeID_Oct2018.concept_synonym s 
         WHERE s.concept_id in (SELECT CONCEPT_ID FROM measurement_concepts)
@@ -140,17 +148,21 @@ SELECT
   m.CONCEPT_ID,
   m.CONCEPT_SOURCE_CODE,
   m.CONCEPT_LABEL,
+  m.CONCEPT_VOCAB,
+  m.CONCEPT_VOCAB_VERSION,
   s.CONCEPT_SYNONYM,
   a.ANCESTOR_CONCEPT_ID,
   a.ANCESTOR_SOURCE_CODE, 
   a.ANCESTOR_LABEL,
-  r.RESULT_TYPE,
-  s.SCALE
+  a.ANCESTOR_VOCAB,
+  a.ANCESTOR_VOCAB_VERSION,
+  s.SCALE,
+  r.RESULT_TYPE
 
 FROM measurement_concepts m
-  INNER JOIN measurement_ancestors a ON m.CONCEPT_ID = a.CONCEPT_ID
-  INNER JOIN measurement_results r ON m.CONCEPT_ID = r.CONCEPT_ID
-  INNER JOIN measurement_scale s ON m.CONCEPT_ID = s.CONCEPT_ID;
+  FULL JOIN measurement_ancestors a ON m.CONCEPT_ID = a.CONCEPT_ID
+  FULL JOIN measurement_results r ON m.CONCEPT_ID = r.CONCEPT_ID
+  FULL JOIN measurement_scale s ON m.CONCEPT_ID = s.CONCEPT_ID;
 ```
 
 <br>
