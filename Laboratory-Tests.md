@@ -138,11 +138,24 @@ WITH
              WHEN REGEXP_CONTAINS(STRING_AGG(s.concept_synonym_name, ""), r'(?i)narrative') IS TRUE THEN "NAR"
              WHEN REGEXP_CONTAINS(STRING_AGG(s.concept_synonym_name, ""), r'(?i)doc') IS TRUE THEN "DOC"
              WHEN REGEXP_CONTAINS(STRING_AGG(s.concept_synonym_name, ""), r'(?i)(panel|pnl|panl)') IS TRUE THEN "PNL"
-             WHEN STRING_AGG(s.concept_synonym_name, "") IS NULL THEN "OTHER"
              ELSE "Unmapped Scale Type" END AS SCALE
         FROM CHCO_DeID_Oct2018.concept_synonym s 
         WHERE s.concept_id in (SELECT CONCEPT_ID FROM measurement_concepts)
-        GROUP BY CONCEPT_ID)
+        GROUP BY CONCEPT_ID),
+  
+  measurement_metadata_update
+  AS (SELECT
+        r.CONCEPT_ID,
+        CASE WHEN (r.RESULT_TYPE IS NULL AND s.SCALE = "ORD") AND REGEXP_CONTAINS(s.CONCEPT_SYNONYM, r'(?i)screen') IS TRUE THEN "Negative/Positive"
+             WHEN (r.RESULT_TYPE IS NULL AND s.SCALE = "ORD") AND REGEXP_CONTAINS(s.CONCEPT_SYNONYM, r'(?i)presence') IS TRUE THEN "Negative/Positive"
+             WHEN r.RESULT_TYPE IS NULL AND s.SCALE = "QUANT" THEN "Normal/Low/High"
+             WHEN r.RESULT_TYPE IS NOT NULL THEN r.RESULT_TYPE
+             ELSE "Unknown Result Type" END AS RESULT_TYPE,
+        CASE WHEN s.SCALE IS NULL THEN "Other"  # for non-LOINC scale types
+             ELSE s.SCALE END AS SCALE
+        FROM
+          (SELECT * FROM measurement_results) r
+          FULL JOIN (SELECT * FROM measurement_scale) s ON r.CONCEPT_ID = s.CONCEPT_ID)
 
 SELECT
   m.CONCEPT_ID,
@@ -156,13 +169,13 @@ SELECT
   a.ANCESTOR_LABEL,
   a.ANCESTOR_VOCAB,
   a.ANCESTOR_VOCAB_VERSION,
-  s.SCALE,
-  r.RESULT_TYPE
-
+  u.SCALE,
+  u.RESULT_TYPE
+  
 FROM measurement_concepts m
   FULL JOIN measurement_ancestors a ON m.CONCEPT_ID = a.CONCEPT_ID
-  FULL JOIN measurement_results r ON m.CONCEPT_ID = r.CONCEPT_ID
-  FULL JOIN measurement_scale s ON m.CONCEPT_ID = s.CONCEPT_ID;
+  FULL JOIN measurement_scale s ON m.CONCEPT_ID = s.CONCEPT_ID
+  FULL JOIN measurement_metadata_update u ON m.CONCEPT_ID = u.CONCEPT_ID;
 ```
 
 <br>
