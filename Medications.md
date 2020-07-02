@@ -153,7 +153,6 @@ WITH
         AND c1.concept_name != "No matching concept"
         AND c1.concept_id IS NOT NULL
         AND c1.domain_id = "Drug"
-        AND c1.standard_concept = "S"
       GROUP BY CONCEPT_ID)
 
 SELECT
