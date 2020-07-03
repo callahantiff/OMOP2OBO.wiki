@@ -229,7 +229,7 @@ UnMapped | 90
 
 
 **Results Update:** 
-There were 1,605 unique tests and 4,815 tests results that could be mapped.
+There were 1,606 unique tests and 4,358 tests results that could be mapped.
 
 Manually Mapped | Manually Mapped - Constructor | UnMapped - None | UnMapped - Not Mapped Test Type | UnMapped - Unspecified Sample | N/A
 :--: | :--: | :--: | :--: | :--: | :--:
