@@ -88,7 +88,6 @@ WITH
       WHERE 
         c1.concept_name != "No matching concept" 
         AND c1.domain_id = "Condition"
-        AND c1.standard_concept = "S"
       GROUP BY CONCEPT_ID, CONCEPT_SOURCE_CODE, CONCEPT_LABEL, CONCEPT_VOCAB, CONCEPT_VOCAB_VERSION),
   
   condition_ancestors
@@ -108,7 +107,6 @@ WITH
         AND c1.concept_name != "No matching concept"
         AND c1.concept_id IS NOT NULL
         AND c1.domain_id = "Condition"
-        AND c1.standard_concept = "S"
       GROUP BY CONCEPT_ID),
   
   condition_synonyms
