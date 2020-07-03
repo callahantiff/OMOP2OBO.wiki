@@ -84,7 +84,6 @@ WITH
       WHERE 
         c.concept_name != "No matching concept" 
         AND c.domain_id = "Drug"
-        AND c.standard_concept = "S"
       GROUP BY CONCEPT_ID, CONCEPT_SOURCE_CODE, CONCEPT_LABEL, CONCEPT_VOCAB, CONCEPT_VOCAB_VERSION),
   
   drug_ancestors
@@ -104,7 +103,6 @@ WITH
         AND c1.concept_name != "No matching concept"
         AND c1.concept_id IS NOT NULL
         AND c1.domain_id = "Drug"
-        AND c1.standard_concept = "S"
       GROUP BY CONCEPT_ID),
   
   drug_synonyms
@@ -133,7 +131,6 @@ WITH
         AND c1.concept_id IS NOT NULL
         AND c1.domain_id = "Drug"
         AND c1.concept_class_id = "Ingredient"
-        AND c1.standard_concept = "S"
       GROUP BY CONCEPT_ID, INGREDIENT_CONCEPT_ID, INGREDIENT_SOURCE_CODE, INGREDIENT_LABEL, INGREDIENT_VOCAB, INGREDIENT_VOCAB_VERSION),
   
   ingredient_ancestors
