@@ -91,7 +91,6 @@ WITH
       WHERE 
         c.concept_name != "No matching concept" 
         AND c.domain_id = "Measurement"
-        AND c.standard_concept = "S"
       GROUP BY CONCEPT_ID, CONCEPT_SOURCE_CODE, CONCEPT_LABEL, CONCEPT_VOCAB, CONCEPT_VOCAB_VERSION),
   
   measurement_ancestors
@@ -111,7 +110,6 @@ WITH
         AND c1.concept_name != "No matching concept"
         AND c1.concept_id IS NOT NULL
         AND c1.domain_id = "Measurement"
-        AND c1.standard_concept = "S"
       GROUP BY CONCEPT_ID),
   
   measurement_results
