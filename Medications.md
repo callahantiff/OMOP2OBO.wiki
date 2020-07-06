@@ -150,7 +150,15 @@ WITH
         AND c1.concept_name != "No matching concept"
         AND c1.concept_id IS NOT NULL
         AND c1.domain_id = "Drug"
-      GROUP BY CONCEPT_ID)
+      GROUP BY CONCEPT_ID),
+      
+  ingredient_synonyms
+  AS (SELECT 
+        s.concept_id AS INGREDIENT_CONCEPT_ID,
+        STRING_AGG(DISTINCT(s.concept_synonym_name), " | ") AS INGREDIENT_SYNONYM
+        FROM CHCO_DeID_Oct2018.concept_synonym s 
+        WHERE s.concept_id in (SELECT INGREDIENT_CONCEPT_ID FROM ingredient_concepts)
+        GROUP BY INGREDIENT_CONCEPT_ID)
 
 SELECT
   d.CONCEPT_ID,
@@ -169,6 +177,7 @@ SELECT
   i.INGREDIENT_LABEL,
   i.INGREDIENT_VOCAB,
   i.INGREDIENT_VOCAB_VERSION,
+  s2.INGREDIENT_SYNONYM,
   a2.INGRED_ANCESTOR_CONCEPT_ID,
   a2.INGRED_ANCESTOR_SOURCE_CODE,
   a2.INGRED_ANCESTOR_LABEL,
@@ -179,7 +188,8 @@ FROM drug_concepts d
   FULL JOIN drug_ancestors a ON d.CONCEPT_ID = a.CONCEPT_ID
   FULL JOIN drug_synonyms s ON d.CONCEPT_ID = s.CONCEPT_ID
   FULL JOIN ingredient_concepts i ON d.CONCEPT_ID = i.CONCEPT_ID
-  FULL JOIN ingredient_ancestors a2 ON i.CONCEPT_ID = a2.CONCEPT_ID;
+  FULL JOIN ingredient_ancestors a2 ON i.CONCEPT_ID = a2.CONCEPT_ID
+  FULL JOIN ingredient_synonyms s2 ON i.INGREDIENT_CONCEPT_ID = s2.INGREDIENT_CONCEPT_ID;
 ```
 
 ### Get Automatic Mappings
