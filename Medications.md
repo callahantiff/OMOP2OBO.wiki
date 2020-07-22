@@ -150,6 +150,7 @@ WITH
         AND c1.concept_name != "No matching concept"
         AND c1.concept_id IS NOT NULL
         AND c1.domain_id = "Drug"
+        AND c1.concept_class_id = "Ingredient"
       GROUP BY CONCEPT_ID),
       
   ingredient_synonyms
