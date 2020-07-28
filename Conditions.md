@@ -77,7 +77,7 @@ WITH
   condition_concepts
   AS (SELECT
         c.condition_concept_id AS CONCEPT_ID,
-        c1.concept_code AS CONCEPT_SOURCE_CODE, 
+        CONCAT(LOWER(c1.vocabulary_id), "_", c1.concept_code) AS CONCEPT_SOURCE_CODE, 
         c1.concept_name AS CONCEPT_LABEL,
         c1.vocabulary_id AS CONCEPT_VOCAB,
         v.vocabulary_version AS CONCEPT_VOCAB_VERSION
