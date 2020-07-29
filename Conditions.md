@@ -77,7 +77,7 @@ WITH
   condition_concepts
   AS (SELECT
         c.condition_concept_id AS CONCEPT_ID,
-        CONCAT(LOWER(c1.vocabulary_id), "_", c1.concept_code) AS CONCEPT_SOURCE_CODE, 
+        CONCAT(LOWER(c1.vocabulary_id), ":", c1.concept_code) AS CONCEPT_SOURCE_CODE, 
         c1.concept_name AS CONCEPT_LABEL,
         c1.vocabulary_id AS CONCEPT_VOCAB,
         v.vocabulary_version AS CONCEPT_VOCAB_VERSION
@@ -94,7 +94,7 @@ WITH
   AS (SELECT
         ca.descendant_concept_id AS CONCEPT_ID,
         STRING_AGG(DISTINCT(CAST(c1.concept_id as STRING)), " | ") AS ANCESTOR_CONCEPT_ID,
-        STRING_AGG(DISTINCT(CONCAT(LOWER(c1.vocabulary_id), "_", c1.concept_code)), " | ") AS ANCESTOR_SOURCE_CODE, 
+        STRING_AGG(DISTINCT(CONCAT(LOWER(c1.vocabulary_id), ":", c1.concept_code)), " | ") AS ANCESTOR_SOURCE_CODE, 
         STRING_AGG(DISTINCT(c1.concept_name), " | ") AS ANCESTOR_LABEL,
         STRING_AGG(DISTINCT(c1.vocabulary_id), " | ") AS ANCESTOR_VOCAB,
         STRING_AGG(DISTINCT(v.vocabulary_version), " | ") AS ANCESTOR_VOCAB_VERSION
