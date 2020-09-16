@@ -91,7 +91,7 @@ WITH
       WHERE 
         c1.concept_name != "No matching concept" 
         AND c1.domain_id = "Condition"
-        AND r.relationship_id IN ("Maps to", "Mapped from", "Concept poss_eq from", "Concept same_as from")
+        AND r.relationship_id IN ("Maps to", "Concept same_as from", "Subsumes")
         AND c2.domain_id = "Condition"
       GROUP BY CONCEPT_ID, CONCEPT_LABEL),
   
