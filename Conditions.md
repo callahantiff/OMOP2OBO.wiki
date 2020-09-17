@@ -78,21 +78,17 @@ WITH
   AS (SELECT
         c.condition_concept_id AS CONCEPT_ID,
         c1.concept_name AS CONCEPT_LABEL,
-        STRING_AGG(DISTINCT(CONCAT(LOWER(v.vocabulary_id), ":", c2.concept_code)), " | ") AS CONCEPT_SOURCE_CODE,
-        STRING_AGG(DISTINCT(c2.concept_name), " | ") AS CONCEPT_SOURCE_LABEL,
+        STRING_AGG(DISTINCT(CONCAT(LOWER(v.vocabulary_id), ":", c1.concept_code)), " | ") AS CONCEPT_SOURCE_CODE,
+        STRING_AGG(DISTINCT(c1.concept_name), " | ") AS CONCEPT_SOURCE_LABEL,
         STRING_AGG(DISTINCT(v.vocabulary_id), " | ") AS CONCEPT_VOCAB,
         STRING_AGG(DISTINCT(v.vocabulary_version), " | ") AS CONCEPT_VOCAB_VERSION
       FROM 
         CHCO_DeID_Oct2018.condition_occurrence c 
         JOIN CHCO_DeID_Oct2018.concept c1 ON c.condition_concept_id = c1.concept_id
-        JOIN CHCO_DeID_Oct2018.concept_relationship r ON r.concept_id_1 = c1.concept_id
-        JOIN CHCO_DeID_Oct2018.concept c2 ON r.concept_id_2 = c2.concept_id
-        JOIN CHCO_DeID_Oct2018.vocabulary v ON v.vocabulary_id = c2.vocabulary_id
+        JOIN CHCO_DeID_Oct2018.vocabulary v ON v.vocabulary_id = c1.vocabulary_id
       WHERE 
         c1.concept_name != "No matching concept" 
         AND c1.domain_id = "Condition"
-        AND r.relationship_id IN ("Maps to", "Concept same_as from", "Subsumes")
-        AND c2.domain_id = "Condition"
       GROUP BY CONCEPT_ID, CONCEPT_LABEL),
   
   condition_ancestors
