@@ -2,7 +2,7 @@
 - [[Home]]  
 
 ## Releases  
-- **Current Release**   
+### **Current Release**   
   - [[V1.0]]   
 
 ## Mapping Information
