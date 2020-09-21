@@ -2,10 +2,10 @@
 - [[Home]]  
 
 ## Releases  
-- [[V1.0]]  
-- [[V2.0]]  
+- **Current Release**   
+  - [[V1.0]]   
 
-## Mappings
+## Mapping Information
 - [[Conditions]] 
 - [[Medications]] 
 - [[Laboratory Tests]] 
