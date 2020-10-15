@@ -1,9 +1,11 @@
 ## OMOP2OBO
 
 ***
-<img width="300" align="right" alt="Screen Shot 2020-10-14 at 20 04 53" src="https://user-images.githubusercontent.com/8030363/96068939-64727400-0e5a-11eb-8a44-df85f142093d.png">
 
 ## Project Description  
+
+<img width="300" align="right" alt="Screen Shot 2020-10-14 at 20 04 53" src="https://user-images.githubusercontent.com/8030363/96068939-64727400-0e5a-11eb-8a44-df85f142093d.png">
+
 Common data models have solved many challenges of utilizing electronic health records, but have not yet meaningfully integrated clinical and molecular data. Aligning clinical data to open biological ontologies (OBOs), which provide semantically computable representations of biological knowledge, requires extensive manual curation and expertise. To address these limitations, we introduce `OMOP2OBO`, a health system-scale, disease-agnostic methodology to create interoperability between standardized clinical terminologies and semantically encoded OBOs and present results demonstrating the utility within two health systems.
 
 <br>
