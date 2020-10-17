@@ -2,7 +2,7 @@
 
 ***
 
-<img width="300" align="right" alt="Screen Shot 2020-10-14 at 20 48 36" src="https://user-images.githubusercontent.com/8030363/96071102-ae5d5900-0e5e-11eb-99e3-c39e4fb4f1b6.png">
+<img width="300" align="right" alt="Screen Shot 2020-10-14 at 20 48 36" src="https://user-images.githubusercontent.com/8030363/96350526-7d09a680-1073-11eb-9e45-a510c496bcc1.png">
 
 ## Project Description  
 
