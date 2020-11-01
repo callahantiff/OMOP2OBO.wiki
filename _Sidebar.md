@@ -21,7 +21,6 @@
 
 <br>
 
-- [[Medications]] 
 - [[Laboratory Tests]] 
 
 ## Enabling Reproducible Research  
