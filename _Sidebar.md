@@ -8,7 +8,7 @@
 ## Mapping Information  
 ### **Clinical Data**  
   - [[Conditions]]  
-  - [[Medications]]  
+  - [[Drug Ingredients]]  
   - [[Laboratory Measurements]]  
 
 ### **Representation**   
