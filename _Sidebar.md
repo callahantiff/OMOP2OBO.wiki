@@ -21,7 +21,6 @@
 
 <br>
 
-- [[Conditions]] 
 - [[Medications]] 
 - [[Laboratory Tests]] 
 
