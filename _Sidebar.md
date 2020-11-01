@@ -19,10 +19,6 @@
   - [[Consistency]]  
   - [[Generalizability]]  
 
-<br>
-
-- [[Laboratory Tests]] 
-
 ## Enabling Reproducible Research  
 - [[Using GitHub as a Reproducible Research Platform]]  
 - [[Our Reproducible Repository Guidelines 😃]]
