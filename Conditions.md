@@ -1,22 +1,18 @@
-## Collaborators  
-- [Jordan Wyrwa](https://github.com/jwyrwa) - Clinician 🏥   
-______
-## Documentation  
-- [Annotation Spreadsheet](https://docs.google.com/spreadsheets/d/1Hk38dlqiTA5KYj5TroakIjSKRybnef_KoqyiFGRYdUs/edit#gid=1748416551)
-- [Annotation Verification Instructions](https://paper.dropbox.com/doc/PEDSnet-OMOP-Condition-Annotation-Verification--AaZuVqmRzaaC0SQ0h6XuzqnAAg-XSgIZ3tUDYNo6vQ5cwqt5)
-- [SQL Query](https://gist.githubusercontent.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f/raw/3f70684b0c6ba586351643890a8d0fa5e5a33524/PEDSnet_OMOP_Conditions.sql)
-______
+***  
+***
 
-## Table of Contents
+This page describes the general process for mapping [Observational Medical Outcomes Partnership (OMOP)](https://www.ohdsi.org/data-standardization/the-common-data-model/) `condition occurrence` concept identifiers to [Open Biological and Biomedical Ontology (OBO) Foundry](http://www.obofoundry.org/) ontologies.
+
+### Table of Contents
   * [Background](#background)
   * [Concept Annotation](#concept-annotation)
-  * [Annotation Verification](#annotation-verification)  
-  * [Annotation Results](#annotation-results)  
+  * [Mapping Verification](#annotation-verification)  
+  * [Annotation Results](#annotation-results) 
+
+***  
 
 ______
 ## Background 
-
-**All DOID annotations are being updated and replaced with MONDO annotations. Updated numbers will be available soon!**
 
 Our objective was to map condition codes drawn from the [Observational Medical Outcomes Partnership](https://www.ohdsi.org/data-standardization/the-common-data-model/) (OMOP) common data model to the [Open Biomedical Ontologies](http://www.obofoundry.org/) (OBO). Specifically, we aimed to annotate all unique [SNOMED CT](https://www.snomed.org/snomed-ct/why-snomed-ct) codes assigned to at least 1 patient (n=29,128 codes) to two OBO ontologies. 
 
@@ -28,7 +24,6 @@ This task will use the Human Phenotype Ontology and the Human Disease Ontology:
 
 ### Human Phenotype Ontology
   > The [Human Phenotype Ontology (HPO)](https://hpo.jax.org/) provides a standardized vocabulary of phenotypic abnormalities encountered in human disease. Each term in the HPO describes a phenotypic abnormality, such as Atrial septal defect.  - HPO
-
 
 ### Disease Ontology
   > The [Disease Ontology (DOID)](http://disease-ontology.org/) has been developed as a standardized ontology for human disease with the purpose of providing the biomedical community with consistent, reusable and sustainable descriptions of human disease terms, phenotype characteristics and related medical vocabulary disease concepts through collaborative efforts of researchers at Northwestern University, Center for Genetic Medicine and the University of Maryland School of Medicine, Institute for Genome Sciences. - DOID  
