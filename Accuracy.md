@@ -2,7 +2,7 @@
 ***
 
 ## Purpose  
-This page describe the validation work performed in order to demonstrate the accuracy of the mappings. This work was specifically designed to verify the accuracy of `manually` constructed mappings (i.e. mappings that were not created from automatic alignment of existing database cross-references or exact string mappings). A subset of the most difficult `manual` and `manual constructor` mappings were randomly selected and verified by members of the clinical team shown below. Additional information about this task is provided below.
+This page describes the validation work performed in order to demonstrate the accuracy of the `OMOP2OBO` mappings. This work was specifically designed to verify the accuracy of `manually` constructed mappings (i.e. mappings that were not created from automatic alignment of existing database cross-references or exact string mappings). A subset of the most difficult `manual` and `manual constructor` mappings were randomly selected and verified by members of the clinical team shown below. Additional information about this task is provided below.
 
 ### Clinical Domains  
 - [Conditions](#conditions)  
