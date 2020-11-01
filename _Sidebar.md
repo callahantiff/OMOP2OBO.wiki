@@ -5,7 +5,22 @@
 ### **Current Release**   
   - [[V1.0]]   
 
-## Mapping Information
+## Mapping Information  
+### **Clinical Data**  
+  - [[Conditions]]  
+  - [[Medications]]  
+  - [[Laboratory Measurements]]  
+
+### **Knowledge Representation**   
+  - [[RDF]]  
+
+### **Validation**   
+  - [[Accuracy]]  
+  - [[Consistency]]  
+  - [[Generalizability]]  
+
+<br>
+
 - [[Conditions]] 
 - [[Medications]] 
 - [[Laboratory Tests]] 
