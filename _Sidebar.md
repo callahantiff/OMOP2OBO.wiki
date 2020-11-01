@@ -11,7 +11,7 @@
   - [[Medications]]  
   - [[Laboratory Measurements]]  
 
-### **Knowledge Representation**   
+### **Representation**   
   - [[RDF]]  
 
 ### **Validation**   
