@@ -37,7 +37,7 @@ As described in the referenced document, the domain expert was asked to do the f
 - For incorrect mappings, search each condition concept in the ontology browsers  
 - Discuss all incorrect mappings with project lead until an agreement is reached  
 
-**Updates:** Since the verification was performed, all `DOID` concepts were replaced by `MONDO`. Exact match alignments between these ontologies were utilized to ensure accurate translation between ontologies. This also provides confidence when extending the verification efforts to these terms. In addition to providing the exact mappings to `MONDO` the spreadsheet (link above) also contains updated mappings (marked with `V1.0` in the header) to illustrate how the mappings have been updated as the algorithm evolves.  
+**Updates:** Since the verification was performed, all `DOID` concepts were replaced by `MONDO`. Exact match alignments between these ontologies were utilized to ensure accurate translation between ontologies. This also provides confidence when extending the verification efforts to these terms. In addition to providing the exact mappings to `MONDO`, the spreadsheet (link above) also contains updated mappings (marked with `V1.0` in the header) to illustrate how the mappings have been updated as the algorithm evolves.  
 
 #### Results  
 A screenshot of the results spreadsheet (link provided in table at top of section) is provided below:  
@@ -87,7 +87,7 @@ ____
 
 Timeline | Documentation | Ontologies  
 :-- | :-- | :--  
-`01/2019-10/2019` Perform Mapping<br>`10/2018-01/2019` Survey<br>`01/2019-03/019` LOINC2HPO Extension | [Instructions for Experts](https://paper.dropbox.com/doc/PEDSnet-OMOP-Laboratory-Test-Result-Annotation--Aab~u45IVvVUbTZcJOnHSdrrAg-C1Zmf691Txfzlz1h4rTrN)<br>[Survey](https://survey.az1.qualtrics.com/jfe/form/SV_cAZvVBV7LU0YVa5?Q_CHL=qr)<br>[Verification Spreadsheet]() | [Chemical Entities of Biological Interest (ChEBI)](https://www.ebi.ac.uk/chebi/)<br>[Human Phenotype Ontology (HPO)](https://hpo.jax.org/)<br>[NCBI Organism Taxonomy (NCBITaxon)](https://github.com/obophenotype/ncbitaxon)<br>[Protein Ontology (PRO)](https://proconsortium.org/pro/pro.shtml)<br>[Uber-Anatomy Ontology (UBERON)](http://uberon.github.io/about.html)<br>[Cell Ontology (CL)](https://github.com/obophenotype/cell-ontology)       
+`01/2019-10/2019` Perform Mapping<br>`10/2018-01/2019` Survey<br>`01/2019-03/2019` LOINC2HPO Extension | [Instructions for Experts](https://paper.dropbox.com/doc/PEDSnet-OMOP-Laboratory-Test-Result-Annotation--Aab~u45IVvVUbTZcJOnHSdrrAg-C1Zmf691Txfzlz1h4rTrN)<br>[Survey](https://survey.az1.qualtrics.com/jfe/form/SV_cAZvVBV7LU0YVa5?Q_CHL=qr)<br>[Verification Spreadsheet]() | [Chemical Entities of Biological Interest (ChEBI)](https://www.ebi.ac.uk/chebi/)<br>[Human Phenotype Ontology (HPO)](https://hpo.jax.org/)<br>[NCBI Organism Taxonomy (NCBITaxon)](https://github.com/obophenotype/ncbitaxon)<br>[Protein Ontology (PRO)](https://proconsortium.org/pro/pro.shtml)<br>[Uber-Anatomy Ontology (UBERON)](http://uberon.github.io/about.html)<br>[Cell Ontology (CL)](https://github.com/obophenotype/cell-ontology)       
 
 #### Verification Details   
 **Domain Experts** 
