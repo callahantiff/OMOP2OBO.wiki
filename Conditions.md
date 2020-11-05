@@ -1,5 +1,5 @@
 ### Data Description 
-Clinical data was pulled in two waves. The first waved returned all condition concepts ids used at least 1 time in practice (`n=29,129`). The second wave returned all standard SNOMED-CT concept ids not used in practice (`n=109,719`). Once the `29,129` concepts used in practice were removed, there `80,590` were standard SNOMED-CT concepts that had not been used in practice.
+This section provides an overview of the clinical data available for mapping. To create the mappings, clinical data was pulled in two waves from an OMOP (`v5.0`) PEDSNet (`v3.0`)-normalized instance of Children's Hospital of Colorado data ([`#15-0445`](https://www.dropbox.com/s/kn9n5lygo2fc5d6/Stamped_OMOP%20CDM%20COMIRB%20Protocol_v2_11.29.15.pdf?dl=1)). The first waved returned all condition concepts ids used at least 1 time in practice (`n=29,129`). The second wave returned all standard SNOMED-CT concept ids not used in practice (`n=109,719`). Once the `29,129` concepts used in practice were removed, there `80,590` were standard SNOMED-CT concepts that had not been used in practice.
 
 **SQL Queries**  
 - [x] Condition Concepts Used in Practice ([`GitHub Gist`](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f#file-omopconcepts_conditionoccurrence-sql))  
