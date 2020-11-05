@@ -5,6 +5,8 @@
 
 **OHDSI Study Protocol:** [`OHDSI_Study_Protocol_v1.0`](https://docs.google.com/document/d/11-Xu0eB6qqxoGYDjjrtA9LVl-Q_K6TsmVJONTuyi4N8/edit#heading=h.1dfn5vshcdcm)
 
+<a href="https://www.linkedin.com/in/jordanwyrwa/" rel="some text"><img width="125" align="right" src="https://user-images.githubusercontent.com/8030363/98193193-d24e1080-1ed9-11eb-91d0-73bb51bde0e0.png"></a>
+
 This study aims to evaluate and characterize the *generalizability* or coverage of the OMOP vocabulary terms included in the `OMOP2OBO` mapping set to OMOP vocabulary terms utilized in the Observational Health Data Sciences and Informatics (OHDSI) [Concept Prevalence](https://forums.ohdsi.org/t/network-study-concept-prevalence/6562) study sites.
 
 As described [here](https://forums.ohdsi.org/t/network-study-concept-prevalence/6562), the Concept Prevalence study was designed to provide researchers with additional context regarding the frequency at which different clinical codes occur across the OHDSI research network:
