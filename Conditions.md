@@ -1,6 +1,3 @@
-***  
-***
-
 ### Data Description 
 Clinical data was pulled in two waves. The first waved returned all condition concepts ids used at least 1 time in practice (`n=29,129`). The second wave returned all standard SNOMED-CT concept ids not used in practice (`n=109,719`). Once the `29,129` concepts used in practice were removed, there `80,590` were standard SNOMED-CT concepts that had not been used in practice.
 
