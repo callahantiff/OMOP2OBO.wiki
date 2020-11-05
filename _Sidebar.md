@@ -11,9 +11,6 @@
   - [[Drug Ingredients]]  
   - [[Laboratory Measurements]]  
 
-### **Representation**   
-  - [[RDF]]  
-
 ### **Validation**   
   - [[Accuracy]]  
   - [[Consistency]]  
