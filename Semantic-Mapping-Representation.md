@@ -10,7 +10,6 @@ This page describes how semantically rich representations of the mappings were c
 ### Table of Contents 
 - [Semantic Mapping Representation](#semantic-mapping-representation) 
 - [Multi-Ontology Mapping Definitions](#multi-ontology-mapping-definitions)  
-- [Results](#results)  
 
 ***
 
