@@ -11,6 +11,9 @@
   - [[Drug Ingredients]]  
   - [[Laboratory Measurements]]  
 
+## Mapping Information  
+- [[Semantic Mapping Representation]]  
+
 ### **Validation**   
   - [[Accuracy]]  
   - [[Consistency]]  
