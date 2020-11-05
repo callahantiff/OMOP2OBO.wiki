@@ -3,7 +3,9 @@
 
 ## Purpose   
 
-**OHDSI Study Protocol:** [`OHDSI_Study_Protocol_v1.0`](https://docs.google.com/document/d/11-Xu0eB6qqxoGYDjjrtA9LVl-Q_K6TsmVJONTuyi4N8/edit#heading=h.1dfn5vshcdcm)
+**OHDSI Study Protocol:** [`OHDSI_Study_Protocol_v1.0`](https://docs.google.com/document/d/11-Xu0eB6qqxoGYDjjrtA9LVl-Q_K6TsmVJONTuyi4N8/edit#heading=h.1dfn5vshcdcm)  
+
+**Collaborators:** [Anna Ostropolets](https://www.ohdsi.org/who-we-are/collaborators/anna-ostropolets/) and [Patrick Ryan](https://www.ohdsi.org/who-we-are/collaborators/1045-2/)
 
 <a href="https://www.linkedin.com/in/jordanwyrwa/" rel="some text"><img width="125" align="right" src="https://user-images.githubusercontent.com/8030363/98193193-d24e1080-1ed9-11eb-91d0-73bb51bde0e0.png"></a>
 
