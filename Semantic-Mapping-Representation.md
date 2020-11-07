@@ -240,7 +240,7 @@ Once the experiments described above are complete, a more complex representation
 *Mapping Combinations*  
 The following mapping patterns exist for this clinical domain:  
 
-<img width="300" alt="Screen Shot 2020-10-25 at 16 03 45" src="https://user-images.githubusercontent.com/8030363/97661854-1d2fda00-1a3b-11eb-88f4-71e45ca18d57.png">   
+<img width="400" alt="Screen Shot 2020-10-25 at 16 03 45" src="https://user-images.githubusercontent.com/8030363/98431060-66051580-206f-11eb-848b-f731c6b405c3.png">   
 
 <br><br> 
 
@@ -266,7 +266,7 @@ The following mapping patterns exist for this clinical domain:
 *Mapping Combinations*  
 The following 4 mapping patterns exist for this clinical domain:  
 
-<img width="500" alt="Screen Shot 2020-10-29 at 22 49 39" src="https://user-images.githubusercontent.com/8030363/97661184-49e2f200-1a39-11eb-81d3-8f15e37824ec.png">
+<img width="800" alt="Screen Shot 2020-10-29 at 22 49 39" src="https://user-images.githubusercontent.com/8030363/98431073-8b921f00-206f-11eb-89e3-b0aece86ebc1.png">
 
 *Class Construction Heuristics*   
 - Assigning `NCBITaxon` from spreadsheet:  
@@ -300,7 +300,7 @@ The following 4 mapping patterns exist for this clinical domain:
 *Mapping Combinations*  
 The following 12 mapping patterns that exist for this clinical domain are shown below. Note that a dashed line is used to show multiple patterns that exist, but not for every case. There are two special cases of the patterns shown below: (1) `IgE` antibody tests and (2) `IgA`, `IgD`, `IgG`, and `IgM` (i.e. Antibody, but not `IgE`). These specific patterns are also demonstrated below.
 
-<img width="2000" alt="Screen Shot 2020-10-30 at 22 46 18" src="https://user-images.githubusercontent.com/8030363/97771393-128c4800-1b02-11eb-84bf-28d031cc4afd.png">
+<img width="2000" alt="Screen Shot 2020-10-30 at 22 46 18" src="https://user-images.githubusercontent.com/8030363/98431075-91880000-206f-11eb-8f04-62f0cee29d07.png">
 
 *Class Construction Heuristics*  
 - Assigning `NCBITaxon` from spreadsheet:  
