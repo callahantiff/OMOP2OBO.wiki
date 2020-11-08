@@ -106,7 +106,16 @@ WHERE
 ORDER BY r.relationship_id;
 ```   
 
-The `relationship_id` column contains different relationships that can be utilized to explain the relationship between OMOP `concept-ids`. Of the `relationship_ids` included in the query above are organized such that they allow us to identify two types of scenarios: (1) *Newly Added Concepts:* Concepts that did not exist in the version of the OMOP CDM used to create the `OMOP2OBO` mappings, but that do exist in the current CDM; (2) *Updated Concepts:* Concepts that existed in the version of the OMOP CDM used to create the `OMOP2OBO` mappings, but which have been updated and now exist under a new `concept_id`.  
+The `relationship_id` column contains different relationships that can be utilized to explain the relationship between OMOP `concept-ids`. Of the `relationship_ids` included in the query above are organized such that they allow us to identify two types of scenarios: (1) *Newly Added Concepts:* Concepts that did not exist in the version of the OMOP CDM used to create the `OMOP2OBO` mappings, but that do exist in the current CDM; (2) *Updated Concepts:* Concepts that existed in the version of the OMOP CDM used to create the `OMOP2OBO` mappings, but which have been updated and now exist under a new `concept_id`. The table below organizes the OMOP CDM `relationship_ids` by scenario. 
+
+Relationship_ID | Scenario Type  
+:--: | :--:  
+Newly Added Concepts | `Maps to`  
+Newly Added Concepts | `Concept poss_eq from` (synonyms)   
+Newly Added Concepts | `Concept same_as from` (synonyms)    
+Newly Added Concepts | `Concept was_a from` (concept type)   
+Newly Added Concepts | `Is a` (concept type)  
+Replaced Concept | `Concept replaced by`     
 
 *Analysis*  
 We used this information to categorize <u>uncovered concepts</u> (i.e. concepts included in the `Concept Prevalence` data sets, but missing from the `OMOP2OBO` mapping set). Specifically, for each clinical domain we obtained three lists: (1) Uncovered concepts in the error analysis data; (2) Uncovered concepts in the `OMOP2OBO` mapping data, but ineligible for mapping; and (3) Uncovered concepts that are truly unable to be accounted for by existing data sources. For lists 1 and 2, we aimed to explain the uncovered concepts by categorizing them according to an explanation for their missingness (i.e. concept present in newer OMOP vocabulary or replaced concept). For all the lists, we also obtained prevalence information for each concept as frequency of use within and across the `Concept Prevalence` data sites. The concept prevalence was used as metric to measure the importance of each uncovered concept.
