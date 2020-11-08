@@ -15,8 +15,20 @@ As described [here](https://forums.ohdsi.org/t/network-study-concept-prevalence/
  
 > We want to study the usage patterns of Concepts across different OMOP CDM instances. This in itself could be useful information to answer many questions, but we have a concrete reason: For any one medical entity, the granularity of codes captured in a data source can vary greatly. For example, Chronic Kidney Disorder stage II can be coded as ICD9 code 585.2 Chronic kidney disease, Stage II (mild); 585.9 Chronic kidney disease, unspecified or even as 586 Renal failure, unspecified. However, this information is key for any cohort definition. Currently, researchers have no way of knowing whether a certain concept with high granularity is even available for selection, or whether they have to use a generic concept in combination with some auxiliary information to define the cohort correctly. Each data source instance is a black box and knowledge about the distribution of the concepts is limited to the very instance researchers have access to. But OHDSI Network Studies are dependent on cohort definitions that work across the network. 
 
-<br>  
+<br>
 
+### Wiki Organization  
+- [Analysis](#analysis)  
+  - [Error Analysis](#error-analysis)  
+- [Results](#results)  
+  - [Condition Occurrence](#condition-occurrence)   
+  - [Drug Exposure Ingredients](#drug-exposure-ingredients)   
+  - [Measurements](#measurements)   
+
+
+***
+
+<br> 
 
 ### Analysis   
 _____
@@ -31,7 +43,7 @@ The main research question is how does the coverage of the OMOP vocabulary terms
 - Demonstrate the potential for [molecular] biological inference of OMOP2OBO by characterizing differences in OBO ontology term enrichment across the Concept Prevalence sites when varying different aspects of data provenance (e.g. site type, clinical specialty, and site location). 
 
 
-#### Study Sites  
+***Study Sites***    
 In addition to the `Concept Prevalence` study sites (n=`22`), data was obtained from two independent academic medical centers. High-level descriptions of each site, including the total number of records and concepts are provided below.  
 
 Database | Type | Location | Record Count | Concept Count
@@ -61,10 +73,43 @@ Tufts Medical   Center Database (Tufts) | EHR | US | 66,863,985 | 21,118
 UCHealth | EHR | US | 1,215,613,326 | 19,073
 USC PScanner | EHR | US | 29,703,213 | 11,476
 
-
-
-#### Data  
+***Data***  
 For each data site, standard concepts used at least once in practice were obtained from the Condition Occurrence (i.e. SNOMED-CT), Drug Exposure (i.e. ingredient-level; RxNorm), and Measurement (i.e. LOINC) tables. For all concepts, the total frequency was obtained and consistent with the `Concept Prevalence` study, all concepts occurring fewer than 10 times were ignored and all remaining concepts occurring fewer than 100 times were assigned a count of 100.   
+
+#### Error Analysis  
+
+**SQL Query:** [`OMOP2OBO_ConceptPrevalence_ErrorAnalysis.sql`](https://gist.github.com/callahantiff/7b84c1bc063ad162bf5bdf5e578d402f#file-omop2obo_conceptprevalence_erroranalysis-sql)   
+
+An error analysis was performed to help provide insight into the `Concept Prevalence` study concepts that were not covered by the `OMOP2OBO` mapping sets. The `OMOP2OBO` mapping set was created off of the OMOP common data model (CDM) `v5.0`, which contained vocabulary concepts with a timestamp of `June 26,2018`. Given how quickly the vocabulary changes, we hypothesized that some of the concepts that were were unable to cover could be brand new concepts and/or concepts which have been updated or replaced by pre-existing concepts.
+
+To perform this analysis, the following SQL query was against a current version of the OMOP CDM:  
+
+``` sql
+SELECT
+  DISTINCT r.relationship_id,
+  c1.concept_id AS SOURCE_CONCEPT_ID,
+  c1.concept_name AS SOURCE_CONCEPT_LABEL,
+  c2.concept_id AS TARGET_CONCEPT_ID,
+  c2.concept_name AS TARGET_CONCEPT_LABEL,
+FROM
+  sandbox-omop.oct_2020.concept_relationship r
+  JOIN sandbox-omop.oct_2020.concept c1 ON c1.concept_id = r.concept_id_1
+  JOIN sandbox-omop.oct_2020.concept c2 ON c2.concept_id = r.concept_id_2
+WHERE
+  r.concept_id_1 IN (SELECT concept_id FROM sandbox-tc.CHCO_DeID_Oct2018.OMOP2OBO_Conditions_Concepts_Merged
+                      UNION DISTINCT
+                     SELECT ingredient_concept_id FROM sandbox-tc.CHCO_DeID_Oct2018.OMOP2OBO_Medications_Concepts_Merged
+                      UNION DISTINCT
+                     SELECT concept_id FROM sandbox-tc.CHCO_DeID_Oct2018.OMOP2OBO_Measurements_Concepts_Merged)
+  AND r.relationship_id IN ("Concept replaced by", "Maps to", "Concept same_as from", "Concept poss_eq from", "Concept was_a from", "Is a")
+  AND (r.valid_start_date > '2018-06-26' AND r.valid_start_date < '2020-10-17')
+ORDER BY r.relationship_id;
+```   
+
+The `relationship_id` column contains different relationships that can be utilized to explain the relationship between OMOP `concept-ids`. Of the `relationship_ids` included in the query above are organized such that they allow us to identify two types of scenarios: (1) *Newly Added Concepts:* Concepts that did not exist in the version of the OMOP CDM used to create the `OMOP2OBO` mappings, but that do exist in the current CDM; (2) *Updated Concepts:* Concepts that existed in the version of the OMOP CDM used to create the `OMOP2OBO` mappings, but which have been updated and now exist under a new `concept_id`.  
+
+*Analysis*  
+We used this information to categorize <u>uncovered concepts</u> (i.e. concepts included in the `Concept Prevalence` data sets, but missing from the `OMOP2OBO` mapping set). Specifically, for each clinical domain we obtained three lists: (1) Uncovered concepts in the error analysis data; (2) Uncovered concepts in the `OMOP2OBO` mapping data, but ineligible for mapping; and (3) Uncovered concepts that are truly unable to be accounted for by existing data sources. For lists 1 and 2, we aimed to explain the uncovered concepts by categorizing them according to an explanation for their missingness (i.e. concept present in newer OMOP vocabulary or replaced concept). For all the lists, we also obtained prevalence information for each concept as frequency of use within and across the `Concept Prevalence` data sites. The concept prevalence was used as metric to measure the importance of each uncovered concept.
 
 <br>
 
