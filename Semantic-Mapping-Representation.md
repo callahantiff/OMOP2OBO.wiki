@@ -21,6 +21,9 @@ _____
 
 The most important task is to develop semantic definitions for the `OMOP2OBO` mappings. In order to do this, logical definitions or representations of each of the mappings needed to be created. This required creating templates to represent the primary design patterns utilized by the mappings. Each of the patterns is built around the use of different combinations of the [Web Ontology Language (OWL) constructors](https://www.w3.org/TR/owl-guide/) `owl:intersectionOf`, `owl:unionOf`, `owl:complementOf`. Examples of how each of these constructors (and combinations of them) are shown below.
 
+**Data Needed to Create Semantic Mappings:** [`omop2obo_class_relations.txt`](https://zenodo.org/api/files/dfadd304-1055-4668-a7ab-ee42c57e5e73/omop2obo_class_relations.txt)    
+
+#### OWL Constructors used to Construct Classes  
 **`owl:complementOf`**     
 **Class_Name:** 'Skin appearance normal (`OMOP_4021360`)'    
 **Class Expression Syntax:** `not('Abnormality of the skin')`  
@@ -28,8 +31,17 @@ The most important task is to develop semantic definitions for the `OMOP2OBO` ma
 **New Triples:**  
 
 ```
-omop2obo:OMOP_4021360, rdfs:label, 'Skin appearance normal'
+omop2obo: <https://github.com/callahantiff/omop2obo/obo/ext/>
+oboInOwl: <http://www.geneontology.org/formats/oboInOwl>
+owl: <http://www.w3.org/2002/07/owl>
+rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns>
+rdfs: <http://www.w3.org/2000/01/rdf-schema>
+
+omop2obo:OMOP_4021360 oboInOwl:hasOBONamespace OMOP2OBO
+omop2obo:OMOP_4021360 oboInOwl:id OMOP:4021360  
 omop2obo:OMOP_4021360, rdf:type, owl:Class
+omop2obo:OMOP_4021360, rdfs:label, 'Skin appearance normal'
+
 omop2obo:OMOP_4021360, owl:equivalentClass, ec1
 ec1, rdf:type, owl:Class
 ec1, owl:complementOf, obo:HP_0000951
@@ -44,6 +56,14 @@ ec1, owl:complementOf, obo:HP_0000951
 **New Triples:**  
 
 ```
+omop2obo: <https://github.com/callahantiff/omop2obo/obo/ext/>
+oboInOwl: <http://www.geneontology.org/formats/oboInOwl>
+owl: <http://www.w3.org/2002/07/owl>
+rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns>
+rdfs: <http://www.w3.org/2000/01/rdf-schema>
+
+omop2obo:OMOP_434473 oboInOwl:hasOBONamespace OMOP2OBO
+omop2obo:OMOP_434473 oboInOwl:id OMOP:434473  
 omop2obo:OMOP_434473, rdfs:label, "Longitudinal deficiency of tibia AND/OR fibula"
 omop2obo:OMOP_434473, rdf:type, owl:Class
 omop2obo:OMOP_434473, owl:equivalentClass, ec1
@@ -66,6 +86,14 @@ ec1_union2, rdf:rest, rdf:nil
 **New Triples:**  
 
 ```
+omop2obo: <https://github.com/callahantiff/omop2obo/obo/ext/>
+oboInOwl: <http://www.geneontology.org/formats/oboInOwl>
+owl: <http://www.w3.org/2002/07/owl>
+rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns>
+rdfs: <http://www.w3.org/2000/01/rdf-schema>
+
+omop2obo:OMOP_434165 oboInOwl:hasOBONamespace OMOP2OBO
+omop2obo:OMOP_434165 oboInOwl:id OMOP:434165
 omop2obo:OMOP_434165, rdfs:label, "Abnormal cervical smear"
 omop2obo:OMOP_434165, rdf:type, owl:Class
 omop2obo:OMOP_434165, owl:equivalentClass, ec1
@@ -92,6 +120,14 @@ or
 **New Triples:**   
 
 ```
+omop2obo: <https://github.com/callahantiff/omop2obo/obo/ext/>
+oboInOwl: <http://www.geneontology.org/formats/oboInOwl>
+owl: <http://www.w3.org/2002/07/owl>
+rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns>
+rdfs: <http://www.w3.org/2000/01/rdf-schema>
+
+omop2obo:OMOP_77072 oboInOwl:hasOBONamespace OMOP2OBO
+omop2obo:OMOP_77072 oboInOwl:id OMOP:77072
 omop2obo:OMOP_77072,rdfs:label, "Joint effusion of ankle AND/OR foot"
 omop2obo:OMOP_77072, rdf:type, owl:Class,
 omop2obo:OMOP_77072, owl:equivalentClass, ec1
@@ -135,6 +171,14 @@ ec_intersection2b, rdf:rest, rdf:nil
 **New Triples:**  
 
 ```
+omop2obo: <https://github.com/callahantiff/omop2obo/obo/ext/>
+oboInOwl: <http://www.geneontology.org/formats/oboInOwl>
+owl: <http://www.w3.org/2002/07/owl>
+rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns>
+rdfs: <http://www.w3.org/2000/01/rdf-schema>
+
+omop2obo:OMOP_4120313 oboInOwl:hasOBONamespace OMOP2OBO
+omop2obo:OMOP_4120313 oboInOwl:id OMOP:4120313
 omop2obo:OMOP_4120313, rdfs:label, "Non-diabetic disorder of endocrine pancreas"
 omop2obo:OMOP_4120313, rdf:type, owl:Class
 omop2obo:OMOP_4120313, owl:equivalentClass, ec1
@@ -168,6 +212,12 @@ or
 **New Triples:**  
 
 ```
+omop2obo: <https://github.com/callahantiff/omop2obo/obo/ext/>
+oboInOwl: <http://www.geneontology.org/formats/oboInOwl>
+owl: <http://www.w3.org/2002/07/owl>
+rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns>
+rdfs: <http://www.w3.org/2000/01/rdf-schema>
+
 _:pelvic rdf:label "Periostitis without osteomyelitis, of the pelvic region"
 _:pelvic rdf:type owl:Class
 _:pelvic owl:equivalentClass _:ecp
@@ -200,7 +250,9 @@ _:ect4 rdf:type owl:Class
 _:ect4 owl:complementOf obo:HP_0002754 # osteomyelitis
 _:ect3 rdf:rest rdf:nil
  
-omop2obo:OMOP_435352, rdfs:label, "Periostitis without osteomyelitis, of the pelvic region and/or thigh"  
+omop2obo:OMOP_435352 oboInOwl:hasOBONamespace OMOP2OBO
+omop2obo:OMOP_435352 oboInOwl:id OMOP:435352
+omop2obo:OMOP_435352, rdfs:label, "Periostitis without osteomyelitis, of the pelvic region and/or thigh"
 omop2obo:OMOP_435352, rdf:type, owl:Class
 omop2obo:OMOP_435352, owl:equivalentClass, ec1
  
