@@ -23,6 +23,7 @@ The usefulness of normalizing (i.e. mapping or annotating) clinical data to onto
 
 ***  
 ## 📝📊 Publications and Presentations
+- We submitted a [podium abstract]((https://docs.google.com/document/d/1T6NB5Z5l_rkLRS8RfMpMfS5EGkFu4m2tRa3pIaLQwcA/edit)) to the 2021 [Virtual Joint Summits of the American Medical Informatics Association](https://www.amia.org/summit2021)  
 - We presented preliminary results from OMOP2OBO at the [2020 OHDSI Symposium](https://www.ohdsi.org/2020-global-symposium-showcase-23/)
 - We presented the results of our [validation](https://github.com/callahantiff/BioLater/blob/master/resources/Presentations/UCDenver_AMC_LOINC2HPO%20Mapping.pdf) for mapping LOINC lab result to the Human Phenotype Ontology group.
 - Vasilevsky N, Zhang A, Yates A et al. [LOINC2HPO: Curation of Phenotype Data from the Electronic Health Records using the Human Phenotype Ontology](https://f1000research.com/slides/8-383) [version 1; not peer reviewed]. F1000Research 2019, 8:383 (slides) (doi: 10.7490/f1000research.1116524.1)
