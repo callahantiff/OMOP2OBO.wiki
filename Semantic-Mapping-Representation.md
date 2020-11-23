@@ -292,7 +292,7 @@ Once the experiments described above are complete, a more complex representation
 *Mapping Combinations*  
 The following mapping patterns exist for this clinical domain:  
 
-<img width="400" alt="Screen Shot 2020-10-25 at 16 03 45" src="https://user-images.githubusercontent.com/8030363/98431060-66051580-206f-11eb-848b-f731c6b405c3.png">   
+<img width="400" alt="Screen Shot 2020-10-25 at 16 03 45" src="https://user-images.githubusercontent.com/8030363/100019658-a4067700-2d9b-11eb-98d6-823912793599.png">   
 
 <br><br> 
 
@@ -318,14 +318,14 @@ The following mapping patterns exist for this clinical domain:
 *Mapping Combinations*  
 The following 4 mapping patterns exist for this clinical domain:  
 
-<img width="800" alt="Screen Shot 2020-10-29 at 22 49 39" src="https://user-images.githubusercontent.com/8030363/98431073-8b921f00-206f-11eb-89e3-b0aece86ebc1.png">
+<img alt="Screen Shot 2020-10-29 at 22 49 39" src="https://user-images.githubusercontent.com/8030363/100019688-b680b080-2d9b-11eb-97d7-c62e003b3b75.png">
 
 *Class Construction Heuristics*   
 - Assigning `NCBITaxon` from spreadsheet:  
-  - If `PRO` and `VO` → `NCBITaxon` to both  
-  - If only `PRO` → `NCBITaxon` to `PRO`    
-  - If only `VO` → `NCBITaxon` to `VO` 
-  - If No `PRO`/`VO` → `NCBITaxon` to `CHEBI`   
+  - If `PRO` and `VO` don't have a taxon assignment → `NCBITaxon` to both  
+  - If only `PRO` and it doesn't have a taxon assignment → `NCBITaxon` to `PRO`    
+  - If only `VO` and it doesn't have a taxon assignment  → `NCBITaxon` to `VO` 
+  - If `CHEBI` → `NCBITaxon` to `CHEBI`   
 
 <br><br> 
 
