@@ -279,17 +279,16 @@ Once the experiments described above are complete, a more complex representation
 *Ontologies:* `HPO`, `MONDO`  
 
 *Assumptions*  
-- All classes created in `OMOP2OBO` namespace, using 7-digit numbers starting at `OMOP2OBO_0000001`  
-- All mappings (annotated with a mapping category other than `Unmapped`) have at least 1 `HPO` or `MONDO` concept   
+- All classes created in `OMOP2OBO` namespace using the original `OMOP` concept identifier  
+- All mappings for `Concepts Used in Practice` (annotated with a mapping category other than `Unmapped`) that have at least 1 `HPO` or `MONDO` concept   
 - All `phenotypes` will be subclass of `phenotypic abnormality` ([`HP_0000118`](http://purl.obolibrary.org/obo/HP_0000118))    
 - All `diseases` will be subclass of `disease or disorder` ([`MONDO_0000001`](http://purl.obolibrary.org/obo/MONDO_0000001))   
 - Use `owl:equivalentClass` for all 1:1 mappings where the `HPO` and `MONDO` represent the same concept  
 - Use `RO` relations for all mappings where the `HPO` and `MONDO` represent different diseases/phenotypes  
-- Ignore all mappings for `Standard SNOMED-CT Concepts Not Used In Practice`  
 
-*Intra-Ontology Relations*  
+**Intra-Ontology Relations:**  
 - `HPO` - [`phenotype of`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002201) - `MONDO`  
-- `MONDO` - [`has phenotype`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002200) - `HPO`  
+- `MONDO` - [`has phenotype`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002200) - `HPO` 
 
 *Mapping Combinations*  
 The following mapping patterns exist for this clinical domain:  
@@ -303,22 +302,25 @@ The following mapping patterns exist for this clinical domain:
 **Ontologies:** `CHEBI`, `PRO`, `NCBITaxon`, `VO`  
 
 *Assumptions*  
-- All classes created in `OMOP2OBO` namespace, using 7-digit numbers starting at `OMOP2OBO_0000001`  
-- For all ingredients used at least 1 time in clinical practice, all mappings have at least 1 `CHEBI` annotation      
+- All classes created in `OMOP2OBO` namespace using the original `OMOP` concept identifier  
+- For all `Concepts Used in Clinical Practice` drugs and ingredients with at least 1 `CHEBI` annotation      
 - Additional annotations will be added to connect each ingredient to its `RxNorm` drug   
-- All new `OMOP2OBO`classes for drug ingredients will be subclass of `chemical entity` ([`CHEBI_24431`](http://purl.obolibrary.org/obo/CHEBI_24431))   
-- Ignore all mappings for `Standard RxNorm Concepts Not Used In Practice`  
-- Ignore individual ontology mappings when mapping category is `Unmapped`
+- All new `OMOP2OBO`classes for drug ingredients will be subclass of `chemical entity` ([`CHEBI_24431`](http://purl.obolibrary.org/obo/CHEBI_24431))     
 
-*Intra-Ontology Relations*  
-- `CHEBI` - [`has component`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002180) - `PRO`  
-- `CHEBI` - [`has component`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002180) - `VO`  
+**Intra-Ontology Relations:**  
+*Drugs and Ingredients*      
+- DRUG - [`has component`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002180) - INGREDIENT  
+
+*Ingredients*    
+- `CHEBI` - [`has part`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/BFO_0000051) - `PRO`  
+- `CHEBI` - [`has part`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/BFO_0000051) - `VO`  
 - `CHEBI` - [`in taxon`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002162) - `NCBITaxon` 
 - `PRO` - [`in taxon`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002162) - `NCBITaxon` 
 - `VO` - [`in taxon`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002162) - `NCBITaxon`  
 
-*Mapping Combinations*  
-The following 4 mapping patterns exist for this clinical domain:  
+*Mapping Combinations*
+
+The following 13 mapping patterns exist for this clinical domain:  
 
 <img alt="Screen Shot 2020-10-29 at 22 49 39" src="https://user-images.githubusercontent.com/8030363/100247695-d7f6af00-2ef7-11eb-8abc-7834b1298aaf.png">
 
@@ -336,23 +338,27 @@ The following 4 mapping patterns exist for this clinical domain:
 *Ontologies* `HPO`, `CHEBI`, `UBERON`, `NCBITaxon`, `CL`, `PRO`  
 
 *Assumptions*  
-- All classes created in `OMOP2OBO` namespace, using 7-digit numbers starting at `OMOP2OBO_0000001`  
-- For all lab tests used at least 1 time in clinical practice, all mappings (annotated with a mapping category other than `Unmapped`) have at least 1 `HPO` annotation and at least 1 `UBERON` annotation           
-- Since mappings are to lab test results, but we know what LOINC code each test is mapped to, additional annotations will be added to connect each lab test result to its `LOINC` `measurement_concept_id`   
+- All classes created in `OMOP2OBO` namespace using the original `OMOP` concept identifier   
+- For all lab test results (annotated with a mapping category other than `Unmapped`) with at least 1 `HPO` annotation and at least 1 `UBERON` annotation           
+- Since mappings are to lab test results, but we know what LOINC code each test is mapped to, additional annotations will be added to connect each lab test result to its `LOINC` `measurement_concept_id`. TO do this, each original `OMOP` concept id with be appended with the result type (i.e. `_NORMAL`, `_LOW`, `_HIGH` or `_NEGATIVE`, `_POSITIVE`)  
 - All new `OMOP2OBO`classes for measurements will be subclass of `phenotypic abnormality` ([`HP_0000118`](http://purl.obolibrary.org/obo/HP_0000118))   
 
 **Intra-Ontology Relations:**  
+*Lab Test and Results*    
+- LAB TEST - [`has output`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002234) - LAB TEST RESULT    
+
+*Lab Test Results*    
 - `HPO` - [`has part that occurs in`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002479) - `UBERON`  
-- `HPO` - [`has component`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002180) - `CL`  
-- `HPO` - [`has component`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002180) - `PRO`  
-- `HPO` - [`has component`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002180) - `CHEBI`  
+- `HPO` - [`has part`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/BFO_0000051) - `CL`  
+- `HPO` - [`has part`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/BFO_0000051) - `PRO`  
+- `HPO` - [`has part`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/BFO_0000051) - `CHEBI`  
 - `UBERON` - [`in taxon`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002162) - `NCBITaxon` 
 - `CL` - [`in taxon`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002162) - `NCBITaxon` 
 - `PRO` - [`in taxon`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002162) - `NCBITaxon` 
 - `CHEBI` - [`in taxon`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002162) - `NCBITaxon`  
 
 *Mapping Combinations*  
-The following 12 mapping patterns that exist for this clinical domain are shown below. Note that a dashed line is used to show multiple patterns that exist, but not for every case. There are two special cases of the patterns shown below: (1) `IgE` antibody tests and (2) `IgA`, `IgD`, `IgG`, and `IgM` (i.e. Antibody, but not `IgE`). These specific patterns are also demonstrated below.
+The following 20 mapping patterns that exist for this clinical domain are shown below. Note that a dashed line is used to show multiple patterns that exist, but not for every case. There are two special cases of the patterns shown below: (1) `IgE` antibody tests and (2) `IgA`, `IgD`, `IgG`, and `IgM` (i.e. Antibody, but not `IgE`). These specific patterns are also demonstrated below.
 
 <img width="2000" alt="Screen Shot 2020-10-30 at 22 46 18" src="https://user-images.githubusercontent.com/8030363/100271651-0f288880-2f17-11eb-8c6a-30333ff4c4af.png">
 
