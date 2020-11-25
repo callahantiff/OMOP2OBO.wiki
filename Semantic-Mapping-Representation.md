@@ -15,7 +15,6 @@ This page describes how semantically rich representations of the mappings were c
 
 <br>  
 
-
 ### Semantic Mapping Representation  
 _____
 
@@ -268,14 +267,17 @@ ec3 rdf:first _:thigh
 ec3 rdf:rest rdf:nil
 ```
 
-<br>
+<br>  
 
+***  
 ### Multi-Ontology Mapping Definitions  
 ***  
 
 Once the experiments described above are complete, a more complex representation spanning all ontologies for a given mapping, rather than creating ontology-specific mappings, was created. Mappings that span multiple ontologies requires additional content not currently included in each mapping and consists of new patterns that are specific to each clinical domain. Details are provided below for each clinical domain. Additional detail is included below, which describes the steps taken to add mapping categories and evidence.  
 
 #### Conditions
+_______  
+
 *Ontologies:* `HPO`, `MONDO`  
 
 *Assumptions*  
@@ -293,11 +295,12 @@ Once the experiments described above are complete, a more complex representation
 *Mapping Combinations*  
 The following 3 mapping patterns exist for this clinical domain are shown in the figure below (click on image to enlarge in new tab):    
 
-<a target="_blank" href="https://user-images.githubusercontent.com/8030363/100019658-a4067700-2d9b-11eb-98d6-823912793599.png"> <img width="400" src="https://user-images.githubusercontent.com/8030363/100019658-a4067700-2d9b-11eb-98d6-823912793599.png"></a>   
+<a target="_blank" rel="noopener noreferror" href="https://user-images.githubusercontent.com/8030363/100019658-a4067700-2d9b-11eb-98d6-823912793599.png"> <img width="400" src="https://user-images.githubusercontent.com/8030363/100019658-a4067700-2d9b-11eb-98d6-823912793599.png"></a>    
 
 <br><br> 
 
 #### Drug Exposure Ingredients  
+***  
 
 **Ontologies:** `CHEBI`, `PRO`, `NCBITaxon`, `VO`  
 
@@ -334,6 +337,7 @@ The following 13 mapping patterns exist for this clinical domain are shown in th
 <br><br> 
 
 #### Measurements  
+***  
 
 *Ontologies* `HPO`, `CHEBI`, `UBERON`, `NCBITaxon`, `CL`, `PRO`  
 
@@ -341,7 +345,7 @@ The following 13 mapping patterns exist for this clinical domain are shown in th
 - All classes created in `OMOP2OBO` namespace using the original `OMOP` concept identifier   
 - For all lab test results (annotated with a mapping category other than `Unmapped`) with at least 1 `HPO` annotation and at least 1 `UBERON` annotation           
 - Since mappings are to lab test results, but we know what LOINC code each test is mapped to, additional annotations will be added to connect each lab test result to its `LOINC` `measurement_concept_id`. TO do this, each original `OMOP` concept id with be appended with the result type (i.e. `_NORMAL`, `_LOW`, `_HIGH` or `_NEGATIVE`, `_POSITIVE`)  
-- All new `OMOP2OBO`classes for measurements will be subclass of `phenotypic abnormality` ([`HP_0000118`](http://purl.obolibrary.org/obo/HP_0000118))   
+- All new `OMOP2OBO` classes for measurements will be subclass of `phenotypic abnormality` ([`HP_0000118`](http://purl.obolibrary.org/obo/HP_0000118))   
 
 **Intra-Ontology Relations:**  
 *Lab Test and Results*    
@@ -372,6 +376,8 @@ The following 20 mapping patterns exist for this clinical domain are shown in th
 <br><br>
 
 #### OMOP2OBO Class Mapping Categories and Evidence    
+***  
+
 For the first initial release, mapping categories and evidence are represented as class annotations, similar to how synonyms and dbxrefs are annotated to ontology classes. Each annotation includes metadata for the original OMOP concepts, original OBO concepts, OMOP Common Data Model (CDM) version used, ontologies version date, and url for current `OMOP2OBO` release. Examples for each major type of evidence are shown below.
 
 *Mapping Categories*    
