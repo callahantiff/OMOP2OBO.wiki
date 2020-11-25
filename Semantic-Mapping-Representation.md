@@ -21,6 +21,8 @@ _____
 
 The most important task is to develop semantic definitions for the `OMOP2OBO` mappings. In order to do this, logical definitions or representations of each of the mappings needed to be created. This required creating templates to represent the primary design patterns utilized by the mappings. Each of the patterns is built around the use of different combinations of the [Web Ontology Language (OWL) constructors](https://www.w3.org/TR/owl-guide/) `owl:intersectionOf`, `owl:unionOf`, `owl:complementOf`. Examples of how each of these constructors (and combinations of them) are shown below.
 
+**Relevant GitHub Issues:**  **[`issue #34`](https://github.com/callahantiff/OMOP2OBO/issues/34)**  
+
 **Data Needed to Create Semantic Mappings:** [`omop2obo_class_relations.txt`](https://zenodo.org/api/files/dfadd304-1055-4668-a7ab-ee42c57e5e73/omop2obo_class_relations.txt)    
 
 #### OWL Constructors used to Construct Classes  
@@ -318,7 +320,7 @@ The following mapping patterns exist for this clinical domain:
 *Mapping Combinations*  
 The following 4 mapping patterns exist for this clinical domain:  
 
-<img alt="Screen Shot 2020-10-29 at 22 49 39" src="https://user-images.githubusercontent.com/8030363/100019688-b680b080-2d9b-11eb-97d7-c62e003b3b75.png">
+<img alt="Screen Shot 2020-10-29 at 22 49 39" src="https://user-images.githubusercontent.com/8030363/100247695-d7f6af00-2ef7-11eb-8abc-7834b1298aaf.png">
 
 *Class Construction Heuristics*   
 - Assigning `NCBITaxon` from spreadsheet:  
@@ -352,14 +354,12 @@ The following 4 mapping patterns exist for this clinical domain:
 *Mapping Combinations*  
 The following 12 mapping patterns that exist for this clinical domain are shown below. Note that a dashed line is used to show multiple patterns that exist, but not for every case. There are two special cases of the patterns shown below: (1) `IgE` antibody tests and (2) `IgA`, `IgD`, `IgG`, and `IgM` (i.e. Antibody, but not `IgE`). These specific patterns are also demonstrated below.
 
-<img width="2000" alt="Screen Shot 2020-10-30 at 22 46 18" src="https://user-images.githubusercontent.com/8030363/98431075-91880000-206f-11eb-8f04-62f0cee29d07.png">
+<img width="2000" alt="Screen Shot 2020-10-30 at 22 46 18" src="https://user-images.githubusercontent.com/8030363/100271651-0f288880-2f17-11eb-8c6a-30333ff4c4af.png">
 
 *Class Construction Heuristics*  
 - Assigning `NCBITaxon` from spreadsheet:  
-  - If `PRO` and `CHEBI` → `NCBITaxon` to both   
-    - If Antibody-related lab → `NCBITaxon` to `CHEBI`
-  - If only `PRO` → `NCBITaxon` to `PRO`    
-  - If only `CHEBI` → `NCBITaxon` to `CHEBI` 
+  - If only `PRO` and it doesn't have a taxon assignment → `NCBITaxon` to `PRO`   
+  - If `CHEBI` → `NCBITaxon` to `CHEBI` 
   - All `UBERON` → `NCBITaxon_9606`    
   - All `CL` → `NCBITaxon_9606`     
 
