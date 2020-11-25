@@ -360,7 +360,7 @@ The following 13 mapping patterns exist for this clinical domain:
 *Mapping Combinations*  
 The following 20 mapping patterns that exist for this clinical domain are shown below. Note that a dashed line is used to show multiple patterns that exist, but not for every case. There are two special cases of the patterns shown below: (1) `IgE` antibody tests and (2) `IgA`, `IgD`, `IgG`, and `IgM` (i.e. Antibody, but not `IgE`). These specific patterns are also demonstrated below.
 
-<img width="2000" alt="Screen Shot 2020-10-30 at 22 46 18" src="https://user-images.githubusercontent.com/8030363/100271651-0f288880-2f17-11eb-8c6a-30333ff4c4af.png">
+<img width="2000" alt="Screen Shot 2020-10-30 at 22 46 18" src="https://user-images.githubusercontent.com/8030363/100276003-1606c980-2f1e-11eb-8a0b-8a2452d242c9.png">
 
 *Class Construction Heuristics*  
 - Assigning `NCBITaxon` from spreadsheet:  
