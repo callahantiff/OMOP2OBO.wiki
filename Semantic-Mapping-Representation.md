@@ -293,7 +293,7 @@ Once the experiments described above are complete, a more complex representation
 *Mapping Combinations*  
 The following 3 mapping patterns exist for this clinical domain are shown in the figure below (click on image to enlarge in new tab):    
 
-<a target="_blank" rel="noopener noreferror" href="https://user-images.githubusercontent.com/8030363/100019658-a4067700-2d9b-11eb-98d6-823912793599.png"> <img width="400" src="https://user-images.githubusercontent.com/8030363/100019658-a4067700-2d9b-11eb-98d6-823912793599.png"></a>   
+<a target="_blank" href="https://user-images.githubusercontent.com/8030363/100019658-a4067700-2d9b-11eb-98d6-823912793599.png"> <img width="400" src="https://user-images.githubusercontent.com/8030363/100019658-a4067700-2d9b-11eb-98d6-823912793599.png"></a>   
 
 <br><br> 
 
