@@ -322,7 +322,7 @@ The following mapping patterns exist for this clinical domain:
 
 The following 13 mapping patterns exist for this clinical domain:  
 
-<img alt="Screen Shot 2020-10-29 at 22 49 39" src="https://user-images.githubusercontent.com/8030363/100247695-d7f6af00-2ef7-11eb-8abc-7834b1298aaf.png">
+<img src="https://user-images.githubusercontent.com/8030363/100247695-d7f6af00-2ef7-11eb-8abc-7834b1298aaf.png" target="_blank">
 
 *Class Construction Heuristics*   
 - Assigning `NCBITaxon` from spreadsheet:  
