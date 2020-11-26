@@ -295,7 +295,7 @@ _______
 *Mapping Combinations*  
 The following 3 mapping patterns exist for this clinical domain are shown in the figure below (click on image to enlarge in current tab):    
 
-<a target="_blank" rel="noopener noreferror" href="https://user-images.githubusercontent.com/8030363/100019658-a4067700-2d9b-11eb-98d6-823912793599.png"> <img width="400" src="https://user-images.githubusercontent.com/8030363/100019658-a4067700-2d9b-11eb-98d6-823912793599.png"></a>    
+<a target="_blank" href="https://user-images.githubusercontent.com/8030363/100019658-a4067700-2d9b-11eb-98d6-823912793599.png"> <img width="400" src="https://user-images.githubusercontent.com/8030363/100019658-a4067700-2d9b-11eb-98d6-823912793599.png"></a>    
 
 <br><br> 
 
@@ -325,7 +325,7 @@ The following 3 mapping patterns exist for this clinical domain are shown in the
 
 The following 13 mapping patterns exist for this clinical domain are shown in the figure below (click on image to enlarge in current tab):  
 
-<a target="_blank" rel="noopener noreferror" href="https://user-images.githubusercontent.com/8030363/100247695-d7f6af00-2ef7-11eb-8abc-7834b1298aaf.png"> <img src="https://user-images.githubusercontent.com/8030363/100247695-d7f6af00-2ef7-11eb-8abc-7834b1298aaf.png"></a>  
+<a target="_blank" href="https://user-images.githubusercontent.com/8030363/100247695-d7f6af00-2ef7-11eb-8abc-7834b1298aaf.png"> <img src="https://user-images.githubusercontent.com/8030363/100247695-d7f6af00-2ef7-11eb-8abc-7834b1298aaf.png"></a>  
 
 *Class Construction Heuristics*   
 - Assigning `NCBITaxon` from spreadsheet:  
@@ -364,7 +364,7 @@ The following 13 mapping patterns exist for this clinical domain are shown in th
 *Mapping Combinations*  
 The following 20 mapping patterns exist for this clinical domain are shown in the figure below (click on image to enlarge in current tab). Note that a dashed line is used to show multiple patterns that exist, but not for every case. There are two special cases of the patterns shown below: (1) `IgE` antibody tests and (2) `IgA`, `IgD`, `IgG`, and `IgM` (i.e. Antibody, but not `IgE`). These specific patterns are also demonstrated below.
 
-<a target="_blank" rel="noopener noreferror" href="https://user-images.githubusercontent.com/8030363/100276003-1606c980-2f1e-11eb-8a0b-8a2452d242c9.png"> <img width="2000" src="https://user-images.githubusercontent.com/8030363/100276003-1606c980-2f1e-11eb-8a0b-8a2452d242c9.png"></a>  
+<a target="_blank" href="https://user-images.githubusercontent.com/8030363/100276003-1606c980-2f1e-11eb-8a0b-8a2452d242c9.png"> <img width="2000" src="https://user-images.githubusercontent.com/8030363/100276003-1606c980-2f1e-11eb-8a0b-8a2452d242c9.png"></a>  
 
 *Class Construction Heuristics*  
 - Assigning `NCBITaxon` from spreadsheet:  
