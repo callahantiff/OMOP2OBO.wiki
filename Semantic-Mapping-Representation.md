@@ -38,14 +38,20 @@ owl: <http://www.w3.org/2002/07/owl>
 rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns>
 rdfs: <http://www.w3.org/2000/01/rdf-schema>
 
-omop2obo:OMOP_4021360 oboInOwl:hasOBONamespace OMOP2OBO
-omop2obo:OMOP_4021360 oboInOwl:id OMOP:4021360  
+omop2obo:OMOP_4021360, oboInOwl:hasOBONamespace, OMOP2OBO
+omop2obo:OMOP_4021360, oboInOwl:id, OMOP:4021360  
 omop2obo:OMOP_4021360, rdf:type, owl:Class
 omop2obo:OMOP_4021360, rdfs:label, 'Skin appearance normal'
 
 omop2obo:OMOP_4021360, owl:equivalentClass, ec1
-ec1, rdf:type, owl:Class
-ec1, owl:complementOf, obo:HP_0000951
+
+ec1, rdf:type, owl:Restriction
+ec1, owl:onProperty, obo:BFO_0000051  # has part
+ec1, owl:someValuesFrom, ec_not
+ec_not, rdf:type, owl:Class
+
+## Abnormality of the skin
+ec_not, owl:complementOf, obo:HP_0000951
 ```
 
 <br>  
@@ -63,26 +69,32 @@ owl: <http://www.w3.org/2002/07/owl>
 rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns>
 rdfs: <http://www.w3.org/2000/01/rdf-schema>
 
-omop2obo:OMOP_434473 oboInOwl:hasOBONamespace OMOP2OBO
-omop2obo:OMOP_434473 oboInOwl:id OMOP:434473  
+omop2obo:OMOP_434473, oboInOwl:hasOBONamespace, OMOP2OBO
+omop2obo:OMOP_434473, oboInOwl:id, OMOP:434473  
 omop2obo:OMOP_434473, rdfs:label, "Longitudinal deficiency of tibia AND/OR fibula"
 omop2obo:OMOP_434473, rdf:type, owl:Class
+
 omop2obo:OMOP_434473, owl:equivalentClass, ec1
- 
-ec1, rdf:type, owl:Class
-ec1, owl:unionOf _ec1_union1
-ec1_union1, rdf:first, obo:HP_0002991
-ec1_union1 rdf:type rdf:list
- 
-ec1_union1, rdf:rest,  ec1_union2
-ec1_union2 , rdf:first, obo:HP_0002992
-ec1_union2, rdf:rest, rdf:nil
+
+ec1, rdf:type, owl:Restriction
+ec1, owl:onProperty, obo:BFO_0000051  # has part
+ec1, owl:someValuesFrom, ec_union
+ec_union, rdf:type, owl:Class
+
+## Abnormality of fibula morphology
+ec_union, owl:unionOf, ec_union_member1 
+ec_union_member1, rdf:first, obo:HP_0002991
+
+## Abnormality of tibia morphology 
+ec_union_member1, rdf:rest, ec_union_member2
+ec_union_member2, rdf:first, obo:HP_0002992
+ec_union_member2, rdf:rest, rdf:nil
 ```
 <br>  
 
 **`owl:intersectionOf`**  
 **Class_Name:** 'Abnormal cervical smear (`OMOP_434165`)'  
-**Class Expression Syntax:**  ```('Abnormal cell morphology' and 'Abnormality of the uterine cervix')```  
+**Class Expression Syntax:** ```('Abnormal cell morphology' and 'Abnormality of the uterine cervix')```  
 
 **New Triples:**  
 
@@ -93,178 +105,26 @@ owl: <http://www.w3.org/2002/07/owl>
 rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns>
 rdfs: <http://www.w3.org/2000/01/rdf-schema>
 
-omop2obo:OMOP_434165 oboInOwl:hasOBONamespace OMOP2OBO
-omop2obo:OMOP_434165 oboInOwl:id OMOP:434165
+omop2obo:OMOP_434165, oboInOwl:hasOBONamespace, OMOP2OBO
+omop2obo:OMOP_434165, oboInOwl:id, OMOP:434165
 omop2obo:OMOP_434165, rdfs:label, "Abnormal cervical smear"
 omop2obo:OMOP_434165, rdf:type, owl:Class
+
 omop2obo:OMOP_434165, owl:equivalentClass, ec1
  
-ec1, rdf:type, owl:Class
-ec1, owl:intersectionOf, ec_intersection1
-ec_intersection1,  rdf:first, obo: HP_0012888
-ec_intersection1, rdf:rest,  ec_intersection2
- 
-ec_intersection1,  rdf:first, obo:HP_0025461
-ec_intersection2, rdf:rest, rdf:nil
-```
-<br>  
+ec1, rdf:type, owl:Restriction
+ec1, owl:onProperty, obo:BFO_0000051  # has part
+ec1, owl:someValuesFrom, ec_intersection1
+ec_intersection1, rdf:type, owl:Class
 
-**`owl:intersectionOf` + `owl:unionOf`**  
-**Class_Name:** 'Joint effusion of ankle AND/OR foot (`OMOP_77072`)'  
-**Class Expression Syntax:**  
-```
-('Joint swelling' and 'Abnormality of the ankles')
-or
-('Joint swelling' and 'Abnormality of the foot')
-``` 
+## Abnormality of the uterine cervix
+ec_intersection1, owl:intersectionOf, ec_intersection_member1
+ec_intersection_member1, rdf:first, obo:HP_0012888
 
-**New Triples:**   
-
-```
-omop2obo: <https://github.com/callahantiff/omop2obo/obo/ext/>
-oboInOwl: <http://www.geneontology.org/formats/oboInOwl>
-owl: <http://www.w3.org/2002/07/owl>
-rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns>
-rdfs: <http://www.w3.org/2000/01/rdf-schema>
-
-omop2obo:OMOP_77072 oboInOwl:hasOBONamespace OMOP2OBO
-omop2obo:OMOP_77072 oboInOwl:id OMOP:77072
-omop2obo:OMOP_77072,rdfs:label, "Joint effusion of ankle AND/OR foot"
-omop2obo:OMOP_77072, rdf:type, owl:Class,
-omop2obo:OMOP_77072, owl:equivalentClass, ec1
- 
-ec1, rdf:type, owl:Class
-ec1, owl:unionOf, ec_union1
-ec_union1, rdf:type, rdf:List
- 
-ec_union1, rdf:first, ec_union_member_1
-ec_union_member_1, rdf:type, owl:Class
-ec_union_member_1, owl:intersectionOf, ec_intersection1
-ec_intersection1, rdf:type, rdf:List
- 
-ec_intersection1, rdf:first, obo:HP_0001386
-ec_intersection1, rdf:rest, ec_intersection1b
-ec_intersection1b, rdf:type, rdf:List
-ec_intersection1b, rdf:first,  obo:HP_0001760
-ec_intersection1b, rdf:rest, rdf:nil
- 
-ec_union1, rdf:rest, ec_union_2
-ec_union_2, rdf:type, rdf:List
-ec_union_2, rdf:rest, rdf:nil
- 
-ec_union_2, rdf:first, ec_union_member_2
-ec_union_member_2, rdf:type, owl:Class
-ec_union_member_2, owl:intersectionOf, ec_intersection2
-ec_intersection2, rdf:type, rdf:List
- 
-ec_intersection2, rdf:first, obo:HP_0001386
-ec_intersection2, rdf:rest, ec_intersection2b
-ec_intersection2b, rdf:type, rdf:List
-ec_intersection2b, rdf:first, obo:HP_0003028
-ec_intersection2b, rdf:rest, rdf:nil
-```
-<br>  
-
-**`owl:intersectionOf` + `owl:complementOf`**  
-**Class_Name:** 'Non-diabetic disorder of endocrine pancreas (`OMOP_4120313`)'  
-**Class Expression Syntax:** ```'Abnormality of the pancreas' and not('has phenotype' some 'Diabetes mellitus')```  
- 
-**New Triples:**  
-
-```
-omop2obo: <https://github.com/callahantiff/omop2obo/obo/ext/>
-oboInOwl: <http://www.geneontology.org/formats/oboInOwl>
-owl: <http://www.w3.org/2002/07/owl>
-rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns>
-rdfs: <http://www.w3.org/2000/01/rdf-schema>
-
-omop2obo:OMOP_4120313 oboInOwl:hasOBONamespace OMOP2OBO
-omop2obo:OMOP_4120313 oboInOwl:id OMOP:4120313
-omop2obo:OMOP_4120313, rdfs:label, "Non-diabetic disorder of endocrine pancreas"
-omop2obo:OMOP_4120313, rdf:type, owl:Class
-omop2obo:OMOP_4120313, owl:equivalentClass, ec1
- 
-ec1, owl:someValuesFrom, ec1_intersection1
-ec1_intersection1, rdf:type, owl:Class
-ec1_intersection1, owl:intersectionOf,  ec1_intersection_member1
-ec1_intersection_member1 , rdf:first, obo:HP_0001732
-ec1_intersection_member1 , rdf:type, rdf:List
- 
-ec1_intersection_member1 , rdf:rest, ec1_intersection_member2
-ec1_intersection_member2, rdf:first,  ec1_complement
-ec1_intersection_member2, rdf:rest, rdf:nil
-ec1_intersection_member2 , rdf:type, rdf:List
-ec1_complement, owl:complementOf, obo:HP_0000819
-```
-<br>  
-
-**`owl:intersectionOf` + `owl:unionOf` + `owl:complementOf`**  
-**Class_Name:** 'Periostitis without osteomyelitis, of the pelvic region and/or thigh (`OMOP_435352`)'   
-**Class Expression Syntax:**  
-
-```
-((Periostitis and 'Abnormality of femur morphology')
-    and not(Osteomyelitis and 'Abnormality of femur morphology'))
-or
-((Periostitis and 'Abnormality of pelvic girdle bone morphology')
-    and not(Osteomyelitis and 'Abnormality of pelvic girdle bone morphology'))
- ```
-
-**New Triples:**  
-
-```
-omop2obo: <https://github.com/callahantiff/omop2obo/obo/ext/>
-oboInOwl: <http://www.geneontology.org/formats/oboInOwl>
-owl: <http://www.w3.org/2002/07/owl>
-rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns>
-rdfs: <http://www.w3.org/2000/01/rdf-schema>
-
-_:pelvic rdf:label "Periostitis without osteomyelitis, of the pelvic region"
-_:pelvic rdf:type owl:Class
-_:pelvic owl:equivalentClass _:ecp
-_:ecp owl:intersectionOf _:ecp1
-_:ecp1 rdf:type rdf:List
-_:ecp1 rdf:first obo:HP_0002644 # abnormality of pelvic region
-_:ecp1 rdf:rest _:ecp2
-_:ecp2 rdf:type rdf:List
-_:ecp2 rdf:first HP_0040165 # periostitis
-_:ecp2 rdf:rest _:ecp3
-_:ecp3 rdf:type rdf:List
-_:ecp3 rdf:first _:ecp4
-_:ecp4 rdf:type owl:Class
-_:ecp4 owl:complementOf obo:HP_0002754 # osteomyelitis
-_:ecp3 rdf:rest rdf:nil
- 
-_:thigh rdf:label "Periostitis without osteomyelitis, of the thigh"
-_:thigh rdf:type owl:Class
-_:thigh owl:equivalentClass _:ect
-_:ect owl:intersectionOf _:ect1
-_:ect1 rdf:type rdf:List
-_:ect1 rdf:first obo:HP_0002823 # abnormality of femur morphology
-_:ect1 rdf:rest _:ect2
-_:ect2 rdf:type rdf:List
-_:ect2 rdf:first HP_0040165 # periostitis
-_:ect2 rdf:rest _:ect3
-_:ect3 rdf:type rdf:List
-_:ect3 rdf:first _:ect4
-_:ect4 rdf:type owl:Class
-_:ect4 owl:complementOf obo:HP_0002754 # osteomyelitis
-_:ect3 rdf:rest rdf:nil
- 
-omop2obo:OMOP_435352 oboInOwl:hasOBONamespace OMOP2OBO
-omop2obo:OMOP_435352 oboInOwl:id OMOP:435352
-omop2obo:OMOP_435352, rdfs:label, "Periostitis without osteomyelitis, of the pelvic region and/or thigh"
-omop2obo:OMOP_435352, rdf:type, owl:Class
-omop2obo:OMOP_435352, owl:equivalentClass, ec1
- 
-ec1 rdf:type owl:Class
-ec1, owl:unionOf, ec2
-ec2 rdf:type rdf:List
-ec2, rdf:first, _:pelvic
-ec2 rdf:rest ec3
-ec3 rdf:type rdf:List
-ec3 rdf:first _:thigh
-ec3 rdf:rest rdf:nil
+## Abnormal cell morphology
+ec_intersection_member1, rdf:rest, ec_intersection_member2
+ec_intersection_member2, rdf:first, obo:HP_0025461
+ec_intersection_member2, rdf:rest, rdf:nil
 ```
 
 <br>  
