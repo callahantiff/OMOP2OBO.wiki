@@ -19,7 +19,7 @@ Through this repository we provide the following:
 1. A free set of `omop2obo` mappings that can be used out of the box (requires no coding) covering OMOP Conditions, Drug Exposures, and Measurements. These mappings are available in several formats including: `.txt`, `.xlsx`, and `.dump`. We also provide a semantic representation of the mappings, integrated with the OBO biomedical ontologies, available as an edge list (`.txt`) and as an `.owl` file. See current release for more details.  
 2. An algorithm and mapping pipeline that enables one to construct their set of `omop2obo` mappings. The figure below provides a high-level overview of the algorithm workflow. The code provided in this repository facilitates all of the automatic steps shown in this figure except for the manual mapping (for now, although we are [currently](https://github.com/callahantiff/OMOP2OBO/issues/19) working on a deep learning model to address this).
 
-![OMOP2OBO_Figures](https://user-images.githubusercontent.com/8030363/99837291-972c1e00-2b24-11eb-826b-8141c6b7d1f0.png) 
+<a target="_blank" href="https://user-images.githubusercontent.com/8030363/99837291-972c1e00-2b24-11eb-826b-8141c6b7d1f0.png"> <img src="https://user-images.githubusercontent.com/8030363/99837291-972c1e00-2b24-11eb-826b-8141c6b7d1f0.png"></a> 
 
 <br>
 
