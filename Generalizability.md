@@ -129,19 +129,65 @@ Results are presented below by clinical domain. Overall, the OMOP vocabulary ter
 
 #### Condition Occurrence  
 
+<a href="https://user-images.githubusercontent.com/8030363/126359377-d12878b4-48e2-4c77-b6a5-99bb966ac5f7.png" rel="some text"><img width="500" align="left" src="https://user-images.githubusercontent.com/8030363/126359377-d12878b4-48e2-4c77-b6a5-99bb966ac5f7.png"></a>
+
+**Missing Condition Concepts (n=441)**  
+- 367 found in newer version of OMOP CDM (`v6.0.0`)  
+- 74 truly missing from 58.2% of sites  
+- Concepts occurred in an average of 2.74 sites (1-14)  
+- Concepts had a mean frequency of 5,320.06 (100-100,483)  
+
+**Most Frequently Missing Concepts**  
+- Increased fluid intake  
+- Disease caused by 2019-nCoV  
+- Polycystic ovary syndrome  
+- Saddle embolus of the pulmonary artery with acute cor pulmonale  
+- Adjustment disorder with mixed anxiety and depressed mood
 
 
-<br>
+<br><br>
 
 #### Drug Exposure Ingredients  
 
 
-<br>  
+<a href="https://user-images.githubusercontent.com/8030363/126359780-60451167-b503-4598-92ea-7d36630fa9e4.png" rel="some text"><img width="500" align="left" src="https://user-images.githubusercontent.com/8030363/126359780-60451167-b503-4598-92ea-7d36630fa9e4.png"></a>
+
+
+**Missing Ingredient Concepts (n=95)**  
+- 5 found in a newer version of OMOP CDM (v6.0.0)  
+- 90 truly missing from 58.2% of sites  
+- Concepts occurred in an average of 2.66 sites (1-14)  
+- Concepts had a mean frequency of 3,361.15 (100-175,551.29)  
+
+
+**Most Frequently Missing Ingredient Concepts**     
+- hepatitis A virus strain CR 326F antigen inactivated. 
+- erenumab  
+- fremanezumab  
+- galcanezumab  
+- baloxavir marboxil
+
+<br><br> 
 
 
 #### Measurements  
 
+<a href="https://user-images.githubusercontent.com/8030363/126359852-50b8da01-0fe4-489c-afe9-e9df95388543.png" rel="some text"><img width="500" align="left" src="https://user-images.githubusercontent.com/8030363/126359852-50b8da01-0fe4-489c-afe9-e9df95388543.png"></a>
 
-<br> 
+**Missing Measurements Concepts (n=20,893)**  
+- 13 found in newer version of OMOP CDM (v6.0.0)  
+- 20,722 truly missing from 58.2% of sites  
+- Concepts occurred in an average of 2.82 sites (1-14)  
+- Concepts had a mean frequency of 218,874.03 (100-121,984,682)  
+
+**Most Frequently Missing Measurement Concepts**   
+- Pulse intensity of Unspecified artery palpation  
+- Penicillin G potassium [Mass] of Dose  
+- Sodium [Moles/volume] in Saliva (oral fluid)  
+- Cotinine/Creatinine [Mass Ratio] in Urine  
+- Chloride [Moles/volume] in Saliva (oral fluid)
+
+
+<br><br>
 
 ***  
