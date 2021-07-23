@@ -22,7 +22,7 @@ The most important task is to develop semantic definitions for the `OMOP2OBO` ma
 
 **Relevant GitHub Issues:**  **[`issue #34`](https://github.com/callahantiff/OMOP2OBO/issues/34)**  
 
-**Data Needed to Create Semantic Mappings:** [`omop2obo_class_relations.txt`](https://zenodo.org/api/files/dfadd304-1055-4668-a7ab-ee42c57e5e73/omop2obo_class_relations.txt)    
+<!-- **Data Needed to Create Semantic Mappings:** [`omop2obo_class_relations.txt`](https://zenodo.org/api/files/dfadd304-1055-4668-a7ab-ee42c57e5e73/omop2obo_class_relations.txt)    -->
 
 #### OWL Constructors used to Construct Classes  
 **`owl:complementOf`**     
