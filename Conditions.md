@@ -9,7 +9,7 @@ To create the mappings, clinical data was pulled in two waves from an OMOP (`v5.
 
 An example of the output data produced by these queries is shown below (_click on image to enlarge it_):
 
-<a target="_blank" href="https://user-images.githubusercontent.com/8030363/129096116-0aa4e738-4728-47e2-931f-967e8c19144a.png"> <img src="https://user-images.githubusercontent.com/8030363/129096116-0aa4e738-4728-47e2-931f-967e8c19144a.png"></a> 
+<a target="_blank" href="https://user-images.githubusercontent.com/8030363/129101078-cdfb08df-f43f-40d9-9a4f-13170f61c313.png"> <img src="https://user-images.githubusercontent.com/8030363/129101078-cdfb08df-f43f-40d9-9a4f-13170f61c313.png"></a> 
 
 <!--
 CONCEPT_ID | CONCEPT_SOURCE_CODE | CONCEPT_LABEL | CONCEPT_SOURCE_LABEL | CONCEPT_VOCAB | CONCEPT_VOCAB_VERSION | CONCEPT_SYNONYM | ANCESTOR_CONCEPT_ID | ANCESTOR_SOURCE_CODE | ANCESTOR_LABEL | ANCESTOR_VOCAB | ANCESTOR_VOCAB_VERSION
@@ -36,7 +36,7 @@ CONCEPT_ID | CONCEPT_SOURCE_CODE | CONCEPT_LABEL | CONCEPT_SOURCE_LABEL | CONCEP
 
 An example of the mappings generated for the concepts in the table above shown below (_click on image to enlarge it_):
 
-<a target="_blank" href="https://user-images.githubusercontent.com/8030363/129096457-0c020c9f-40fe-4756-97a3-7ad88284228c.png"> <img src="https://user-images.githubusercontent.com/8030363/129096457-0c020c9f-40fe-4756-97a3-7ad88284228c.png"></a> 
+<a target="_blank" href="https://user-images.githubusercontent.com/8030363/129101058-a1c51e04-3c83-4c56-9155-c9f09b3bcfb7.png"> <img src="https://user-images.githubusercontent.com/8030363/129101058-a1c51e04-3c83-4c56-9155-c9f09b3bcfb7.png"></a> 
 
 <!--
 CONCEPT_ID | CONCEPT_LABEL | CONCEPT_TYPE | STANDARD | CUI | SEMANTIC_TYPE | HP_LOGIC | HP_URI | HP_LABEL | HP_MAPPING | HP_EVIDENCE | MONDO_LOGIC | MONDO_URI | MONDO_LABEL | MONDO_MAPPING | MONDO_EVIDENCE
