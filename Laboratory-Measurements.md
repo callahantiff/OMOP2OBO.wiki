@@ -45,7 +45,7 @@ CONCEPT_ID | CONCEPT_SOURCE_CODE | CONCEPT_LABEL | CONCEPT_VOCAB | CONCEPT_VOCAB
 
 An example of the mappings generated for the concepts in the table above shown below (_click on image to enlarge it_):
 
-<a target="_blank" href="https://user-images.githubusercontent.com/8030363/129100994-c67601d9-ebf8-415b-a957-883de7629aa6.png"> <img src="https://user-images.githubusercontent.com/8030363/129100994-c67601d9-ebf8-415b-a957-883de7629aa6.png"></a> 
+<a target="_blank" href="https://user-images.githubusercontent.com/8030363/129103022-f4d9140d-6b03-43b7-94f4-b0e895d88cae.png"> <img src="https://user-images.githubusercontent.com/8030363/129103022-f4d9140d-6b03-43b7-94f4-b0e895d88cae.png"></a> 
 
 <!--
 CONCEPT_ID | STANDARD | CONCEPT_LABEL | UMLS_CUI | UMLS_SEMANTIC_TYPE | SCALE | RESULT_TYPE | NEGATION | HP_LOGIC | HP_URI | HP_LABEL | HP_MAPPING | HP_EVIDENCE | CHEBI_LOGIC | CHEBI_URI | CHEBI_LABEL | CHEBI_MAPPING | CHEBI_EVIDENCE | CL_LOGIC | CL_URI | CL_LABEL | CL_MAPPING | CL_EVIDENCE | UBERON_LOGIC | UBERON_URI | UBERON_LABEL | UBERON_MAPPING | UBERON_EVIDENCE | NCBITAXON_LOGIC | NCBITAXON_URI | NCBITAXON_LABEL | NCBITAXON_MAPPING | NCBITAXON_EVIDENCE | PR_LOGIC | PR_URI | PR_LABEL | PR_MAPPING | PR_EVIDENCE
