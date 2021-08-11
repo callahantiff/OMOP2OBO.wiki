@@ -1,13 +1,13 @@
 ***
 ***
 
-## Purpose  
+# Purpose  
 
 **Collaborators:** [Bill Baumgartner](https://www.linkedin.com/in/billbaumgartner), [Nicole Vasilevsky](https://nicolevasilevsky.github.io/)  
 
-This page describes how semantically rich representations of the mappings were created utilizing the Resource Description Framework (RDF). This may initially seem like an easy task, but several steps, guided by domain experts, were needed in order to ensure that the resulting representations were both accurate and clinically meaningful.
+This page describes how semantically rich representations of the mappings were created utilizing the Resource Description Framework (RDF). This tasks consists of several steps, guided by domain experts, in order to ensure that the resulting representations were both accurate and clinically meaningful.
 
-### Table of Contents 
+## Table of Contents 
 - [Semantic Mapping Representation](#semantic-mapping-representation) 
 - [Multi-Ontology Mapping Definitions](#multi-ontology-mapping-definitions)  
 
@@ -15,7 +15,7 @@ This page describes how semantically rich representations of the mappings were c
 
 <br>  
 
-### Semantic Mapping Representation  
+## Semantic Mapping Representation  
 _____
 
 The most important task is to develop semantic definitions for the `OMOP2OBO` mappings. In order to do this, logical definitions or representations of each of the mappings needed to be created. This required creating templates to represent the primary design patterns utilized by the mappings. Each of the patterns is built around the use of different combinations of the [Web Ontology Language (OWL) constructors](https://www.w3.org/TR/owl-guide/) `owl:intersectionOf`, `owl:unionOf`, `owl:complementOf`. Examples of how each of these constructors (and combinations of them) are shown below.
@@ -24,7 +24,7 @@ The most important task is to develop semantic definitions for the `OMOP2OBO` ma
 
 <!-- **Data Needed to Create Semantic Mappings:** [`omop2obo_class_relations.txt`](https://zenodo.org/api/files/dfadd304-1055-4668-a7ab-ee42c57e5e73/omop2obo_class_relations.txt)    -->
 
-#### OWL Constructors used to Construct Classes  
+### OWL Constructors used to Construct Classes  
 **`owl:complementOf`**     
 **Class_Name:** 'Skin appearance normal (`OMOP_4021360`)'    
 **Class Expression Syntax:** `not('Abnormality of the skin')`  
@@ -130,36 +130,36 @@ ec_intersection_member2, rdf:rest, rdf:nil
 <br>  
 
 ***  
-### Multi-Ontology Mapping Definitions  
+## Multi-Ontology Mapping Definitions  
 ***  
 
-Once the experiments described above are complete, a more complex representation spanning all ontologies for a given mapping, rather than creating ontology-specific mappings, was created. Mappings that span multiple ontologies requires additional content not currently included in each mapping and consists of new patterns that are specific to each clinical domain. Details are provided below for each clinical domain. Additional detail is included below, which describes the steps taken to add mapping categories and evidence.  
+Once the experiments described above were complete, a more complex representation spanning all ontologies for a given mapping, rather than creating ontology-specific mappings, was created. Mappings that spanned multiple ontologies required additional content not currently included in each mapping and required new patterns specific to each clinical domain. Additional detail is included below, which describes the steps taken to add mapping categories and evidence.  
 
-#### Conditions
+### Conditions
 _______  
 
 *Ontologies:* `HPO`, `MONDO`  
 
 *Assumptions*  
 - All classes created in `OMOP2OBO` namespace using the original `OMOP` concept identifier  
-- All mappings for `Concepts Used in Practice` (annotated with a mapping category other than `Unmapped`) that have at least 1 `HPO` or `MONDO` concept   
-- All `phenotypes` will be subclass of `phenotypic abnormality` ([`HP_0000118`](http://purl.obolibrary.org/obo/HP_0000118))    
-- All `diseases` will be subclass of `disease or disorder` ([`MONDO_0000001`](http://purl.obolibrary.org/obo/MONDO_0000001))   
-- Use `owl:equivalentClass` for all 1:1 mappings where the `HPO` and `MONDO` represent the same concept  
-- Use `RO` relations for all mappings where the `HPO` and `MONDO` represent different diseases/phenotypes  
+- All mappings for `Concepts Used in Practice` (annotated with a mapping category other than `Unmapped`) that had at least 1 `HPO` or `MONDO` annotation  
+- All `phenotypes` are `rdfs:subClassOf` `phenotypic abnormality` ([`HP_0000118`](http://purl.obolibrary.org/obo/HP_0000118))    
+- All `diseases` are `rdfs:subClassOf` `disease or disorder` ([`MONDO_0000001`](http://purl.obolibrary.org/obo/MONDO_0000001))   
+- Use `owl:equivalentClass` for all 1:1 mappings where the `HPO` and `MONDO` annotations represented the same concept  
+- Use `RO` relations for all mappings where the `HPO` and `MONDO` annotations represent different diseases/phenotypes  
 
 **Intra-Ontology Relations:**  
 - `HPO` - [`phenotype of`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002201) - `MONDO`  
 - `MONDO` - [`has phenotype`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002200) - `HPO` 
 
 *Mapping Combinations*  
-The following 3 mapping patterns exist for this clinical domain are shown in the figure below (click on image to enlarge in current tab):    
+The following 3 mapping patterns were created (_click on image to enlarge in current tab_):    
 
 <a target="_blank" href="https://user-images.githubusercontent.com/8030363/100019658-a4067700-2d9b-11eb-98d6-823912793599.png"> <img width="400" src="https://user-images.githubusercontent.com/8030363/100019658-a4067700-2d9b-11eb-98d6-823912793599.png"></a>    
 
 <br><br> 
 
-#### Drug Exposure Ingredients  
+### Drug Exposure Ingredients  
 ***  
 
 **Ontologies:** `CHEBI`, `PRO`, `NCBITaxon`, `VO`  
@@ -167,8 +167,8 @@ The following 3 mapping patterns exist for this clinical domain are shown in the
 *Assumptions*  
 - All classes created in `OMOP2OBO` namespace using the original `OMOP` concept identifier  
 - For all `Concepts Used in Clinical Practice` drugs and ingredients with at least 1 `CHEBI` annotation      
-- Additional annotations will be added to connect each ingredient to its `RxNorm` drug   
-- All new `OMOP2OBO`classes for drug ingredients will be subclass of `chemical entity` ([`CHEBI_24431`](http://purl.obolibrary.org/obo/CHEBI_24431))     
+- Additional annotations are added to connect each ingredient to its `RxNorm` drug   
+- All new `OMOP2OBO` classes for drug ingredients are `rdfs:subClassOf` `chemical entity` ([`CHEBI_24431`](http://purl.obolibrary.org/obo/CHEBI_24431))     
 
 **Intra-Ontology Relations:**  
 *Drugs and Ingredients*      
@@ -183,7 +183,7 @@ The following 3 mapping patterns exist for this clinical domain are shown in the
 
 *Mapping Combinations*
 
-The following 13 mapping patterns exist for this clinical domain are shown in the figure below (click on image to enlarge in current tab):  
+The following 13 mapping patterns were created (_click on image to enlarge in current tab_):  
 
 <a target="_blank" href="https://user-images.githubusercontent.com/8030363/100247695-d7f6af00-2ef7-11eb-8abc-7834b1298aaf.png"> <img src="https://user-images.githubusercontent.com/8030363/100247695-d7f6af00-2ef7-11eb-8abc-7834b1298aaf.png"></a>  
 
@@ -196,7 +196,7 @@ The following 13 mapping patterns exist for this clinical domain are shown in th
 
 <br><br> 
 
-#### Measurements  
+### Measurements  
 ***  
 
 *Ontologies* `HPO`, `CHEBI`, `UBERON`, `NCBITaxon`, `CL`, `PRO`  
@@ -204,8 +204,8 @@ The following 13 mapping patterns exist for this clinical domain are shown in th
 *Assumptions*  
 - All classes created in `OMOP2OBO` namespace using the original `OMOP` concept identifier   
 - For all lab test results (annotated with a mapping category other than `Unmapped`) with at least 1 `HPO` annotation and at least 1 `UBERON` annotation           
-- Since mappings are to lab test results, but we know what LOINC code each test is mapped to, additional annotations will be added to connect each lab test result to its `LOINC` `measurement_concept_id`. TO do this, each original `OMOP` concept id with be appended with the result type (i.e. `_NORMAL`, `_LOW`, `_HIGH` or `_NEGATIVE`, `_POSITIVE`)  
-- All new `OMOP2OBO` classes for measurements will be subclass of `phenotypic abnormality` ([`HP_0000118`](http://purl.obolibrary.org/obo/HP_0000118))   
+- Since mappings are to lab test results, but we know what LOINC code each test is assigned, additional annotations were added to connect each lab test result to its `LOINC` `measurement_concept_id`. To do this, each original `OMOP` concept was appended with the result type (i.e. `_NORMAL`, `_LOW`, `_HIGH` or `_NEGATIVE`, `_POSITIVE`)  
+- All new `OMOP2OBO` classes for measurements are `rdfs:subClassOf` `phenotypic abnormality` ([`HP_0000118`](http://purl.obolibrary.org/obo/HP_0000118))   
 
 **Intra-Ontology Relations:**  
 *Lab Test and Results*    
@@ -222,7 +222,7 @@ The following 13 mapping patterns exist for this clinical domain are shown in th
 - `CHEBI` - [`in taxon`](http://www.ontobee.org/ontology/RO?iri=http://purl.obolibrary.org/obo/RO_0002162) - `NCBITaxon`  
 
 *Mapping Combinations*  
-The following 20 mapping patterns exist for this clinical domain are shown in the figure below (click on image to enlarge in current tab). Note that a dashed line is used to show multiple patterns that exist, but not for every case. There are two special cases of the patterns shown below: (1) `IgE` antibody tests and (2) `IgA`, `IgD`, `IgG`, and `IgM` (i.e. Antibody, but not `IgE`). These specific patterns are also demonstrated below.
+The following 20 mapping patterns were created (_click on image to enlarge in current tab_). Note that a dashed line is used to indicate multiple patterns. There are two special cases of the patterns shown below: (1) `IgE` antibody tests and (2) `IgA`, `IgD`, `IgG`, and `IgM` (i.e., Antibody, but not `IgE`). These specific patterns are also demonstrated below.
 
 <a target="_blank" href="https://user-images.githubusercontent.com/8030363/100476818-cbaf5500-30a3-11eb-9cc6-2a03167e829d.png"> <img width="2000" src="https://user-images.githubusercontent.com/8030363/100476818-cbaf5500-30a3-11eb-9cc6-2a03167e829d.png"></a>  
 
@@ -235,15 +235,15 @@ The following 20 mapping patterns exist for this clinical domain are shown in th
 
 <br><br>
 
-#### OMOP2OBO Class Mapping Categories and Evidence    
+### OMOP2OBO Class Mapping Categories and Evidence    
 ***  
 
-For the first initial release, mapping categories and evidence are represented as class annotations, similar to how synonyms and dbxrefs are annotated to ontology classes. Each annotation includes metadata for the original OMOP concepts, original OBO concepts, OMOP Common Data Model (CDM) version used, ontologies version date, and url for current `OMOP2OBO` release. Examples for each major type of evidence are shown below.
+For the first initial release, mapping categories and evidence are represented as class annotations, similar to how synonyms and dbxrefs are annotated to Open Biomedical Ontology Foundry ontology classes. Each annotation includes metadata for the original OMOP concepts, original OBO concepts, OMOP Common Data Model (CDM) version used, ontologies version date, and url for current `OMOP2OBO` release. Examples for each major type of evidence are shown below:
 
-*Mapping Categories*    
+#### Mapping Categories      
 Mapping categories added as class annotation.
 
-*Mapping Evidence*    
+#### Mapping Evidence      
 Evidence can come in the following forms:
 - OBO DbXRef to OMOP Source Code
   - OBO_DbXRef-OMOP_CONCEPT_SOURCE_CODE:xxxxxxx   
@@ -263,9 +263,9 @@ Evidence can come in the following forms:
 
 - Concept Similarity Score → CONCEPT_SIMILARITY:OBO_URI_x.x
 
-*REPRESENTATION*
+**REPRESENTATION**
 
-*DbXRef Example 1:* `OBO_DbXRef-OMOP_CONCEPT_SOURCE_CODE:ABC_1234567`  
+**DbXRef Example 1:** `OBO_DbXRef-OMOP_CONCEPT_SOURCE_CODE:ABC_1234567`  
 Pattern for all `DbXref` evidence to an OMOP <u>concept</u>.
 
 ```
@@ -284,7 +284,7 @@ BNode oboInOwl:source "OMOP: common data model v5.0"
 BNode oboInOwl:source http://omop2obo/wikiv1
 ```
 
-*DbXRef Example 2:* `OBO_DbXRef-OMOP_ANCESTOR_SOURCE_CODE:ABC_1234567`  
+**DbXRef Example 2:** `OBO_DbXRef-OMOP_ANCESTOR_SOURCE_CODE:ABC_1234567`  
 Pattern for all `DbXref` evidence that includes an OMOP <u>concept ancestor</u>.
 
 ```
@@ -303,7 +303,7 @@ BNode oboInOwl:source "OMOP: common data model v5.0"
 BNode oboInOwl:source http://omop2obo/wikiv1
 ```
 
-*Label Example:* `OBO_LABEL-OMOP_CONCEPT_LABEL:xxxxxxx`    
+**Label Example:** `OBO_LABEL-OMOP_CONCEPT_LABEL:xxxxxxx`    
 All OBO-OMOP label matches (even those to concept ancestors) will utilize `SKOS:exactMatch` since this type of match only happens when the OBO and OMOP strings match exactly.
 
 ```
@@ -322,7 +322,7 @@ BNode oboInOwl:source "OMOP: common data model v5.0"
 BNode oboInOwl:source http://omop2obo/wikiv1
 ```
 
-*OBO Synonym Example:* `OBO_hasSynonymType-OMOP_CONCEPT_LABEL:xxxxxxx`    
+**OBO Synonym Example:** `OBO_hasSynonymType-OMOP_CONCEPT_LABEL:xxxxxxx`    
 This would be the pattern for all OBO Synonym matches. Note that this example uses a generic `oboInOwl:hasSynonymType` for this example, the actual axioms will use the specific types recorded from each matched ontology.
 
 ```
@@ -341,8 +341,8 @@ BNode oboInOwl:source "OMOP: common data model v5.0"
 BNode oboInOwl:source http://omop2obo/wikiv1
 ```
 
-*Similarity Example:* `CONCEPT_SIMILARITY:OBO_URI_1.0`  
-The pattern for all cosine similarity-generated evidence will use the `RO` property *is evidence with support from* ([`RO_0002614`](https://www.ebi.ac.uk/ols/ontologies/ro/properties?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0002614)) with the `NCIT` class *Cosine Distance Method* [`NCIT_C272662`](https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C72662). In addition to extending the metadata sources to include the similarity score float value.
+**Similarity Example:** `CONCEPT_SIMILARITY:OBO_URI_1.0`  
+The pattern for all cosine similarity-generated evidence uses the `RO` property *is evidence with support from* ([`RO_0002614`](https://www.ebi.ac.uk/ols/ontologies/ro/properties?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0002614)) with the `NCIT` class *Cosine Distance Method* [`NCIT_C272662`](https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C72662). In addition to extending the metadata sources to include the similarity score float value.
 
 ```
 class_id obo:RO_0002614 NCIT_C27662
