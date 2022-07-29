@@ -35,8 +35,13 @@ Through this repository we provide the following:
 ___  
 
 ## ⚙ Releases ⚙   
+If you would like to explore or use the mappings please see our [dashboard](http://tiffanycallahan.com/OMOP2OBO_Dashboard/), which includes mapping statistics, interactive plots and tables, and access to links to download the latest release.
+
+<img width="500" src="https://github.com/callahantiff/OMOP2OBO_Dashboard/blob/master/figures/summary.png"><img width="500" height="299.2" src="https://user-images.githubusercontent.com/8030363/181682085-c03c90b0-6103-4ec3-8e32-08189241469f.png">
+
+
 ### Current Release
-- **[`v1.0.0`](https://github.com/callahantiff/OMOP2OBO/wiki/V1.0)**  (*IN PROGRESS*)  
+- **[`v1.0.0`](https://github.com/callahantiff/OMOP2OBO/wiki/V1.0)** 
 
 <br>
 
