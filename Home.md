@@ -24,9 +24,7 @@ ___
 
 ### What Does This Repository Provide?    
 Through this repository we provide the following:  
-1. Open source (coming soon) `omop2obo` mappings that can be used out of the box (requires no coding) for 92,367 OMOP Conditions, 8,615 Drug Exposure ingredients, and 3,827 Measurements (10,673 measurement test results). These mappings are available in several formats including: `.txt`, `.xlsx`, and `.dump`.  
-2. A semantic representation or ontologized version of the mappings, integrated with the OBO biomedical ontologies, available as an edge list (`.txt`) and as an `.owl` file. See current release for more details.  
-3. An algorithm and mapping pipeline that enables one to construct their set of `omop2obo` mappings. The figure below provides a high-level overview of the algorithm workflow. The code provided in this repository facilitates all of the automatic steps shown in this figure except for the manual mapping (for now, although we are [currently](https://github.com/callahantiff/OMOP2OBO/issues/19) working on a deep learning model to address this).
+An algorithm and mapping pipeline that enables one to construct their set of `omop2obo` mappings. The figure below provides a high-level overview of the algorithm workflow. The code provided in this repository facilitates all of the automatic steps shown in this figure except for the manual mapping (for now, although we are [currently](https://github.com/callahantiff/OMOP2OBO/issues/19) working on a deep learning model to address this).  
 
 <a target="_blank" href="https://user-images.githubusercontent.com/8030363/182207267-f674e6c0-af16-4b94-bdc1-45ddea43a7f7.png"> <img src="https://user-images.githubusercontent.com/8030363/182207267-f674e6c0-af16-4b94-bdc1-45ddea43a7f7.png"></a> 
 
@@ -34,24 +32,27 @@ Through this repository we provide the following:
 
 ___  
 
+Open source `omop2obo` mappings that can be used out of the box (requires no coding) for 92,367 OMOP Conditions, 8,615 Drug Exposure ingredients, and 3,827 Measurements (10,673 measurement test results). The mappings can be downloaded from Zenodo using the links included below.   
+
+<img height="800" width="600" src="https://user-images.githubusercontent.com/8030363/183686988-ce859f08-bcb8-4af2-a3c6-b2facbf32360.png">
+
 ## ⚙ Releases ⚙   
 If you would like to explore or use the mappings please see our [dashboard](http://tiffanycallahan.com/OMOP2OBO_Dashboard/), which includes mapping statistics, interactive plots and tables, and access to links to download the latest release.
 
-<img width="500" src="https://github.com/callahantiff/OMOP2OBO_Dashboard/blob/master/figures/summary.png"><img width="500" height="299.2" src="https://github.com/callahantiff/OMOP2OBO_Dashboard/blob/master/figures/data.png">
+<img width="700" src="https://github.com/callahantiff/OMOP2OBO_Dashboard/blob/master/figures/summary.png"><img width="700" src="https://github.com/callahantiff/OMOP2OBO_Dashboard/blob/master/figures/data.png">
 
 
 ### Current Release
-- **[`v1.0.0`](https://github.com/callahantiff/OMOP2OBO/wiki/V1.0)** 
+- **[`v1.0`](https://github.com/callahantiff/OMOP2OBO/wiki/V1.0)**  
+  - Condition Occurrence (https://doi.org/10.5281/zenodo.6774363)   
+  - Drug Exposure Ingredients (https://doi.org/10.5281/zenodo.6774401)  
+  - Measurements (https://doi.org/10.5281/zenodo.6774443)  
 
 <br>
 
 ***  
 ## 📝📊 Publications and Presentations
-- We submitted a [podium abstract]((https://docs.google.com/document/d/1T6NB5Z5l_rkLRS8RfMpMfS5EGkFu4m2tRa3pIaLQwcA/edit)) to the 2021 [Virtual Joint Summits of the American Medical Informatics Association](https://www.amia.org/summit2021)  
-- We presented preliminary results from OMOP2OBO at the [2020 OHDSI Symposium](https://www.ohdsi.org/2020-global-symposium-showcase-23/)
-- We presented the results of our [validation](https://github.com/callahantiff/BioLater/blob/master/resources/Presentations/UCDenver_AMC_LOINC2HPO%20Mapping.pdf) for mapping LOINC lab result to the Human Phenotype Ontology group.
-- Vasilevsky N, Zhang A, Yates A et al. [LOINC2HPO: Curation of Phenotype Data from the Electronic Health Records using the Human Phenotype Ontology](https://f1000research.com/slides/8-383) [version 1; not peer reviewed]. F1000Research 2019, 8:383 (slides) (doi: 10.7490/f1000research.1116524.1)
-- Vasilevsky N, Zhang A, Gourdine J et al. [LOINC2HPO: Curation of Phenotype Data from the Electronic Health Records using the Human Phenotype Ontology](https://f1000research.com/posters/8-382) [version 1; not peer reviewed]. F1000Research 2019, 8:382 (poster) (doi: 10.7490/f1000research.1116517.1)  
+We created a dedicated Zenodo Community, which provides access to data, mappings, and presentations (https://zenodo.org/communities/omop2obo).  
 
 <br>  
 
