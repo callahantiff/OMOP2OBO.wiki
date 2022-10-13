@@ -18,6 +18,10 @@ We have developed `OMOP2OBO`, the first health system-wide integration and align
 
 To verify that the mappings are both clinically and biologically meaningful, we have performed extensive experiments to verify the [accuracy](https://github.com/callahantiff/OMOP2OBO/wiki/Accuracy), [generalizability](https://github.com/callahantiff/OMOP2OBO/wiki/Generalizability), and [logical consistency](https://github.com/callahantiff/OMOP2OBO/wiki/Consistency) of each released mapping set.  
 
+<br>
+
+📢 **Manuscript preprint is available** 👉 https://doi.org/10.48550/arXiv.2209.04732
+
 <br>  
 
 ___  
