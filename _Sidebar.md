@@ -4,6 +4,7 @@
 ## Releases  
 ### **Current Release**   
   - [[V1.0]]   
+  - [[V2.0 -- beta]]  
 
 ## Mapping Information  
 ### **Clinical Data**  
